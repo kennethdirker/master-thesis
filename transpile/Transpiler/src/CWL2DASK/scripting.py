@@ -189,10 +189,11 @@ def load_input_object(yaml_path):
             elif isinstance(v, list):
                 if len(v) == 0:
                     continue
-                if "file" in v[0]["class"].lower():
-                    input_yaml[k] = [FileObject(i) for i in v]
-                elif "directory" in v[0]["class"].lower():
-                    input_yaml[k] = [DirectoryObject(i) for i in v]
+                if isinstance(v[0], dict):
+                    if "file" in v[0]["class"].lower():
+                        input_yaml[k] = [FileObject(i) for i in v]
+                    elif "directory" in v[0]["class"].lower():
+                        input_yaml[k] = [DirectoryObject(i) for i in v]
         return input_yaml
                 
 

@@ -368,6 +368,8 @@ def gather_processes(
         ids: set,
         parent_step: Optional[WorkflowStep] = None,
         cache: bool = True,
+        depth: int = 0,
+        max_depth: int = 50,
     ) -> None:
     """
     Load the Process (and its subprocesses) from the file pointed to by `path`.
@@ -380,9 +382,10 @@ def gather_processes(
 
     # BUG 
     $include statement in `expressionLib` causes exception in `load_document_by_uri`\n
-    TODO Somehow parse/replace ($include: ...) statements.
+    TODO Somehow parse/replace ($include: ...) statements before loading.
     """
     # Index by the absolute file path to prevent duplicates
+    print(processes, cache)
     path = path.resolve()
     if path in processes:
         cache = False
@@ -402,10 +405,13 @@ def gather_processes(
 
     if isinstance(process, Workflow):
         for step in process.steps:
+            if depth + 1 == max_depth:
+                continue
+
             step_path = Path(step.run[step.run.find(":") + 1:])
             if not step_path.is_absolute():
                 step_path = path / step_path
-            gather_processes(step_path, processes, ids, step, cache)
+            gather_processes(step_path, processes, ids, step, cache, depth + 1, max_depth)
         return
 
     if not isinstance(process, CommandLineTool):
@@ -603,6 +609,21 @@ def parse_process_input_parameter(input: CommandInputParameter) -> list[str]:
         ]
     else:
         return [tab(f'"{id}": {default},', 2)]
+
+def array_typeset(inputs: list[CommandInputParameter]) -> list[str]:
+    """
+    Ensure that arrays contain the correct types of items, as YAML loads
+    sometimes incorrectly guess types.
+    # NOTE Does not support multitypes
+    """
+    l = []
+    for i in inputs:
+        cwl_type = CWLType(i.type_)
+        if cwl_type.is_array:
+            t = T_MAPPING[cwl_type.types]
+            id = i.id.split("/")[-1]
+            l.append(tab(f'inputs["{id}"] = [{t}(i) for i in inputs["{id}"]]'))
+    return l
 
 
 def parse_commandline(
@@ -1092,6 +1113,7 @@ def parse_tool(tool: CommandLineTool) -> list[str]:
         inputs.append(tab("inputs = {}"))
 
     inputs.append(tab("inputs.update(input_obj)"))
+    inputs.extend(array_typeset(tool.inputs))
     inputs.append(tab('tool_context = {"inputs": inputs} | context'))
     context_pos = len(inputs)
     inputs.append("")
@@ -1470,6 +1492,7 @@ def parse_workflow(wf: Workflow):
 
 
     inputs.append(tab("inputs.update(input_obj)"))
+    inputs.extend(array_typeset(wf.inputs))
     inputs.append(tab('wf_context = {"inputs": inputs} | context'))
     # context_pos = len(inputs)
     inputs.append("")
