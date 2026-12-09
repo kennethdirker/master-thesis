@@ -38,13 +38,13 @@ def _noiseremover(input_obj: dict, context: dict, env: dict) -> dict:
 	initial_work_dir_requirement([
 		FileObject({
 			"class": "File",
-			"path": "/var/scratch/kdirker/master-thesis/experiments/run_test/process_images/noiseremover.py",
+			"path": "/var/scratch/kdirker/master-thesis/experiments/run_test/pwf/noiseremover.py",
 		}),
 	], tool_env)
 
 	# Ready the commandline and execute the tool
 	cmd = [
-		'/var/scratch/kdirker/master-thesis/experiments/run_test/process_images/env/bin/python3.11',
+		'/var/scratch/kdirker/master-thesis/experiments/run_test/pwf/env/bin/python3.12',
 		'noiseremover.py',
 		str(inputs["input"]),
 		str(inputs["output_file_name"]),
@@ -75,19 +75,20 @@ def _imageplotter(input_obj: dict, context: dict, env: dict) -> dict:
 	# Gather inputs in their correct format
 	inputs = {}
 	inputs.update(input_obj)
+	inputs["input_fits"] = [FileObject(i) for i in inputs["input_fits"]]
 	tool_context = {"inputs": inputs} | context
 
 	# Stage files and directories to the temporary working directory
 	initial_work_dir_requirement([
 		FileObject({
 			"class": "File",
-			"path": "/var/scratch/kdirker/master-thesis/experiments/run_test/process_images/imageplotter.py",
+			"path": "/var/scratch/kdirker/master-thesis/experiments/run_test/pwf/imageplotter.py",
 		}),
 	], tool_env)
 
 	# Ready the commandline and execute the tool
 	cmd = [
-		'/var/scratch/kdirker/master-thesis/experiments/run_test/process_images/env/bin/python3.11',
+		'/var/scratch/kdirker/master-thesis/experiments/run_test/pwf/env/bin/python3.12',
 		'imageplotter.py',
 		*[str(x) for x in inputs["input_fits"]],
 		str(inputs["output_image"]),
@@ -116,6 +117,7 @@ def _process_images(input_obj: dict, context: dict, env: dict) -> dict:
 	# Gather inputs in their correct format
 	inputs = {}
 	inputs.update(input_obj)
+	inputs["fit_list"] = [FileObject(i) for i in inputs["fit_list"]]
 	wf_context = {"inputs": inputs} | context
 
 	# Step ID:    imageplotter
@@ -172,6 +174,7 @@ def _top_process_images(input_obj: dict, context: dict, env: dict) -> dict:
 	# Gather inputs in their correct format
 	inputs = {}
 	inputs.update(input_obj)
+	inputs["fit_list"] = [FileObject(i) for i in inputs["fit_list"]]
 	wf_context = {"inputs": inputs} | context
 
 	# Step ID:    subworkflow

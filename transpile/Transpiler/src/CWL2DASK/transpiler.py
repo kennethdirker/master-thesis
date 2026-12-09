@@ -385,7 +385,6 @@ def gather_processes(
     TODO Somehow parse/replace ($include: ...) statements before loading.
     """
     # Index by the absolute file path to prevent duplicates
-    print(processes, cache)
     path = path.resolve()
     if path in processes:
         cache = False
@@ -618,9 +617,14 @@ def array_typeset(inputs: list[CommandInputParameter]) -> list[str]:
     """
     l = []
     for i in inputs:
-        cwl_type = CWLType(i.type_)
-        if cwl_type.is_array:
-            t = T_MAPPING[cwl_type.types]
+        type_ = CWLType(i.type_)
+
+        if type_ in ("FileObject", "DirectoryObject"):
+            # Already converted by load_input_object()
+            continue
+
+        if type_.is_array:
+            t = type_.types
             id = i.id.split("/")[-1]
             l.append(tab(f'inputs["{id}"] = [{t}(i) for i in inputs["{id}"]]'))
     return l
