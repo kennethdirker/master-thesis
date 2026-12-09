@@ -15,11 +15,12 @@ outputs:
 steps:
   - id: recursive_step
     in:
-        - id: input_int
+        - id: i
           source: i
           valueFrom: $(self - 1)
     out: [output_int]
-    run: noop.cwl
+    run: recursive_wf.cwl
+    when: $(inputs.i > 0)
 
   - id: tool_step
     in:

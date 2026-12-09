@@ -27,14 +27,14 @@ toil-cwl-runner \
     --defaultWalltime 900 \
     --outdir $OUTDIR \
     --jobStore $JOBSTORE \
-    --stats \
     --logFile toil_runtime.log \
     --writeLogs $LOGDIR \
     --batchLogsDir $LOGDIR \
     --bypass-file-store \
     scatter_wf.cwl \
-    input_object.yaml
+    10.yaml
     # --clean always \
+    # --stats \
     # --workDir $WRKDIR \
     # --logDebug \
     # --writeLogsFromAllJobs \

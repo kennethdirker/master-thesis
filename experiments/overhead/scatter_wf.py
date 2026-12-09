@@ -9,6 +9,8 @@ from CWL2DASK.scripting import (
 )
 from dask.distributed import Client
 
+from dask_jobqueue.slurm import SLURMCluster
+
 
 @dask.delayed
 def _no_op(input_obj: dict, context: dict, env: dict) -> dict:
@@ -51,21 +53,9 @@ def _scatter_no_op_wf(input_obj: dict, context: dict, env: dict) -> dict:
 	workflow_env, cwd = checkout(env)
 
 	# Gather inputs in their correct format
-	inputs = {
-		"range": [
-			0,
-			1,
-			2,
-			3,
-			4,
-			5,
-			6,
-			7,
-			8,
-			9,
-		],
-	}
+	inputs = {}
 	inputs.update(input_obj)
+	inputs["range"] = [int(i) for i in inputs["range"]]
 	wf_context = {"inputs": inputs} | context
 
 	# Step ID:    scatter_step
@@ -89,7 +79,19 @@ def main():
 	input_obj, env, preserve_tmpdir = process_cli_args()
 
 	# Initialize cluster
-	client = Client()
+	# NOTE: Memory argument is forced by the SLURMCluster 
+	# initializer. This causes problems on systems that disable
+	# setting memory requirements (DAS6 has this restriction). The
+	# band-aid is to ignore the memory setting line with
+	# 'job_directives_skip'.
+	cluster = SLURMCluster(
+		cores=16,
+		memory="16GB",
+		walltime="00:15:00",
+		job_directives_skip=['--mem']
+	)
+	cluster.scale(4)
+	client = Client(cluster)
 
 	# Submit to DASK
 	result = client.compute(_scatter_no_op_wf(input_obj, {}, env)).result()
