@@ -807,6 +807,8 @@ def finalize(
             new_outputs[id] = output
             continue
 
+        # We are dealing with an array
+        new_outputs[id] = []
         for o in output:
             if isinstance(o, (FileObject, DirectoryObject)):
                 # Files and directories need to be moved to the output directory
@@ -821,7 +823,7 @@ def finalize(
                     print(f"[PROCESS]:\t- {id}: {old_path} >> {new_path}")
                 o.rebase(new_path)
                 o = str(o)
-            new_outputs[id] = o
+            new_outputs[id].append(o)
     if not preserve_tmpdir:
         shutil.rmtree(env["TMPDIR"])
     return json.dumps(new_outputs, indent = 4)
