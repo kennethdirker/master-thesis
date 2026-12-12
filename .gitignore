@@ -4,6 +4,7 @@ test_env/
 data/
 __pycache__/
 *.fits
+.vscode/
 
 # Test workflow (process_images)
 .cache

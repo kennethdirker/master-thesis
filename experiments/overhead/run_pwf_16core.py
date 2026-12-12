@@ -1,6 +1,7 @@
 
 import subprocess, time
 from pathlib import Path
+from shutil import rmtree
 
 OUTDIR="./out"
 TMPDIR="./tmp"
@@ -10,7 +11,7 @@ WRKDIR="./workDir"
 
 # Measurements are saved here...
 k = 0
-LOGFILE = "measurements"
+LOGFILE = "4jobs_16cores"
 while Path(f"{LOGFILE}_{k}.csv").exists():
     k += 1
 logfile = open(f"{LOGFILE}_{k}.csv", "w")
@@ -18,8 +19,6 @@ logfile = open(f"{LOGFILE}_{k}.csv", "w")
 N = [10, 50, 100, 500, 1000]
 REPEATS = 10
 
-N = [10]
-REPEATS = 2
 logfile.write(f"Tag,N_Tasks,Mean,{','.join([str(i) for i in list(range(REPEATS))])}\n")
 
 for n in N:
@@ -27,7 +26,7 @@ for n in N:
     script = [
         "source", "pwf_env/bin/activate", ";",
         "python", 
-            "scatter_wf.py", 
+            "scatter_wf_16core.py", 
             f"{n}.yaml", 
             "--outdir", OUTDIR, 
             "--tmpdir", TMPDIR
@@ -39,7 +38,7 @@ for n in N:
         subprocess.run(cmd, shell=True)
         measurements.append(time.time() - start)
     mean = sum(measurements) / REPEATS
-    line = f"pwf,{n},{mean},{','.join([str(i) for i in measurements])}\n"
+    line = f"PWF,{n},{mean},{','.join([str(i) for i in measurements])}\n"
     logfile.write(line)
 
     ###   Toil   ###
@@ -48,8 +47,9 @@ for n in N:
         "toil-cwl-runner",
             "--batchSystem", "slurm",
             "--slurmAllocateMem", "False",
+            "--maxJobs", "4",
             "--defaultCores", "16",
-            "--defaultWalltime", "900",
+            "--defaultWalltime", "1800",
             "--outdir", OUTDIR,
             "--jobStore", JOBSTORE,
             "--clean", "always",
@@ -62,10 +62,12 @@ for n in N:
     ]
     measurements = []
     for i in range(REPEATS):
-        start = time.time()
         cmd = " ".join(script)
+        if Path(JOBSTORE).exists():
+            rmtree(Path(JOBSTORE))
+        start = time.time()
         subprocess.run(cmd, shell=True)
         measurements.append(time.time() - start)
     mean = sum(measurements) / REPEATS
-    line = f"toil,{n},{i},{mean},{','.join([str(i) for i in measurements])}\n"
+    line = f"Toil,{n},{i},{mean},{','.join([str(i) for i in measurements])}\n"
     logfile.write(line)

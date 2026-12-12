@@ -9,7 +9,7 @@ source pwf_env/bin/activate
 
 # python $TRANSPILER -ci recursive_wf.cwl -o recursive_wf.py
 # python $TRANSPILER -ci scatter_wf.cwl -o scatter_wf.py
-python $TRANSPILER --slurm -ci scatter_wf.cwl -o scatter_wf.py
+# python $TRANSPILER --slurm -ci scatter_wf.cwl -o scatter_wf.py
 # python $TRANSPILER --slurm -ci recursive_wf.cwl -o recursive_wf.py
 
 # python \

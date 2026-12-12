@@ -85,9 +85,9 @@ def main():
 	# band-aid is to ignore the memory setting line with
 	# 'job_directives_skip'.
 	cluster = SLURMCluster(
-		cores=16,
+		cores=8,
 		memory="16GB",
-		walltime="00:15:00",
+		walltime="00:30:00",
 		job_directives_skip=['--mem']
 	)
 	cluster.scale(4)

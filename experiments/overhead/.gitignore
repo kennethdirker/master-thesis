@@ -1,4 +1,7 @@
 *_env
-jobstore
+jobstore*
 log
+log2
 *.log
+slurm*.out
+nohup*

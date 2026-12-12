@@ -1,0 +1,2091 @@
+{
+    "name": "Montage-synthetic-instance",
+    "description": "Instance generated with WfCommons - https://wfcommons.org",
+    "createdAt": "2026-12-11T17:29:50.195320+01:00",
+    "schemaVersion": "1.6",
+    "author": {
+        "name": "kdirker",
+        "email": "support@wfcommons.org"
+    },
+    "workflow": {
+        "specification": {
+            "tasks": [
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000001",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000005",
+                        "mDiffFit_00000006",
+                        "mDiffFit_00000007",
+                        "mBackground_00000013"
+                    ],
+                    "inputFiles": [
+                        "890a03eb-1732-4bd6-88fd-fb1ba8f39cdc.fits",
+                        "93461ff3-2603-48bc-80fb-9fc9562bea67.hdr"
+                    ],
+                    "outputFiles": [
+                        "8f71bb1a-b06a-4708-b707-41f6ec5ee0cf.fits"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000002",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000005",
+                        "mDiffFit_00000008",
+                        "mDiffFit_00000009",
+                        "mBackground_00000014"
+                    ],
+                    "inputFiles": [
+                        "a3edda91-19fa-4780-9a4a-0e86af56b4cd.fits",
+                        "3610d82c-e04e-4900-a89a-a61627921eef.hdr"
+                    ],
+                    "outputFiles": [
+                        "716aa03e-d372-4a0d-a2e2-2667fe03732b.fits"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000003",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000006",
+                        "mDiffFit_00000008",
+                        "mDiffFit_00000010",
+                        "mBackground_00000015"
+                    ],
+                    "inputFiles": [
+                        "2cad7509-00fd-43e2-9181-1bf96372ab2e.fits",
+                        "24a695b6-4fd1-4bd4-bbe0-eb90ac82a492.hdr"
+                    ],
+                    "outputFiles": [
+                        "6cdeb479-1706-4842-abd3-39bd4366260e.fits"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000004",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000007",
+                        "mDiffFit_00000009",
+                        "mDiffFit_00000010",
+                        "mBackground_00000016"
+                    ],
+                    "inputFiles": [
+                        "e2f397f4-50e8-4cd0-8eb5-890d640f36f0.fits",
+                        "cb740a59-bc6d-4635-8c42-497f65ca2a6e.hdr"
+                    ],
+                    "outputFiles": [
+                        "db418211-d8e7-4f86-8cf5-ba4fdd719e72.fits"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000005",
+                    "parents": [
+                        "mProject_00000001",
+                        "mProject_00000002"
+                    ],
+                    "children": [
+                        "mConcatFit_00000011"
+                    ],
+                    "inputFiles": [
+                        "8f71bb1a-b06a-4708-b707-41f6ec5ee0cf.fits",
+                        "716aa03e-d372-4a0d-a2e2-2667fe03732b.fits",
+                        "dbe25dc4-f75f-4c2e-afbf-92e6a642ee6c.hdr"
+                    ],
+                    "outputFiles": [
+                        "df7a75fd-35a0-425b-9ea2-4418b64411ca.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000006",
+                    "parents": [
+                        "mProject_00000001",
+                        "mProject_00000003"
+                    ],
+                    "children": [
+                        "mConcatFit_00000011"
+                    ],
+                    "inputFiles": [
+                        "8f71bb1a-b06a-4708-b707-41f6ec5ee0cf.fits",
+                        "6cdeb479-1706-4842-abd3-39bd4366260e.fits",
+                        "0e24dd11-23da-45cb-846b-c0e67b6b007b.hdr"
+                    ],
+                    "outputFiles": [
+                        "2f5c7c55-37e8-4a50-96b6-3e24797341b6.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000007",
+                    "parents": [
+                        "mProject_00000001",
+                        "mProject_00000004"
+                    ],
+                    "children": [
+                        "mConcatFit_00000011"
+                    ],
+                    "inputFiles": [
+                        "8f71bb1a-b06a-4708-b707-41f6ec5ee0cf.fits",
+                        "db418211-d8e7-4f86-8cf5-ba4fdd719e72.fits",
+                        "bcc1b415-bca1-43eb-8c8b-ea274577158e.hdr"
+                    ],
+                    "outputFiles": [
+                        "5ee5625f-79bf-4da6-83b4-128828100902.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000008",
+                    "parents": [
+                        "mProject_00000002",
+                        "mProject_00000003"
+                    ],
+                    "children": [
+                        "mConcatFit_00000011"
+                    ],
+                    "inputFiles": [
+                        "716aa03e-d372-4a0d-a2e2-2667fe03732b.fits",
+                        "6cdeb479-1706-4842-abd3-39bd4366260e.fits",
+                        "4c6aeedb-f45d-43c1-a0c6-8cef93d48b0f.hdr"
+                    ],
+                    "outputFiles": [
+                        "c1dfa98c-20d1-4798-8e67-53512f51aa84.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000009",
+                    "parents": [
+                        "mProject_00000002",
+                        "mProject_00000004"
+                    ],
+                    "children": [
+                        "mConcatFit_00000011"
+                    ],
+                    "inputFiles": [
+                        "716aa03e-d372-4a0d-a2e2-2667fe03732b.fits",
+                        "db418211-d8e7-4f86-8cf5-ba4fdd719e72.fits",
+                        "c9b813b2-8f78-4e84-9c9d-91832755c3db.hdr"
+                    ],
+                    "outputFiles": [
+                        "4bc6a086-6028-4028-82c5-450c959b1a83.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000010",
+                    "parents": [
+                        "mProject_00000003",
+                        "mProject_00000004"
+                    ],
+                    "children": [
+                        "mConcatFit_00000011"
+                    ],
+                    "inputFiles": [
+                        "6cdeb479-1706-4842-abd3-39bd4366260e.fits",
+                        "db418211-d8e7-4f86-8cf5-ba4fdd719e72.fits",
+                        "f54d7acb-248a-4844-bf8d-c456eeae1775.hdr"
+                    ],
+                    "outputFiles": [
+                        "4dd94567-1381-4826-80e0-c09cd1de5aee.txt"
+                    ]
+                },
+                {
+                    "name": "mConcatFit",
+                    "id": "mConcatFit_00000011",
+                    "parents": [
+                        "mDiffFit_00000005",
+                        "mDiffFit_00000006",
+                        "mDiffFit_00000007",
+                        "mDiffFit_00000008",
+                        "mDiffFit_00000009",
+                        "mDiffFit_00000010"
+                    ],
+                    "children": [
+                        "mBgModel_00000012"
+                    ],
+                    "inputFiles": [
+                        "df7a75fd-35a0-425b-9ea2-4418b64411ca.txt",
+                        "2f5c7c55-37e8-4a50-96b6-3e24797341b6.txt",
+                        "5ee5625f-79bf-4da6-83b4-128828100902.txt",
+                        "c1dfa98c-20d1-4798-8e67-53512f51aa84.txt",
+                        "4bc6a086-6028-4028-82c5-450c959b1a83.txt",
+                        "4dd94567-1381-4826-80e0-c09cd1de5aee.txt",
+                        "763f06a1-fdee-4513-a94e-83acdf305d50.tbl"
+                    ],
+                    "outputFiles": [
+                        "aaaca061-d560-441c-9dae-46aea72a5acf.tbl"
+                    ]
+                },
+                {
+                    "name": "mBgModel",
+                    "id": "mBgModel_00000012",
+                    "parents": [
+                        "mConcatFit_00000011"
+                    ],
+                    "children": [
+                        "mBackground_00000013",
+                        "mBackground_00000014",
+                        "mBackground_00000015",
+                        "mBackground_00000016"
+                    ],
+                    "inputFiles": [
+                        "aaaca061-d560-441c-9dae-46aea72a5acf.tbl"
+                    ],
+                    "outputFiles": [
+                        "609298d1-d4ee-4daa-95b0-bad3770134f5.tbl"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000013",
+                    "parents": [
+                        "mProject_00000001",
+                        "mBgModel_00000012"
+                    ],
+                    "children": [
+                        "mImgtbl_00000017",
+                        "mAdd_00000018"
+                    ],
+                    "inputFiles": [
+                        "8f71bb1a-b06a-4708-b707-41f6ec5ee0cf.fits",
+                        "609298d1-d4ee-4daa-95b0-bad3770134f5.tbl"
+                    ],
+                    "outputFiles": [
+                        "a2574c66-ca2f-4a22-8535-3780eed9da5c.fits"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000014",
+                    "parents": [
+                        "mProject_00000002",
+                        "mBgModel_00000012"
+                    ],
+                    "children": [
+                        "mImgtbl_00000017",
+                        "mAdd_00000018"
+                    ],
+                    "inputFiles": [
+                        "716aa03e-d372-4a0d-a2e2-2667fe03732b.fits",
+                        "609298d1-d4ee-4daa-95b0-bad3770134f5.tbl"
+                    ],
+                    "outputFiles": [
+                        "6221bae5-c673-4b21-b955-850fde42c13e.fits"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000015",
+                    "parents": [
+                        "mProject_00000003",
+                        "mBgModel_00000012"
+                    ],
+                    "children": [
+                        "mImgtbl_00000017",
+                        "mAdd_00000018"
+                    ],
+                    "inputFiles": [
+                        "6cdeb479-1706-4842-abd3-39bd4366260e.fits",
+                        "609298d1-d4ee-4daa-95b0-bad3770134f5.tbl"
+                    ],
+                    "outputFiles": [
+                        "03baae4e-49ba-44de-a5eb-134f235dfa8f.fits"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000016",
+                    "parents": [
+                        "mProject_00000004",
+                        "mBgModel_00000012"
+                    ],
+                    "children": [
+                        "mImgtbl_00000017",
+                        "mAdd_00000018"
+                    ],
+                    "inputFiles": [
+                        "db418211-d8e7-4f86-8cf5-ba4fdd719e72.fits",
+                        "609298d1-d4ee-4daa-95b0-bad3770134f5.tbl"
+                    ],
+                    "outputFiles": [
+                        "c58a4ef4-4633-45dc-a86b-96287d329ed8.fits"
+                    ]
+                },
+                {
+                    "name": "mImgtbl",
+                    "id": "mImgtbl_00000017",
+                    "parents": [
+                        "mBackground_00000013",
+                        "mBackground_00000014",
+                        "mBackground_00000015",
+                        "mBackground_00000016"
+                    ],
+                    "children": [
+                        "mAdd_00000018"
+                    ],
+                    "inputFiles": [
+                        "a2574c66-ca2f-4a22-8535-3780eed9da5c.fits",
+                        "6221bae5-c673-4b21-b955-850fde42c13e.fits",
+                        "03baae4e-49ba-44de-a5eb-134f235dfa8f.fits",
+                        "c58a4ef4-4633-45dc-a86b-96287d329ed8.fits",
+                        "c5b080e9-9926-48cf-8762-ce36c600d5bf.tbl"
+                    ],
+                    "outputFiles": [
+                        "4514b170-e453-41ff-be22-62a041db9d1e.tbl"
+                    ]
+                },
+                {
+                    "name": "mAdd",
+                    "id": "mAdd_00000018",
+                    "parents": [
+                        "mBackground_00000013",
+                        "mBackground_00000014",
+                        "mBackground_00000015",
+                        "mBackground_00000016",
+                        "mImgtbl_00000017"
+                    ],
+                    "children": [
+                        "mViewer_00000019",
+                        "mViewer_00000058"
+                    ],
+                    "inputFiles": [
+                        "a2574c66-ca2f-4a22-8535-3780eed9da5c.fits",
+                        "6221bae5-c673-4b21-b955-850fde42c13e.fits",
+                        "03baae4e-49ba-44de-a5eb-134f235dfa8f.fits",
+                        "c58a4ef4-4633-45dc-a86b-96287d329ed8.fits",
+                        "4514b170-e453-41ff-be22-62a041db9d1e.tbl",
+                        "40bf2bf0-3a11-478c-9dce-5c3952fe3831.hdr"
+                    ],
+                    "outputFiles": [
+                        "ee81d624-0df4-4ea5-b48e-191fd20cbc47.fits"
+                    ]
+                },
+                {
+                    "name": "mViewer",
+                    "id": "mViewer_00000019",
+                    "parents": [
+                        "mAdd_00000018"
+                    ],
+                    "children": [],
+                    "inputFiles": [
+                        "ee81d624-0df4-4ea5-b48e-191fd20cbc47.fits"
+                    ],
+                    "outputFiles": [
+                        "2019b6c7-f345-44bc-b044-3f66b94dcb6d.jpg",
+                        "689345a9-6a9f-43a6-a17c-b00f9f4078d8.png"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000020",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000024",
+                        "mDiffFit_00000025",
+                        "mDiffFit_00000026",
+                        "mBackground_00000032"
+                    ],
+                    "inputFiles": [
+                        "663ddb4d-e699-4c45-b070-9673d05d76c4.fits",
+                        "76ec7f7c-1c58-4036-a434-a9b9c0eca7f7.hdr"
+                    ],
+                    "outputFiles": [
+                        "bb14aaaa-9c42-462f-b317-d98010339224.fits"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000021",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000024",
+                        "mDiffFit_00000027",
+                        "mDiffFit_00000028",
+                        "mBackground_00000033"
+                    ],
+                    "inputFiles": [
+                        "8c996af4-43fe-4a81-8189-2a07289e589a.fits",
+                        "b6283ecb-b44f-45b6-a6db-e6158037c6bf.hdr"
+                    ],
+                    "outputFiles": [
+                        "a1a00585-9acf-440a-bc28-426433049813.fits"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000022",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000025",
+                        "mDiffFit_00000027",
+                        "mDiffFit_00000029",
+                        "mBackground_00000034"
+                    ],
+                    "inputFiles": [
+                        "5a425b78-8ae9-4b36-8a88-4adec1c4d438.fits",
+                        "ba300153-dc77-40f2-b0ad-32ebd53db662.hdr"
+                    ],
+                    "outputFiles": [
+                        "12a6efd6-fa5f-4e5f-a2fb-e958f3698a22.fits"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000023",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000026",
+                        "mDiffFit_00000028",
+                        "mDiffFit_00000029",
+                        "mBackground_00000035"
+                    ],
+                    "inputFiles": [
+                        "64994704-2d94-4d8f-bd74-7e965ea33db6.fits",
+                        "f8142b9e-9854-43a0-9059-be1937f724c3.hdr"
+                    ],
+                    "outputFiles": [
+                        "8d64777c-36a2-4917-bc21-1c867e7565dd.fits"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000024",
+                    "parents": [
+                        "mProject_00000020",
+                        "mProject_00000021"
+                    ],
+                    "children": [
+                        "mConcatFit_00000030"
+                    ],
+                    "inputFiles": [
+                        "bb14aaaa-9c42-462f-b317-d98010339224.fits",
+                        "a1a00585-9acf-440a-bc28-426433049813.fits",
+                        "4774e69e-f8ee-4b9b-a6d6-893aba41d853.hdr"
+                    ],
+                    "outputFiles": [
+                        "bcf84ab4-8131-49b5-aad7-bb6759a84211.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000025",
+                    "parents": [
+                        "mProject_00000020",
+                        "mProject_00000022"
+                    ],
+                    "children": [
+                        "mConcatFit_00000030"
+                    ],
+                    "inputFiles": [
+                        "bb14aaaa-9c42-462f-b317-d98010339224.fits",
+                        "12a6efd6-fa5f-4e5f-a2fb-e958f3698a22.fits",
+                        "8407e73c-f469-4952-9c6c-cefd5f100682.hdr"
+                    ],
+                    "outputFiles": [
+                        "20ca9379-f749-4d92-bce2-5985589e3f8f.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000026",
+                    "parents": [
+                        "mProject_00000020",
+                        "mProject_00000023"
+                    ],
+                    "children": [
+                        "mConcatFit_00000030"
+                    ],
+                    "inputFiles": [
+                        "bb14aaaa-9c42-462f-b317-d98010339224.fits",
+                        "8d64777c-36a2-4917-bc21-1c867e7565dd.fits",
+                        "dfd0182f-9f23-4155-b053-b7f7a9d4d59b.hdr"
+                    ],
+                    "outputFiles": [
+                        "1e9ae15f-104f-4561-b913-184730c98bf6.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000027",
+                    "parents": [
+                        "mProject_00000021",
+                        "mProject_00000022"
+                    ],
+                    "children": [
+                        "mConcatFit_00000030"
+                    ],
+                    "inputFiles": [
+                        "a1a00585-9acf-440a-bc28-426433049813.fits",
+                        "12a6efd6-fa5f-4e5f-a2fb-e958f3698a22.fits",
+                        "6f2b337b-fd9a-4d24-8ed2-bb2c3b84d84a.hdr"
+                    ],
+                    "outputFiles": [
+                        "236f59d8-7113-42a9-8a00-51d60a0d19f9.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000028",
+                    "parents": [
+                        "mProject_00000021",
+                        "mProject_00000023"
+                    ],
+                    "children": [
+                        "mConcatFit_00000030"
+                    ],
+                    "inputFiles": [
+                        "a1a00585-9acf-440a-bc28-426433049813.fits",
+                        "8d64777c-36a2-4917-bc21-1c867e7565dd.fits",
+                        "71fa60af-ad50-4fad-ab61-3366373d2015.hdr"
+                    ],
+                    "outputFiles": [
+                        "840ee7fd-227c-469a-94c5-bf23527ec092.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000029",
+                    "parents": [
+                        "mProject_00000022",
+                        "mProject_00000023"
+                    ],
+                    "children": [
+                        "mConcatFit_00000030"
+                    ],
+                    "inputFiles": [
+                        "12a6efd6-fa5f-4e5f-a2fb-e958f3698a22.fits",
+                        "8d64777c-36a2-4917-bc21-1c867e7565dd.fits",
+                        "b27d28ae-e44a-4493-94fe-9dd2ad48eb7f.hdr"
+                    ],
+                    "outputFiles": [
+                        "1a9f72ab-5c18-475e-8b52-355c3d26494b.txt"
+                    ]
+                },
+                {
+                    "name": "mConcatFit",
+                    "id": "mConcatFit_00000030",
+                    "parents": [
+                        "mDiffFit_00000024",
+                        "mDiffFit_00000025",
+                        "mDiffFit_00000026",
+                        "mDiffFit_00000027",
+                        "mDiffFit_00000028",
+                        "mDiffFit_00000029"
+                    ],
+                    "children": [
+                        "mBgModel_00000031"
+                    ],
+                    "inputFiles": [
+                        "bcf84ab4-8131-49b5-aad7-bb6759a84211.txt",
+                        "20ca9379-f749-4d92-bce2-5985589e3f8f.txt",
+                        "1e9ae15f-104f-4561-b913-184730c98bf6.txt",
+                        "236f59d8-7113-42a9-8a00-51d60a0d19f9.txt",
+                        "840ee7fd-227c-469a-94c5-bf23527ec092.txt",
+                        "1a9f72ab-5c18-475e-8b52-355c3d26494b.txt",
+                        "34e2accf-c8c2-496c-b4d8-1880ba9a5b11.tbl"
+                    ],
+                    "outputFiles": [
+                        "005441cb-e105-45aa-a011-42221f8c5c2e.tbl"
+                    ]
+                },
+                {
+                    "name": "mBgModel",
+                    "id": "mBgModel_00000031",
+                    "parents": [
+                        "mConcatFit_00000030"
+                    ],
+                    "children": [
+                        "mBackground_00000032",
+                        "mBackground_00000033",
+                        "mBackground_00000034",
+                        "mBackground_00000035"
+                    ],
+                    "inputFiles": [
+                        "005441cb-e105-45aa-a011-42221f8c5c2e.tbl"
+                    ],
+                    "outputFiles": [
+                        "c640b064-aa8c-47b0-827a-d2ba60bbedcf.tbl"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000032",
+                    "parents": [
+                        "mProject_00000020",
+                        "mBgModel_00000031"
+                    ],
+                    "children": [
+                        "mImgtbl_00000036",
+                        "mAdd_00000037"
+                    ],
+                    "inputFiles": [
+                        "bb14aaaa-9c42-462f-b317-d98010339224.fits",
+                        "c640b064-aa8c-47b0-827a-d2ba60bbedcf.tbl"
+                    ],
+                    "outputFiles": [
+                        "f45e8345-124f-430b-84b1-fe5959ada26b.fits"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000033",
+                    "parents": [
+                        "mProject_00000021",
+                        "mBgModel_00000031"
+                    ],
+                    "children": [
+                        "mImgtbl_00000036",
+                        "mAdd_00000037"
+                    ],
+                    "inputFiles": [
+                        "a1a00585-9acf-440a-bc28-426433049813.fits",
+                        "c640b064-aa8c-47b0-827a-d2ba60bbedcf.tbl"
+                    ],
+                    "outputFiles": [
+                        "4f90d7a6-833d-4b43-b67f-c564a91d9509.fits"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000034",
+                    "parents": [
+                        "mProject_00000022",
+                        "mBgModel_00000031"
+                    ],
+                    "children": [
+                        "mImgtbl_00000036",
+                        "mAdd_00000037"
+                    ],
+                    "inputFiles": [
+                        "12a6efd6-fa5f-4e5f-a2fb-e958f3698a22.fits",
+                        "c640b064-aa8c-47b0-827a-d2ba60bbedcf.tbl"
+                    ],
+                    "outputFiles": [
+                        "5f5e9727-507d-456b-a0d9-6d47850446fa.fits"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000035",
+                    "parents": [
+                        "mProject_00000023",
+                        "mBgModel_00000031"
+                    ],
+                    "children": [
+                        "mImgtbl_00000036",
+                        "mAdd_00000037"
+                    ],
+                    "inputFiles": [
+                        "8d64777c-36a2-4917-bc21-1c867e7565dd.fits",
+                        "c640b064-aa8c-47b0-827a-d2ba60bbedcf.tbl"
+                    ],
+                    "outputFiles": [
+                        "89a28a79-be1a-427b-9f83-511c1c2f08ad.fits"
+                    ]
+                },
+                {
+                    "name": "mImgtbl",
+                    "id": "mImgtbl_00000036",
+                    "parents": [
+                        "mBackground_00000032",
+                        "mBackground_00000033",
+                        "mBackground_00000034",
+                        "mBackground_00000035"
+                    ],
+                    "children": [
+                        "mAdd_00000037"
+                    ],
+                    "inputFiles": [
+                        "f45e8345-124f-430b-84b1-fe5959ada26b.fits",
+                        "4f90d7a6-833d-4b43-b67f-c564a91d9509.fits",
+                        "5f5e9727-507d-456b-a0d9-6d47850446fa.fits",
+                        "89a28a79-be1a-427b-9f83-511c1c2f08ad.fits",
+                        "bdaf7289-78fd-43a5-b209-f93ff3e7f962.tbl"
+                    ],
+                    "outputFiles": [
+                        "077f8b8a-7bcb-4b6d-aef9-2e99df0c144d.tbl"
+                    ]
+                },
+                {
+                    "name": "mAdd",
+                    "id": "mAdd_00000037",
+                    "parents": [
+                        "mBackground_00000032",
+                        "mBackground_00000033",
+                        "mBackground_00000034",
+                        "mBackground_00000035",
+                        "mImgtbl_00000036"
+                    ],
+                    "children": [
+                        "mViewer_00000038",
+                        "mViewer_00000058"
+                    ],
+                    "inputFiles": [
+                        "f45e8345-124f-430b-84b1-fe5959ada26b.fits",
+                        "4f90d7a6-833d-4b43-b67f-c564a91d9509.fits",
+                        "5f5e9727-507d-456b-a0d9-6d47850446fa.fits",
+                        "89a28a79-be1a-427b-9f83-511c1c2f08ad.fits",
+                        "077f8b8a-7bcb-4b6d-aef9-2e99df0c144d.tbl",
+                        "15407c8e-65fe-4419-b31b-aa5bbc1796ea.hdr"
+                    ],
+                    "outputFiles": [
+                        "3cd42194-76c5-428e-a724-a7a555bcef27.fits"
+                    ]
+                },
+                {
+                    "name": "mViewer",
+                    "id": "mViewer_00000038",
+                    "parents": [
+                        "mAdd_00000037"
+                    ],
+                    "children": [],
+                    "inputFiles": [
+                        "3cd42194-76c5-428e-a724-a7a555bcef27.fits"
+                    ],
+                    "outputFiles": [
+                        "edecbf42-bed0-4d8a-a3e1-72e44dbf93f4.jpg",
+                        "9de17582-0e06-4498-97c0-305522407a81.png"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000039",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000043",
+                        "mDiffFit_00000044",
+                        "mDiffFit_00000045",
+                        "mBackground_00000051"
+                    ],
+                    "inputFiles": [
+                        "53b91392-6b5d-4700-bae9-311e9c796b2c.fits",
+                        "00674fe5-8db4-4dd2-82f1-e2a07163acc2.hdr"
+                    ],
+                    "outputFiles": [
+                        "907d4808-0af5-4a14-b178-223c6bd6c558.fits"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000040",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000043",
+                        "mDiffFit_00000046",
+                        "mDiffFit_00000047",
+                        "mBackground_00000052"
+                    ],
+                    "inputFiles": [
+                        "93d3c4f7-87c0-4e32-be38-578acf00d9fa.fits",
+                        "33982096-8582-41bd-88f9-6c8b5d21055b.hdr"
+                    ],
+                    "outputFiles": [
+                        "35933dfa-d4b2-4a01-836e-70ba440523cc.fits"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000041",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000044",
+                        "mDiffFit_00000046",
+                        "mDiffFit_00000048",
+                        "mBackground_00000053"
+                    ],
+                    "inputFiles": [
+                        "8d41b91d-f508-406d-ba04-a75845039d7e.fits",
+                        "04e6f405-aba5-48d6-b15e-37ad76bf433b.hdr"
+                    ],
+                    "outputFiles": [
+                        "6b62eeb4-ecb8-418b-8877-6f4d2f114890.fits"
+                    ]
+                },
+                {
+                    "name": "mProject",
+                    "id": "mProject_00000042",
+                    "parents": [],
+                    "children": [
+                        "mDiffFit_00000045",
+                        "mDiffFit_00000047",
+                        "mDiffFit_00000048",
+                        "mBackground_00000054"
+                    ],
+                    "inputFiles": [
+                        "f99c0e83-ffb4-4dc2-a2c5-8cfaa7027093.fits",
+                        "d5e23966-e043-4c19-b72f-99ffce945c03.hdr"
+                    ],
+                    "outputFiles": [
+                        "d67f21ca-5711-4225-95c5-108ec82cf59d.fits"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000043",
+                    "parents": [
+                        "mProject_00000039",
+                        "mProject_00000040"
+                    ],
+                    "children": [
+                        "mConcatFit_00000049"
+                    ],
+                    "inputFiles": [
+                        "907d4808-0af5-4a14-b178-223c6bd6c558.fits",
+                        "35933dfa-d4b2-4a01-836e-70ba440523cc.fits",
+                        "57dc08a7-5a4c-4ee1-beca-cc2d918b2ed7.hdr"
+                    ],
+                    "outputFiles": [
+                        "2191af46-42cf-43f5-86b9-d210ab0899b7.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000044",
+                    "parents": [
+                        "mProject_00000039",
+                        "mProject_00000041"
+                    ],
+                    "children": [
+                        "mConcatFit_00000049"
+                    ],
+                    "inputFiles": [
+                        "907d4808-0af5-4a14-b178-223c6bd6c558.fits",
+                        "6b62eeb4-ecb8-418b-8877-6f4d2f114890.fits",
+                        "afc2d254-29e5-4a96-bb43-99ee9154b704.hdr"
+                    ],
+                    "outputFiles": [
+                        "6972d16e-868e-4e3f-b370-3d49dec37073.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000045",
+                    "parents": [
+                        "mProject_00000039",
+                        "mProject_00000042"
+                    ],
+                    "children": [
+                        "mConcatFit_00000049"
+                    ],
+                    "inputFiles": [
+                        "907d4808-0af5-4a14-b178-223c6bd6c558.fits",
+                        "d67f21ca-5711-4225-95c5-108ec82cf59d.fits",
+                        "61cb8b4e-074c-419c-a695-4d216a8ec249.hdr"
+                    ],
+                    "outputFiles": [
+                        "a787c620-98a1-4e6f-96e4-69e2fae5f763.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000046",
+                    "parents": [
+                        "mProject_00000040",
+                        "mProject_00000041"
+                    ],
+                    "children": [
+                        "mConcatFit_00000049"
+                    ],
+                    "inputFiles": [
+                        "35933dfa-d4b2-4a01-836e-70ba440523cc.fits",
+                        "6b62eeb4-ecb8-418b-8877-6f4d2f114890.fits",
+                        "cce3b488-3d24-4f62-b075-243f8c012e02.hdr"
+                    ],
+                    "outputFiles": [
+                        "57240c0d-d846-4bfd-8daa-92d4e61c8ee6.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000047",
+                    "parents": [
+                        "mProject_00000040",
+                        "mProject_00000042"
+                    ],
+                    "children": [
+                        "mConcatFit_00000049"
+                    ],
+                    "inputFiles": [
+                        "35933dfa-d4b2-4a01-836e-70ba440523cc.fits",
+                        "d67f21ca-5711-4225-95c5-108ec82cf59d.fits",
+                        "fb33722a-6288-4fa4-a98e-d994a9e55040.hdr"
+                    ],
+                    "outputFiles": [
+                        "9089a3c2-098a-4ff8-a487-f3fae4a6ac73.txt"
+                    ]
+                },
+                {
+                    "name": "mDiffFit",
+                    "id": "mDiffFit_00000048",
+                    "parents": [
+                        "mProject_00000041",
+                        "mProject_00000042"
+                    ],
+                    "children": [
+                        "mConcatFit_00000049"
+                    ],
+                    "inputFiles": [
+                        "6b62eeb4-ecb8-418b-8877-6f4d2f114890.fits",
+                        "d67f21ca-5711-4225-95c5-108ec82cf59d.fits",
+                        "b938fbb9-a4e8-4b2e-97a1-c71ba1bb41b5.hdr"
+                    ],
+                    "outputFiles": [
+                        "0a87ff4e-1c74-49c6-8874-5379584fab83.txt"
+                    ]
+                },
+                {
+                    "name": "mConcatFit",
+                    "id": "mConcatFit_00000049",
+                    "parents": [
+                        "mDiffFit_00000043",
+                        "mDiffFit_00000044",
+                        "mDiffFit_00000045",
+                        "mDiffFit_00000046",
+                        "mDiffFit_00000047",
+                        "mDiffFit_00000048"
+                    ],
+                    "children": [
+                        "mBgModel_00000050"
+                    ],
+                    "inputFiles": [
+                        "2191af46-42cf-43f5-86b9-d210ab0899b7.txt",
+                        "6972d16e-868e-4e3f-b370-3d49dec37073.txt",
+                        "a787c620-98a1-4e6f-96e4-69e2fae5f763.txt",
+                        "57240c0d-d846-4bfd-8daa-92d4e61c8ee6.txt",
+                        "9089a3c2-098a-4ff8-a487-f3fae4a6ac73.txt",
+                        "0a87ff4e-1c74-49c6-8874-5379584fab83.txt",
+                        "7304233f-6831-4c4d-8704-b5535b01bc5e.tbl"
+                    ],
+                    "outputFiles": [
+                        "0ffea491-cb58-4a96-b933-be5b32dac989.tbl"
+                    ]
+                },
+                {
+                    "name": "mBgModel",
+                    "id": "mBgModel_00000050",
+                    "parents": [
+                        "mConcatFit_00000049"
+                    ],
+                    "children": [
+                        "mBackground_00000051",
+                        "mBackground_00000052",
+                        "mBackground_00000053",
+                        "mBackground_00000054"
+                    ],
+                    "inputFiles": [
+                        "0ffea491-cb58-4a96-b933-be5b32dac989.tbl"
+                    ],
+                    "outputFiles": [
+                        "61552ed5-8bd8-4b98-9324-b2c0f3f76316.tbl"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000051",
+                    "parents": [
+                        "mProject_00000039",
+                        "mBgModel_00000050"
+                    ],
+                    "children": [
+                        "mImgtbl_00000055",
+                        "mAdd_00000056"
+                    ],
+                    "inputFiles": [
+                        "907d4808-0af5-4a14-b178-223c6bd6c558.fits",
+                        "61552ed5-8bd8-4b98-9324-b2c0f3f76316.tbl"
+                    ],
+                    "outputFiles": [
+                        "333e05af-01a5-41e3-bb04-4697fa18ef7d.fits"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000052",
+                    "parents": [
+                        "mProject_00000040",
+                        "mBgModel_00000050"
+                    ],
+                    "children": [
+                        "mImgtbl_00000055",
+                        "mAdd_00000056"
+                    ],
+                    "inputFiles": [
+                        "35933dfa-d4b2-4a01-836e-70ba440523cc.fits",
+                        "61552ed5-8bd8-4b98-9324-b2c0f3f76316.tbl"
+                    ],
+                    "outputFiles": [
+                        "c47ce825-da54-4b4a-8d93-a1b39fc4cc32.fits"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000053",
+                    "parents": [
+                        "mProject_00000041",
+                        "mBgModel_00000050"
+                    ],
+                    "children": [
+                        "mImgtbl_00000055",
+                        "mAdd_00000056"
+                    ],
+                    "inputFiles": [
+                        "6b62eeb4-ecb8-418b-8877-6f4d2f114890.fits",
+                        "61552ed5-8bd8-4b98-9324-b2c0f3f76316.tbl"
+                    ],
+                    "outputFiles": [
+                        "46a9ccfc-979b-438f-8e0c-321097bb7660.fits"
+                    ]
+                },
+                {
+                    "name": "mBackground",
+                    "id": "mBackground_00000054",
+                    "parents": [
+                        "mProject_00000042",
+                        "mBgModel_00000050"
+                    ],
+                    "children": [
+                        "mImgtbl_00000055",
+                        "mAdd_00000056"
+                    ],
+                    "inputFiles": [
+                        "d67f21ca-5711-4225-95c5-108ec82cf59d.fits",
+                        "61552ed5-8bd8-4b98-9324-b2c0f3f76316.tbl"
+                    ],
+                    "outputFiles": [
+                        "1f83b5d7-6b60-4571-8d22-9eb96e85ae69.fits"
+                    ]
+                },
+                {
+                    "name": "mImgtbl",
+                    "id": "mImgtbl_00000055",
+                    "parents": [
+                        "mBackground_00000051",
+                        "mBackground_00000052",
+                        "mBackground_00000053",
+                        "mBackground_00000054"
+                    ],
+                    "children": [
+                        "mAdd_00000056"
+                    ],
+                    "inputFiles": [
+                        "333e05af-01a5-41e3-bb04-4697fa18ef7d.fits",
+                        "c47ce825-da54-4b4a-8d93-a1b39fc4cc32.fits",
+                        "46a9ccfc-979b-438f-8e0c-321097bb7660.fits",
+                        "1f83b5d7-6b60-4571-8d22-9eb96e85ae69.fits",
+                        "bba31018-4a70-458e-8cc6-20e843ac63f6.tbl"
+                    ],
+                    "outputFiles": [
+                        "ead9e03f-e682-41b9-8415-591bca3b0ea3.tbl"
+                    ]
+                },
+                {
+                    "name": "mAdd",
+                    "id": "mAdd_00000056",
+                    "parents": [
+                        "mBackground_00000051",
+                        "mBackground_00000052",
+                        "mBackground_00000053",
+                        "mBackground_00000054",
+                        "mImgtbl_00000055"
+                    ],
+                    "children": [
+                        "mViewer_00000057",
+                        "mViewer_00000058"
+                    ],
+                    "inputFiles": [
+                        "333e05af-01a5-41e3-bb04-4697fa18ef7d.fits",
+                        "c47ce825-da54-4b4a-8d93-a1b39fc4cc32.fits",
+                        "46a9ccfc-979b-438f-8e0c-321097bb7660.fits",
+                        "1f83b5d7-6b60-4571-8d22-9eb96e85ae69.fits",
+                        "ead9e03f-e682-41b9-8415-591bca3b0ea3.tbl",
+                        "522df7f6-84b4-4727-a924-3a422e957cb7.hdr"
+                    ],
+                    "outputFiles": [
+                        "7f797754-964a-43a7-a377-ef64814317b1.fits"
+                    ]
+                },
+                {
+                    "name": "mViewer",
+                    "id": "mViewer_00000057",
+                    "parents": [
+                        "mAdd_00000056"
+                    ],
+                    "children": [],
+                    "inputFiles": [
+                        "7f797754-964a-43a7-a377-ef64814317b1.fits"
+                    ],
+                    "outputFiles": [
+                        "91993661-6216-452e-b72f-0017efd56fb4.jpg",
+                        "98c30aa5-2c94-47da-8fa5-2159bcbb28da.png"
+                    ]
+                },
+                {
+                    "name": "mViewer",
+                    "id": "mViewer_00000058",
+                    "parents": [
+                        "mAdd_00000018",
+                        "mAdd_00000037",
+                        "mAdd_00000056"
+                    ],
+                    "children": [],
+                    "inputFiles": [
+                        "ee81d624-0df4-4ea5-b48e-191fd20cbc47.fits",
+                        "3cd42194-76c5-428e-a724-a7a555bcef27.fits",
+                        "7f797754-964a-43a7-a377-ef64814317b1.fits"
+                    ],
+                    "outputFiles": [
+                        "3a99ea5f-3e72-4fa2-80f5-fc4f382d41f4.jpg",
+                        "cd860704-4ece-445d-8eb1-d866f87ecf88.png"
+                    ]
+                }
+            ],
+            "files": [
+                {
+                    "id": "890a03eb-1732-4bd6-88fd-fb1ba8f39cdc.fits",
+                    "sizeInBytes": 4507320
+                },
+                {
+                    "id": "93461ff3-2603-48bc-80fb-9fc9562bea67.hdr",
+                    "sizeInBytes": 239
+                },
+                {
+                    "id": "8f71bb1a-b06a-4708-b707-41f6ec5ee0cf.fits",
+                    "sizeInBytes": 48135430
+                },
+                {
+                    "id": "a3edda91-19fa-4780-9a4a-0e86af56b4cd.fits",
+                    "sizeInBytes": 9647486
+                },
+                {
+                    "id": "3610d82c-e04e-4900-a89a-a61627921eef.hdr",
+                    "sizeInBytes": 127
+                },
+                {
+                    "id": "716aa03e-d372-4a0d-a2e2-2667fe03732b.fits",
+                    "sizeInBytes": 39377543
+                },
+                {
+                    "id": "2cad7509-00fd-43e2-9181-1bf96372ab2e.fits",
+                    "sizeInBytes": 7920718
+                },
+                {
+                    "id": "24a695b6-4fd1-4bd4-bbe0-eb90ac82a492.hdr",
+                    "sizeInBytes": 233
+                },
+                {
+                    "id": "6cdeb479-1706-4842-abd3-39bd4366260e.fits",
+                    "sizeInBytes": 45272028
+                },
+                {
+                    "id": "e2f397f4-50e8-4cd0-8eb5-890d640f36f0.fits",
+                    "sizeInBytes": 9017324
+                },
+                {
+                    "id": "cb740a59-bc6d-4635-8c42-497f65ca2a6e.hdr",
+                    "sizeInBytes": 286
+                },
+                {
+                    "id": "db418211-d8e7-4f86-8cf5-ba4fdd719e72.fits",
+                    "sizeInBytes": 55412443
+                },
+                {
+                    "id": "dbe25dc4-f75f-4c2e-afbf-92e6a642ee6c.hdr",
+                    "sizeInBytes": 237
+                },
+                {
+                    "id": "df7a75fd-35a0-425b-9ea2-4418b64411ca.txt",
+                    "sizeInBytes": 302
+                },
+                {
+                    "id": "0e24dd11-23da-45cb-846b-c0e67b6b007b.hdr",
+                    "sizeInBytes": 287
+                },
+                {
+                    "id": "2f5c7c55-37e8-4a50-96b6-3e24797341b6.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "bcc1b415-bca1-43eb-8c8b-ea274577158e.hdr",
+                    "sizeInBytes": 165
+                },
+                {
+                    "id": "5ee5625f-79bf-4da6-83b4-128828100902.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "4c6aeedb-f45d-43c1-a0c6-8cef93d48b0f.hdr",
+                    "sizeInBytes": 289
+                },
+                {
+                    "id": "c1dfa98c-20d1-4798-8e67-53512f51aa84.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "c9b813b2-8f78-4e84-9c9d-91832755c3db.hdr",
+                    "sizeInBytes": 214
+                },
+                {
+                    "id": "4bc6a086-6028-4028-82c5-450c959b1a83.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "f54d7acb-248a-4844-bf8d-c456eeae1775.hdr",
+                    "sizeInBytes": 285
+                },
+                {
+                    "id": "4dd94567-1381-4826-80e0-c09cd1de5aee.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "763f06a1-fdee-4513-a94e-83acdf305d50.tbl",
+                    "sizeInBytes": 29595
+                },
+                {
+                    "id": "aaaca061-d560-441c-9dae-46aea72a5acf.tbl",
+                    "sizeInBytes": 43097
+                },
+                {
+                    "id": "609298d1-d4ee-4daa-95b0-bad3770134f5.tbl",
+                    "sizeInBytes": 4002
+                },
+                {
+                    "id": "a2574c66-ca2f-4a22-8535-3780eed9da5c.fits",
+                    "sizeInBytes": 55002239
+                },
+                {
+                    "id": "6221bae5-c673-4b21-b955-850fde42c13e.fits",
+                    "sizeInBytes": 55002239
+                },
+                {
+                    "id": "03baae4e-49ba-44de-a5eb-134f235dfa8f.fits",
+                    "sizeInBytes": 55002240
+                },
+                {
+                    "id": "c58a4ef4-4633-45dc-a86b-96287d329ed8.fits",
+                    "sizeInBytes": 55002239
+                },
+                {
+                    "id": "c5b080e9-9926-48cf-8762-ce36c600d5bf.tbl",
+                    "sizeInBytes": 6871
+                },
+                {
+                    "id": "4514b170-e453-41ff-be22-62a041db9d1e.tbl",
+                    "sizeInBytes": 18837
+                },
+                {
+                    "id": "40bf2bf0-3a11-478c-9dce-5c3952fe3831.hdr",
+                    "sizeInBytes": 250
+                },
+                {
+                    "id": "ee81d624-0df4-4ea5-b48e-191fd20cbc47.fits",
+                    "sizeInBytes": 414722880
+                },
+                {
+                    "id": "2019b6c7-f345-44bc-b044-3f66b94dcb6d.jpg",
+                    "sizeInBytes": 231099249
+                },
+                {
+                    "id": "689345a9-6a9f-43a6-a17c-b00f9f4078d8.png",
+                    "sizeInBytes": 2621944
+                },
+                {
+                    "id": "663ddb4d-e699-4c45-b070-9673d05d76c4.fits",
+                    "sizeInBytes": 1169934
+                },
+                {
+                    "id": "76ec7f7c-1c58-4036-a434-a9b9c0eca7f7.hdr",
+                    "sizeInBytes": 275
+                },
+                {
+                    "id": "bb14aaaa-9c42-462f-b317-d98010339224.fits",
+                    "sizeInBytes": 25414186
+                },
+                {
+                    "id": "8c996af4-43fe-4a81-8189-2a07289e589a.fits",
+                    "sizeInBytes": 7245191
+                },
+                {
+                    "id": "b6283ecb-b44f-45b6-a6db-e6158037c6bf.hdr",
+                    "sizeInBytes": 97
+                },
+                {
+                    "id": "a1a00585-9acf-440a-bc28-426433049813.fits",
+                    "sizeInBytes": 59405222
+                },
+                {
+                    "id": "5a425b78-8ae9-4b36-8a88-4adec1c4d438.fits",
+                    "sizeInBytes": 10082227
+                },
+                {
+                    "id": "ba300153-dc77-40f2-b0ad-32ebd53db662.hdr",
+                    "sizeInBytes": 299
+                },
+                {
+                    "id": "12a6efd6-fa5f-4e5f-a2fb-e958f3698a22.fits",
+                    "sizeInBytes": 8380078
+                },
+                {
+                    "id": "64994704-2d94-4d8f-bd74-7e965ea33db6.fits",
+                    "sizeInBytes": 9881823
+                },
+                {
+                    "id": "f8142b9e-9854-43a0-9059-be1937f724c3.hdr",
+                    "sizeInBytes": 212
+                },
+                {
+                    "id": "8d64777c-36a2-4917-bc21-1c867e7565dd.fits",
+                    "sizeInBytes": 36595607
+                },
+                {
+                    "id": "4774e69e-f8ee-4b9b-a6d6-893aba41d853.hdr",
+                    "sizeInBytes": 211
+                },
+                {
+                    "id": "bcf84ab4-8131-49b5-aad7-bb6759a84211.txt",
+                    "sizeInBytes": 302
+                },
+                {
+                    "id": "8407e73c-f469-4952-9c6c-cefd5f100682.hdr",
+                    "sizeInBytes": 204
+                },
+                {
+                    "id": "20ca9379-f749-4d92-bce2-5985589e3f8f.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "dfd0182f-9f23-4155-b053-b7f7a9d4d59b.hdr",
+                    "sizeInBytes": 136
+                },
+                {
+                    "id": "1e9ae15f-104f-4561-b913-184730c98bf6.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "6f2b337b-fd9a-4d24-8ed2-bb2c3b84d84a.hdr",
+                    "sizeInBytes": 96
+                },
+                {
+                    "id": "236f59d8-7113-42a9-8a00-51d60a0d19f9.txt",
+                    "sizeInBytes": 302
+                },
+                {
+                    "id": "71fa60af-ad50-4fad-ab61-3366373d2015.hdr",
+                    "sizeInBytes": 215
+                },
+                {
+                    "id": "840ee7fd-227c-469a-94c5-bf23527ec092.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "b27d28ae-e44a-4493-94fe-9dd2ad48eb7f.hdr",
+                    "sizeInBytes": 213
+                },
+                {
+                    "id": "1a9f72ab-5c18-475e-8b52-355c3d26494b.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "34e2accf-c8c2-496c-b4d8-1880ba9a5b11.tbl",
+                    "sizeInBytes": 27287
+                },
+                {
+                    "id": "005441cb-e105-45aa-a011-42221f8c5c2e.tbl",
+                    "sizeInBytes": 267144
+                },
+                {
+                    "id": "c640b064-aa8c-47b0-827a-d2ba60bbedcf.tbl",
+                    "sizeInBytes": 2370
+                },
+                {
+                    "id": "f45e8345-124f-430b-84b1-fe5959ada26b.fits",
+                    "sizeInBytes": 55002239
+                },
+                {
+                    "id": "4f90d7a6-833d-4b43-b67f-c564a91d9509.fits",
+                    "sizeInBytes": 55002239
+                },
+                {
+                    "id": "5f5e9727-507d-456b-a0d9-6d47850446fa.fits",
+                    "sizeInBytes": 55002239
+                },
+                {
+                    "id": "89a28a79-be1a-427b-9f83-511c1c2f08ad.fits",
+                    "sizeInBytes": 55002240
+                },
+                {
+                    "id": "bdaf7289-78fd-43a5-b209-f93ff3e7f962.tbl",
+                    "sizeInBytes": 6871
+                },
+                {
+                    "id": "077f8b8a-7bcb-4b6d-aef9-2e99df0c144d.tbl",
+                    "sizeInBytes": 18837
+                },
+                {
+                    "id": "15407c8e-65fe-4419-b31b-aa5bbc1796ea.hdr",
+                    "sizeInBytes": 278
+                },
+                {
+                    "id": "3cd42194-76c5-428e-a724-a7a555bcef27.fits",
+                    "sizeInBytes": 414722880
+                },
+                {
+                    "id": "edecbf42-bed0-4d8a-a3e1-72e44dbf93f4.jpg",
+                    "sizeInBytes": 27520915
+                },
+                {
+                    "id": "9de17582-0e06-4498-97c0-305522407a81.png",
+                    "sizeInBytes": 2621944
+                },
+                {
+                    "id": "53b91392-6b5d-4700-bae9-311e9c796b2c.fits",
+                    "sizeInBytes": 4686432
+                },
+                {
+                    "id": "00674fe5-8db4-4dd2-82f1-e2a07163acc2.hdr",
+                    "sizeInBytes": 221
+                },
+                {
+                    "id": "907d4808-0af5-4a14-b178-223c6bd6c558.fits",
+                    "sizeInBytes": 44411669
+                },
+                {
+                    "id": "93d3c4f7-87c0-4e32-be38-578acf00d9fa.fits",
+                    "sizeInBytes": 8810304
+                },
+                {
+                    "id": "33982096-8582-41bd-88f9-6c8b5d21055b.hdr",
+                    "sizeInBytes": 154
+                },
+                {
+                    "id": "35933dfa-d4b2-4a01-836e-70ba440523cc.fits",
+                    "sizeInBytes": 54936797
+                },
+                {
+                    "id": "8d41b91d-f508-406d-ba04-a75845039d7e.fits",
+                    "sizeInBytes": 9864999
+                },
+                {
+                    "id": "04e6f405-aba5-48d6-b15e-37ad76bf433b.hdr",
+                    "sizeInBytes": 282
+                },
+                {
+                    "id": "6b62eeb4-ecb8-418b-8877-6f4d2f114890.fits",
+                    "sizeInBytes": 50648353
+                },
+                {
+                    "id": "f99c0e83-ffb4-4dc2-a2c5-8cfaa7027093.fits",
+                    "sizeInBytes": 7349136
+                },
+                {
+                    "id": "d5e23966-e043-4c19-b72f-99ffce945c03.hdr",
+                    "sizeInBytes": 227
+                },
+                {
+                    "id": "d67f21ca-5711-4225-95c5-108ec82cf59d.fits",
+                    "sizeInBytes": 34034566
+                },
+                {
+                    "id": "57dc08a7-5a4c-4ee1-beca-cc2d918b2ed7.hdr",
+                    "sizeInBytes": 261
+                },
+                {
+                    "id": "2191af46-42cf-43f5-86b9-d210ab0899b7.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "afc2d254-29e5-4a96-bb43-99ee9154b704.hdr",
+                    "sizeInBytes": 176
+                },
+                {
+                    "id": "6972d16e-868e-4e3f-b370-3d49dec37073.txt",
+                    "sizeInBytes": 302
+                },
+                {
+                    "id": "61cb8b4e-074c-419c-a695-4d216a8ec249.hdr",
+                    "sizeInBytes": 231
+                },
+                {
+                    "id": "a787c620-98a1-4e6f-96e4-69e2fae5f763.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "cce3b488-3d24-4f62-b075-243f8c012e02.hdr",
+                    "sizeInBytes": 298
+                },
+                {
+                    "id": "57240c0d-d846-4bfd-8daa-92d4e61c8ee6.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "fb33722a-6288-4fa4-a98e-d994a9e55040.hdr",
+                    "sizeInBytes": 201
+                },
+                {
+                    "id": "9089a3c2-098a-4ff8-a487-f3fae4a6ac73.txt",
+                    "sizeInBytes": 302
+                },
+                {
+                    "id": "b938fbb9-a4e8-4b2e-97a1-c71ba1bb41b5.hdr",
+                    "sizeInBytes": 255
+                },
+                {
+                    "id": "0a87ff4e-1c74-49c6-8874-5379584fab83.txt",
+                    "sizeInBytes": 301
+                },
+                {
+                    "id": "7304233f-6831-4c4d-8704-b5535b01bc5e.tbl",
+                    "sizeInBytes": 27287
+                },
+                {
+                    "id": "0ffea491-cb58-4a96-b933-be5b32dac989.tbl",
+                    "sizeInBytes": 43097
+                },
+                {
+                    "id": "61552ed5-8bd8-4b98-9324-b2c0f3f76316.tbl",
+                    "sizeInBytes": 2370
+                },
+                {
+                    "id": "333e05af-01a5-41e3-bb04-4697fa18ef7d.fits",
+                    "sizeInBytes": 55002239
+                },
+                {
+                    "id": "c47ce825-da54-4b4a-8d93-a1b39fc4cc32.fits",
+                    "sizeInBytes": 55002239
+                },
+                {
+                    "id": "46a9ccfc-979b-438f-8e0c-321097bb7660.fits",
+                    "sizeInBytes": 55002239
+                },
+                {
+                    "id": "1f83b5d7-6b60-4571-8d22-9eb96e85ae69.fits",
+                    "sizeInBytes": 55002239
+                },
+                {
+                    "id": "bba31018-4a70-458e-8cc6-20e843ac63f6.tbl",
+                    "sizeInBytes": 8183
+                },
+                {
+                    "id": "ead9e03f-e682-41b9-8415-591bca3b0ea3.tbl",
+                    "sizeInBytes": 18837
+                },
+                {
+                    "id": "522df7f6-84b4-4727-a924-3a422e957cb7.hdr",
+                    "sizeInBytes": 253
+                },
+                {
+                    "id": "7f797754-964a-43a7-a377-ef64814317b1.fits",
+                    "sizeInBytes": 414722880
+                },
+                {
+                    "id": "91993661-6216-452e-b72f-0017efd56fb4.jpg",
+                    "sizeInBytes": 10139422
+                },
+                {
+                    "id": "98c30aa5-2c94-47da-8fa5-2159bcbb28da.png",
+                    "sizeInBytes": 2621944
+                },
+                {
+                    "id": "3a99ea5f-3e72-4fa2-80f5-fc4f382d41f4.jpg",
+                    "sizeInBytes": 10139422
+                },
+                {
+                    "id": "cd860704-4ece-445d-8eb1-d866f87ecf88.png",
+                    "sizeInBytes": 2621944
+                }
+            ],
+            "metrics": {
+                "numberOfTasks": 58,
+                "numberOfFiles": 113,
+                "sumOfFileSizesInBytes": 2786326625,
+                "numberOfLevels": 8,
+                "minimumWidth": 3,
+                "maximumWidth": 18
+            }
+        },
+        "execution": {
+            "makespanInSeconds": 0.0,
+            "executedAt": "2026-12-11T17:29:50.195351+01:00",
+            "tasks": [
+                {
+                    "id": "mProject_00000001",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mProject_00000002",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mProject_00000003",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mProject_00000004",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000005",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000006",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000007",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000008",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000009",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000010",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mConcatFit_00000011",
+                    "runtimeInSeconds": 1.239,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mConcatFit"
+                    }
+                },
+                {
+                    "id": "mBgModel_00000012",
+                    "runtimeInSeconds": 11.053,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBgModel"
+                    }
+                },
+                {
+                    "id": "mBackground_00000013",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mBackground_00000014",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mBackground_00000015",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mBackground_00000016",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mImgtbl_00000017",
+                    "runtimeInSeconds": 0.176,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mImgtbl"
+                    }
+                },
+                {
+                    "id": "mAdd_00000018",
+                    "runtimeInSeconds": 2.316,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mAdd"
+                    }
+                },
+                {
+                    "id": "mViewer_00000019",
+                    "runtimeInSeconds": 68.368,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mViewer"
+                    }
+                },
+                {
+                    "id": "mProject_00000020",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mProject_00000021",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mProject_00000022",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mProject_00000023",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000024",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000025",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000026",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000027",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000028",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000029",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mConcatFit_00000030",
+                    "runtimeInSeconds": 1.239,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mConcatFit"
+                    }
+                },
+                {
+                    "id": "mBgModel_00000031",
+                    "runtimeInSeconds": 11.053,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBgModel"
+                    }
+                },
+                {
+                    "id": "mBackground_00000032",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mBackground_00000033",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mBackground_00000034",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mBackground_00000035",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mImgtbl_00000036",
+                    "runtimeInSeconds": 1.761,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mImgtbl"
+                    }
+                },
+                {
+                    "id": "mAdd_00000037",
+                    "runtimeInSeconds": 18.81,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mAdd"
+                    }
+                },
+                {
+                    "id": "mViewer_00000038",
+                    "runtimeInSeconds": 68.368,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mViewer"
+                    }
+                },
+                {
+                    "id": "mProject_00000039",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mProject_00000040",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mProject_00000041",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mProject_00000042",
+                    "runtimeInSeconds": 1263.481,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mProject"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000043",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000044",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000045",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000046",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000047",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mDiffFit_00000048",
+                    "runtimeInSeconds": 46.525,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mDiffFit"
+                    }
+                },
+                {
+                    "id": "mConcatFit_00000049",
+                    "runtimeInSeconds": 2.497,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mConcatFit"
+                    }
+                },
+                {
+                    "id": "mBgModel_00000050",
+                    "runtimeInSeconds": 11.053,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBgModel"
+                    }
+                },
+                {
+                    "id": "mBackground_00000051",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mBackground_00000052",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mBackground_00000053",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mBackground_00000054",
+                    "runtimeInSeconds": 114.103,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mBackground"
+                    }
+                },
+                {
+                    "id": "mImgtbl_00000055",
+                    "runtimeInSeconds": 1.451,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mImgtbl"
+                    }
+                },
+                {
+                    "id": "mAdd_00000056",
+                    "runtimeInSeconds": 2.316,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mAdd"
+                    }
+                },
+                {
+                    "id": "mViewer_00000057",
+                    "runtimeInSeconds": 68.368,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mViewer"
+                    }
+                },
+                {
+                    "id": "mViewer_00000058",
+                    "runtimeInSeconds": 68.368,
+                    "coreCount": 1,
+                    "command": {
+                        "program": "mViewer"
+                    }
+                }
+            ],
+            "metrics": {
+                "sumTaskRuntimesInSeconds": 17706.894
+            }
+        }
+    },
+    "runtimeSystem": {
+        "name": "WfCommons",
+        "version": "unknown",
+        "url": "https://docs.wfcommons.org/en/v1.6/"
+    }
+}

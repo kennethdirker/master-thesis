@@ -1,0 +1,815 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+#
+# Copyright (c) 2023-2024 The WfCommons Team.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+
+import argparse
+import json
+import logging
+import os
+import pathlib
+import random
+import sys
+import time
+
+from dask.distributed import Client
+
+
+logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+
+
+def build_dask_client():
+    """
+    Feel free to modify this to target your local dask configuration
+
+    Lots of info there:
+    https://docs.dask.org/en/stable/configuration.html
+    https://dask.pydata.org/en/latest/scheduling.html
+    """
+    cpu_count = 2  
+    threads_per_cpu = 2
+    return Client(n_workers=cpu_count, threads_per_worker=threads_per_cpu)
+
+
+class WorkflowTask:
+    def __init__(self,
+                 dag_id: str = None,
+                 name: str = None,
+                 command_arguments: list[str] = None,
+                 inputs: list[str] = None,
+                 outputs: list[str] = None,
+                 simulate: bool = False,
+                 randomizer: random.Random = random.Random(),
+                 simulate_minimum_execution_time: float = 0.1,
+                 simulate_maximum_execution_time: float = 1.1,
+                 execution_time: float = None,  # This is an execution output
+                 ):
+        self.dag_id = dag_id
+        self.name = name
+        self.command_arguments = command_arguments
+        self.inputs = inputs
+        self.outputs = outputs
+        self.simulate = simulate
+        self.randomizer = randomizer
+        self.simulate_minimum_execution_time = simulate_minimum_execution_time
+        self.simulate_maximum_execution_time = simulate_maximum_execution_time
+        self.execution_time = execution_time
+
+    def simulate_execution(self):
+        time.sleep(self.randomizer.uniform(self.simulate_minimum_execution_time,
+                                           self.simulate_maximum_execution_time))
+
+
+def execute_task(task: WorkflowTask, fut_inputs_list) -> WorkflowTask:
+    """
+    :param task: The task to be executed (it holds all relevant information)
+    :param fut_inputs_list: Unused here but necessary for dask to build its own DAG
+    :return:
+    """
+    logger.info("Executing task %s/%s: %s / in=%s / out=%s" % (task.name, task.dag_id, task.command_arguments, task.inputs, task.outputs))
+    start = time.time()
+    if task.simulate or task.command_arguments is None or len(task.command_arguments) == 0:
+        logger.info("Simulating execution of task %s" % task.name)
+        # Pretend we do something/Wait some time
+        task.simulate_execution()
+        for output in task.outputs:
+            logger.debug("Simulating %s => %s" % (task.command_arguments, output))
+            pathlib.Path(output).touch()
+    else:
+        command = " ".join(task.command_arguments)
+        logger.info("Running command for task %s/%s: %s" % (task.name, task.dag_id, command))
+        os.system(command)  # TODO Use subprocess?
+    task.execution_time = time.time()-start
+    logger.info("End of task %s/%s (%f)" % (task.name, task.dag_id, task.execution_time))
+    return task
+
+
+def run_workflow(client, simulate: bool, seed: int=42) -> list[WorkflowTask]:
+    randomizer = random.Random(seed)
+    TASKS = {}
+    TASKS['mProject_00000001'] = WorkflowTask(dag_id = 'mProject_00000001',
+                 name = 'mProject_00000001',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000001', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000001_outfile_0001": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0001"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0001'],
+                 outputs = ['dask-wf/data/mProject_00000001_outfile_0001'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000002'] = WorkflowTask(dag_id = 'mProject_00000002',
+                 name = 'mProject_00000002',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000002', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000002_outfile_0002": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0002"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0002'],
+                 outputs = ['dask-wf/data/mProject_00000002_outfile_0002'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000003'] = WorkflowTask(dag_id = 'mProject_00000003',
+                 name = 'mProject_00000003',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000003', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000003_outfile_0003": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0003"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0003'],
+                 outputs = ['dask-wf/data/mProject_00000003_outfile_0003'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000004'] = WorkflowTask(dag_id = 'mProject_00000004',
+                 name = 'mProject_00000004',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000004', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000004_outfile_0004": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0004"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0004'],
+                 outputs = ['dask-wf/data/mProject_00000004_outfile_0004'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000005'] = WorkflowTask(dag_id = 'mDiffFit_00000005',
+                 name = 'mDiffFit_00000005',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000005', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000005_outfile_0005": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000001_outfile_0001", "dask-wf/data/mProject_00000002_outfile_0002"]\''],
+                 inputs = ['dask-wf/data/mProject_00000001_outfile_0001', 'dask-wf/data/mProject_00000002_outfile_0002'],
+                 outputs = ['dask-wf/data/mDiffFit_00000005_outfile_0005'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000006'] = WorkflowTask(dag_id = 'mDiffFit_00000006',
+                 name = 'mDiffFit_00000006',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000006', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000006_outfile_0006": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000001_outfile_0001", "dask-wf/data/mProject_00000003_outfile_0003"]\''],
+                 inputs = ['dask-wf/data/mProject_00000001_outfile_0001', 'dask-wf/data/mProject_00000003_outfile_0003'],
+                 outputs = ['dask-wf/data/mDiffFit_00000006_outfile_0006'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000007'] = WorkflowTask(dag_id = 'mDiffFit_00000007',
+                 name = 'mDiffFit_00000007',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000007', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000007_outfile_0007": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000004_outfile_0004", "dask-wf/data/mProject_00000001_outfile_0001"]\''],
+                 inputs = ['dask-wf/data/mProject_00000004_outfile_0004', 'dask-wf/data/mProject_00000001_outfile_0001'],
+                 outputs = ['dask-wf/data/mDiffFit_00000007_outfile_0007'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000008'] = WorkflowTask(dag_id = 'mDiffFit_00000008',
+                 name = 'mDiffFit_00000008',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000008', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000008_outfile_0008": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000003_outfile_0003", "dask-wf/data/mProject_00000002_outfile_0002"]\''],
+                 inputs = ['dask-wf/data/mProject_00000003_outfile_0003', 'dask-wf/data/mProject_00000002_outfile_0002'],
+                 outputs = ['dask-wf/data/mDiffFit_00000008_outfile_0008'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000009'] = WorkflowTask(dag_id = 'mDiffFit_00000009',
+                 name = 'mDiffFit_00000009',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000009', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000009_outfile_0009": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000004_outfile_0004", "dask-wf/data/mProject_00000002_outfile_0002"]\''],
+                 inputs = ['dask-wf/data/mProject_00000004_outfile_0004', 'dask-wf/data/mProject_00000002_outfile_0002'],
+                 outputs = ['dask-wf/data/mDiffFit_00000009_outfile_0009'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000010'] = WorkflowTask(dag_id = 'mDiffFit_00000010',
+                 name = 'mDiffFit_00000010',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000010', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000010_outfile_0010": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000004_outfile_0004", "dask-wf/data/mProject_00000003_outfile_0003"]\''],
+                 inputs = ['dask-wf/data/mProject_00000004_outfile_0004', 'dask-wf/data/mProject_00000003_outfile_0003'],
+                 outputs = ['dask-wf/data/mDiffFit_00000010_outfile_0010'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mConcatFit_00000011'] = WorkflowTask(dag_id = 'mConcatFit_00000011',
+                 name = 'mConcatFit_00000011',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mConcatFit_00000011', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mConcatFit_00000011_outfile_0011": 114286}\'', '--input-files \'["dask-wf/data/mDiffFit_00000010_outfile_0010", "dask-wf/data/mDiffFit_00000006_outfile_0006", "dask-wf/data/mDiffFit_00000005_outfile_0005", "dask-wf/data/mDiffFit_00000008_outfile_0008", "dask-wf/data/mDiffFit_00000007_outfile_0007", "dask-wf/data/mDiffFit_00000009_outfile_0009"]\''],
+                 inputs = ['dask-wf/data/mDiffFit_00000010_outfile_0010', 'dask-wf/data/mDiffFit_00000006_outfile_0006', 'dask-wf/data/mDiffFit_00000005_outfile_0005', 'dask-wf/data/mDiffFit_00000008_outfile_0008', 'dask-wf/data/mDiffFit_00000007_outfile_0007', 'dask-wf/data/mDiffFit_00000009_outfile_0009'],
+                 outputs = ['dask-wf/data/mConcatFit_00000011_outfile_0011'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBgModel_00000012'] = WorkflowTask(dag_id = 'mBgModel_00000012',
+                 name = 'mBgModel_00000012',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBgModel_00000012', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBgModel_00000012_outfile_0012": 114286}\'', '--input-files \'["dask-wf/data/mConcatFit_00000011_outfile_0011"]\''],
+                 inputs = ['dask-wf/data/mConcatFit_00000011_outfile_0011'],
+                 outputs = ['dask-wf/data/mBgModel_00000012_outfile_0012'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000013'] = WorkflowTask(dag_id = 'mBackground_00000013',
+                 name = 'mBackground_00000013',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000013', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000013_outfile_0013": 114286}\'', '--input-files \'["dask-wf/data/mBgModel_00000012_outfile_0012", "dask-wf/data/mProject_00000001_outfile_0001"]\''],
+                 inputs = ['dask-wf/data/mBgModel_00000012_outfile_0012', 'dask-wf/data/mProject_00000001_outfile_0001'],
+                 outputs = ['dask-wf/data/mBackground_00000013_outfile_0013'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000014'] = WorkflowTask(dag_id = 'mBackground_00000014',
+                 name = 'mBackground_00000014',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000014', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000014_outfile_0014": 114286}\'', '--input-files \'["dask-wf/data/mBgModel_00000012_outfile_0012", "dask-wf/data/mProject_00000002_outfile_0002"]\''],
+                 inputs = ['dask-wf/data/mBgModel_00000012_outfile_0012', 'dask-wf/data/mProject_00000002_outfile_0002'],
+                 outputs = ['dask-wf/data/mBackground_00000014_outfile_0014'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000015'] = WorkflowTask(dag_id = 'mBackground_00000015',
+                 name = 'mBackground_00000015',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000015', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000015_outfile_0015": 114286}\'', '--input-files \'["dask-wf/data/mBgModel_00000012_outfile_0012", "dask-wf/data/mProject_00000003_outfile_0003"]\''],
+                 inputs = ['dask-wf/data/mBgModel_00000012_outfile_0012', 'dask-wf/data/mProject_00000003_outfile_0003'],
+                 outputs = ['dask-wf/data/mBackground_00000015_outfile_0015'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000016'] = WorkflowTask(dag_id = 'mBackground_00000016',
+                 name = 'mBackground_00000016',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000016', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000016_outfile_0016": 114286}\'', '--input-files \'["dask-wf/data/mBgModel_00000012_outfile_0012", "dask-wf/data/mProject_00000004_outfile_0004"]\''],
+                 inputs = ['dask-wf/data/mBgModel_00000012_outfile_0012', 'dask-wf/data/mProject_00000004_outfile_0004'],
+                 outputs = ['dask-wf/data/mBackground_00000016_outfile_0016'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mImgtbl_00000017'] = WorkflowTask(dag_id = 'mImgtbl_00000017',
+                 name = 'mImgtbl_00000017',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mImgtbl_00000017', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mImgtbl_00000017_outfile_0017": 114286}\'', '--input-files \'["dask-wf/data/mBackground_00000015_outfile_0015", "dask-wf/data/mBackground_00000014_outfile_0014", "dask-wf/data/mBackground_00000016_outfile_0016", "dask-wf/data/mBackground_00000013_outfile_0013"]\''],
+                 inputs = ['dask-wf/data/mBackground_00000015_outfile_0015', 'dask-wf/data/mBackground_00000014_outfile_0014', 'dask-wf/data/mBackground_00000016_outfile_0016', 'dask-wf/data/mBackground_00000013_outfile_0013'],
+                 outputs = ['dask-wf/data/mImgtbl_00000017_outfile_0017'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mAdd_00000018'] = WorkflowTask(dag_id = 'mAdd_00000018',
+                 name = 'mAdd_00000018',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mAdd_00000018', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mAdd_00000018_outfile_0018": 114286}\'', '--input-files \'["dask-wf/data/mBackground_00000015_outfile_0015", "dask-wf/data/mBackground_00000014_outfile_0014", "dask-wf/data/mBackground_00000016_outfile_0016", "dask-wf/data/mImgtbl_00000017_outfile_0017", "dask-wf/data/mBackground_00000013_outfile_0013"]\''],
+                 inputs = ['dask-wf/data/mBackground_00000015_outfile_0015', 'dask-wf/data/mBackground_00000014_outfile_0014', 'dask-wf/data/mBackground_00000016_outfile_0016', 'dask-wf/data/mImgtbl_00000017_outfile_0017', 'dask-wf/data/mBackground_00000013_outfile_0013'],
+                 outputs = ['dask-wf/data/mAdd_00000018_outfile_0018'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mViewer_00000019'] = WorkflowTask(dag_id = 'mViewer_00000019',
+                 name = 'mViewer_00000019',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mViewer_00000019', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mViewer_00000019_outfile_0019": 114286}\'', '--input-files \'["dask-wf/data/mAdd_00000018_outfile_0018"]\''],
+                 inputs = ['dask-wf/data/mAdd_00000018_outfile_0018'],
+                 outputs = ['dask-wf/data/mViewer_00000019_outfile_0019'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000020'] = WorkflowTask(dag_id = 'mProject_00000020',
+                 name = 'mProject_00000020',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000020', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000020_outfile_0020": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0005"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0005'],
+                 outputs = ['dask-wf/data/mProject_00000020_outfile_0020'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000021'] = WorkflowTask(dag_id = 'mProject_00000021',
+                 name = 'mProject_00000021',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000021', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000021_outfile_0021": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0006"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0006'],
+                 outputs = ['dask-wf/data/mProject_00000021_outfile_0021'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000022'] = WorkflowTask(dag_id = 'mProject_00000022',
+                 name = 'mProject_00000022',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000022', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000022_outfile_0022": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0007"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0007'],
+                 outputs = ['dask-wf/data/mProject_00000022_outfile_0022'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000023'] = WorkflowTask(dag_id = 'mProject_00000023',
+                 name = 'mProject_00000023',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000023', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000023_outfile_0023": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0008"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0008'],
+                 outputs = ['dask-wf/data/mProject_00000023_outfile_0023'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000024'] = WorkflowTask(dag_id = 'mDiffFit_00000024',
+                 name = 'mDiffFit_00000024',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000024', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000024_outfile_0024": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000020_outfile_0020", "dask-wf/data/mProject_00000021_outfile_0021"]\''],
+                 inputs = ['dask-wf/data/mProject_00000020_outfile_0020', 'dask-wf/data/mProject_00000021_outfile_0021'],
+                 outputs = ['dask-wf/data/mDiffFit_00000024_outfile_0024'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000025'] = WorkflowTask(dag_id = 'mDiffFit_00000025',
+                 name = 'mDiffFit_00000025',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000025', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000025_outfile_0025": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000022_outfile_0022", "dask-wf/data/mProject_00000020_outfile_0020"]\''],
+                 inputs = ['dask-wf/data/mProject_00000022_outfile_0022', 'dask-wf/data/mProject_00000020_outfile_0020'],
+                 outputs = ['dask-wf/data/mDiffFit_00000025_outfile_0025'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000026'] = WorkflowTask(dag_id = 'mDiffFit_00000026',
+                 name = 'mDiffFit_00000026',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000026', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000026_outfile_0026": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000020_outfile_0020", "dask-wf/data/mProject_00000023_outfile_0023"]\''],
+                 inputs = ['dask-wf/data/mProject_00000020_outfile_0020', 'dask-wf/data/mProject_00000023_outfile_0023'],
+                 outputs = ['dask-wf/data/mDiffFit_00000026_outfile_0026'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000027'] = WorkflowTask(dag_id = 'mDiffFit_00000027',
+                 name = 'mDiffFit_00000027',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000027', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000027_outfile_0027": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000022_outfile_0022", "dask-wf/data/mProject_00000021_outfile_0021"]\''],
+                 inputs = ['dask-wf/data/mProject_00000022_outfile_0022', 'dask-wf/data/mProject_00000021_outfile_0021'],
+                 outputs = ['dask-wf/data/mDiffFit_00000027_outfile_0027'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000028'] = WorkflowTask(dag_id = 'mDiffFit_00000028',
+                 name = 'mDiffFit_00000028',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000028', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000028_outfile_0028": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000023_outfile_0023", "dask-wf/data/mProject_00000021_outfile_0021"]\''],
+                 inputs = ['dask-wf/data/mProject_00000023_outfile_0023', 'dask-wf/data/mProject_00000021_outfile_0021'],
+                 outputs = ['dask-wf/data/mDiffFit_00000028_outfile_0028'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000029'] = WorkflowTask(dag_id = 'mDiffFit_00000029',
+                 name = 'mDiffFit_00000029',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000029', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000029_outfile_0029": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000022_outfile_0022", "dask-wf/data/mProject_00000023_outfile_0023"]\''],
+                 inputs = ['dask-wf/data/mProject_00000022_outfile_0022', 'dask-wf/data/mProject_00000023_outfile_0023'],
+                 outputs = ['dask-wf/data/mDiffFit_00000029_outfile_0029'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mConcatFit_00000030'] = WorkflowTask(dag_id = 'mConcatFit_00000030',
+                 name = 'mConcatFit_00000030',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mConcatFit_00000030', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mConcatFit_00000030_outfile_0030": 114286}\'', '--input-files \'["dask-wf/data/mDiffFit_00000026_outfile_0026", "dask-wf/data/mDiffFit_00000028_outfile_0028", "dask-wf/data/mDiffFit_00000029_outfile_0029", "dask-wf/data/mDiffFit_00000025_outfile_0025", "dask-wf/data/mDiffFit_00000024_outfile_0024", "dask-wf/data/mDiffFit_00000027_outfile_0027"]\''],
+                 inputs = ['dask-wf/data/mDiffFit_00000026_outfile_0026', 'dask-wf/data/mDiffFit_00000028_outfile_0028', 'dask-wf/data/mDiffFit_00000029_outfile_0029', 'dask-wf/data/mDiffFit_00000025_outfile_0025', 'dask-wf/data/mDiffFit_00000024_outfile_0024', 'dask-wf/data/mDiffFit_00000027_outfile_0027'],
+                 outputs = ['dask-wf/data/mConcatFit_00000030_outfile_0030'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBgModel_00000031'] = WorkflowTask(dag_id = 'mBgModel_00000031',
+                 name = 'mBgModel_00000031',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBgModel_00000031', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBgModel_00000031_outfile_0031": 114286}\'', '--input-files \'["dask-wf/data/mConcatFit_00000030_outfile_0030"]\''],
+                 inputs = ['dask-wf/data/mConcatFit_00000030_outfile_0030'],
+                 outputs = ['dask-wf/data/mBgModel_00000031_outfile_0031'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000032'] = WorkflowTask(dag_id = 'mBackground_00000032',
+                 name = 'mBackground_00000032',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000032', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000032_outfile_0032": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000020_outfile_0020", "dask-wf/data/mBgModel_00000031_outfile_0031"]\''],
+                 inputs = ['dask-wf/data/mProject_00000020_outfile_0020', 'dask-wf/data/mBgModel_00000031_outfile_0031'],
+                 outputs = ['dask-wf/data/mBackground_00000032_outfile_0032'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000033'] = WorkflowTask(dag_id = 'mBackground_00000033',
+                 name = 'mBackground_00000033',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000033', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000033_outfile_0033": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000021_outfile_0021", "dask-wf/data/mBgModel_00000031_outfile_0031"]\''],
+                 inputs = ['dask-wf/data/mProject_00000021_outfile_0021', 'dask-wf/data/mBgModel_00000031_outfile_0031'],
+                 outputs = ['dask-wf/data/mBackground_00000033_outfile_0033'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000034'] = WorkflowTask(dag_id = 'mBackground_00000034',
+                 name = 'mBackground_00000034',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000034', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000034_outfile_0034": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000022_outfile_0022", "dask-wf/data/mBgModel_00000031_outfile_0031"]\''],
+                 inputs = ['dask-wf/data/mProject_00000022_outfile_0022', 'dask-wf/data/mBgModel_00000031_outfile_0031'],
+                 outputs = ['dask-wf/data/mBackground_00000034_outfile_0034'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000035'] = WorkflowTask(dag_id = 'mBackground_00000035',
+                 name = 'mBackground_00000035',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000035', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000035_outfile_0035": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000023_outfile_0023", "dask-wf/data/mBgModel_00000031_outfile_0031"]\''],
+                 inputs = ['dask-wf/data/mProject_00000023_outfile_0023', 'dask-wf/data/mBgModel_00000031_outfile_0031'],
+                 outputs = ['dask-wf/data/mBackground_00000035_outfile_0035'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mImgtbl_00000036'] = WorkflowTask(dag_id = 'mImgtbl_00000036',
+                 name = 'mImgtbl_00000036',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mImgtbl_00000036', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mImgtbl_00000036_outfile_0036": 114286}\'', '--input-files \'["dask-wf/data/mBackground_00000035_outfile_0035", "dask-wf/data/mBackground_00000032_outfile_0032", "dask-wf/data/mBackground_00000033_outfile_0033", "dask-wf/data/mBackground_00000034_outfile_0034"]\''],
+                 inputs = ['dask-wf/data/mBackground_00000035_outfile_0035', 'dask-wf/data/mBackground_00000032_outfile_0032', 'dask-wf/data/mBackground_00000033_outfile_0033', 'dask-wf/data/mBackground_00000034_outfile_0034'],
+                 outputs = ['dask-wf/data/mImgtbl_00000036_outfile_0036'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mAdd_00000037'] = WorkflowTask(dag_id = 'mAdd_00000037',
+                 name = 'mAdd_00000037',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mAdd_00000037', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mAdd_00000037_outfile_0037": 114286}\'', '--input-files \'["dask-wf/data/mBackground_00000032_outfile_0032", "dask-wf/data/mImgtbl_00000036_outfile_0036", "dask-wf/data/mBackground_00000035_outfile_0035", "dask-wf/data/mBackground_00000033_outfile_0033", "dask-wf/data/mBackground_00000034_outfile_0034"]\''],
+                 inputs = ['dask-wf/data/mBackground_00000032_outfile_0032', 'dask-wf/data/mImgtbl_00000036_outfile_0036', 'dask-wf/data/mBackground_00000035_outfile_0035', 'dask-wf/data/mBackground_00000033_outfile_0033', 'dask-wf/data/mBackground_00000034_outfile_0034'],
+                 outputs = ['dask-wf/data/mAdd_00000037_outfile_0037'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mViewer_00000038'] = WorkflowTask(dag_id = 'mViewer_00000038',
+                 name = 'mViewer_00000038',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mViewer_00000038', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mViewer_00000038_outfile_0038": 114286}\'', '--input-files \'["dask-wf/data/mAdd_00000037_outfile_0037"]\''],
+                 inputs = ['dask-wf/data/mAdd_00000037_outfile_0037'],
+                 outputs = ['dask-wf/data/mViewer_00000038_outfile_0038'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000039'] = WorkflowTask(dag_id = 'mProject_00000039',
+                 name = 'mProject_00000039',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000039', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000039_outfile_0039": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0009"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0009'],
+                 outputs = ['dask-wf/data/mProject_00000039_outfile_0039'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000040'] = WorkflowTask(dag_id = 'mProject_00000040',
+                 name = 'mProject_00000040',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000040', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000040_outfile_0040": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0010"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0010'],
+                 outputs = ['dask-wf/data/mProject_00000040_outfile_0040'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000041'] = WorkflowTask(dag_id = 'mProject_00000041',
+                 name = 'mProject_00000041',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000041', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000041_outfile_0041": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0011"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0011'],
+                 outputs = ['dask-wf/data/mProject_00000041_outfile_0041'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mProject_00000042'] = WorkflowTask(dag_id = 'mProject_00000042',
+                 name = 'mProject_00000042',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mProject_00000042', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mProject_00000042_outfile_0042": 114286}\'', '--input-files \'["dask-wf/data/workflow_infile_0012"]\''],
+                 inputs = ['dask-wf/data/workflow_infile_0012'],
+                 outputs = ['dask-wf/data/mProject_00000042_outfile_0042'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000043'] = WorkflowTask(dag_id = 'mDiffFit_00000043',
+                 name = 'mDiffFit_00000043',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000043', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000043_outfile_0043": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000039_outfile_0039", "dask-wf/data/mProject_00000040_outfile_0040"]\''],
+                 inputs = ['dask-wf/data/mProject_00000039_outfile_0039', 'dask-wf/data/mProject_00000040_outfile_0040'],
+                 outputs = ['dask-wf/data/mDiffFit_00000043_outfile_0043'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000044'] = WorkflowTask(dag_id = 'mDiffFit_00000044',
+                 name = 'mDiffFit_00000044',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000044', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000044_outfile_0044": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000041_outfile_0041", "dask-wf/data/mProject_00000039_outfile_0039"]\''],
+                 inputs = ['dask-wf/data/mProject_00000041_outfile_0041', 'dask-wf/data/mProject_00000039_outfile_0039'],
+                 outputs = ['dask-wf/data/mDiffFit_00000044_outfile_0044'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000045'] = WorkflowTask(dag_id = 'mDiffFit_00000045',
+                 name = 'mDiffFit_00000045',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000045', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000045_outfile_0045": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000039_outfile_0039", "dask-wf/data/mProject_00000042_outfile_0042"]\''],
+                 inputs = ['dask-wf/data/mProject_00000039_outfile_0039', 'dask-wf/data/mProject_00000042_outfile_0042'],
+                 outputs = ['dask-wf/data/mDiffFit_00000045_outfile_0045'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000046'] = WorkflowTask(dag_id = 'mDiffFit_00000046',
+                 name = 'mDiffFit_00000046',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000046', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000046_outfile_0046": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000041_outfile_0041", "dask-wf/data/mProject_00000040_outfile_0040"]\''],
+                 inputs = ['dask-wf/data/mProject_00000041_outfile_0041', 'dask-wf/data/mProject_00000040_outfile_0040'],
+                 outputs = ['dask-wf/data/mDiffFit_00000046_outfile_0046'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000047'] = WorkflowTask(dag_id = 'mDiffFit_00000047',
+                 name = 'mDiffFit_00000047',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000047', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000047_outfile_0047": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000042_outfile_0042", "dask-wf/data/mProject_00000040_outfile_0040"]\''],
+                 inputs = ['dask-wf/data/mProject_00000042_outfile_0042', 'dask-wf/data/mProject_00000040_outfile_0040'],
+                 outputs = ['dask-wf/data/mDiffFit_00000047_outfile_0047'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mDiffFit_00000048'] = WorkflowTask(dag_id = 'mDiffFit_00000048',
+                 name = 'mDiffFit_00000048',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mDiffFit_00000048', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mDiffFit_00000048_outfile_0048": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000041_outfile_0041", "dask-wf/data/mProject_00000042_outfile_0042"]\''],
+                 inputs = ['dask-wf/data/mProject_00000041_outfile_0041', 'dask-wf/data/mProject_00000042_outfile_0042'],
+                 outputs = ['dask-wf/data/mDiffFit_00000048_outfile_0048'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mConcatFit_00000049'] = WorkflowTask(dag_id = 'mConcatFit_00000049',
+                 name = 'mConcatFit_00000049',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mConcatFit_00000049', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mConcatFit_00000049_outfile_0049": 114286}\'', '--input-files \'["dask-wf/data/mDiffFit_00000043_outfile_0043", "dask-wf/data/mDiffFit_00000048_outfile_0048", "dask-wf/data/mDiffFit_00000047_outfile_0047", "dask-wf/data/mDiffFit_00000044_outfile_0044", "dask-wf/data/mDiffFit_00000046_outfile_0046", "dask-wf/data/mDiffFit_00000045_outfile_0045"]\''],
+                 inputs = ['dask-wf/data/mDiffFit_00000043_outfile_0043', 'dask-wf/data/mDiffFit_00000048_outfile_0048', 'dask-wf/data/mDiffFit_00000047_outfile_0047', 'dask-wf/data/mDiffFit_00000044_outfile_0044', 'dask-wf/data/mDiffFit_00000046_outfile_0046', 'dask-wf/data/mDiffFit_00000045_outfile_0045'],
+                 outputs = ['dask-wf/data/mConcatFit_00000049_outfile_0049'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBgModel_00000050'] = WorkflowTask(dag_id = 'mBgModel_00000050',
+                 name = 'mBgModel_00000050',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBgModel_00000050', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBgModel_00000050_outfile_0050": 114286}\'', '--input-files \'["dask-wf/data/mConcatFit_00000049_outfile_0049"]\''],
+                 inputs = ['dask-wf/data/mConcatFit_00000049_outfile_0049'],
+                 outputs = ['dask-wf/data/mBgModel_00000050_outfile_0050'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000051'] = WorkflowTask(dag_id = 'mBackground_00000051',
+                 name = 'mBackground_00000051',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000051', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000051_outfile_0051": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000039_outfile_0039", "dask-wf/data/mBgModel_00000050_outfile_0050"]\''],
+                 inputs = ['dask-wf/data/mProject_00000039_outfile_0039', 'dask-wf/data/mBgModel_00000050_outfile_0050'],
+                 outputs = ['dask-wf/data/mBackground_00000051_outfile_0051'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000052'] = WorkflowTask(dag_id = 'mBackground_00000052',
+                 name = 'mBackground_00000052',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000052', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000052_outfile_0052": 114286}\'', '--input-files \'["dask-wf/data/mBgModel_00000050_outfile_0050", "dask-wf/data/mProject_00000040_outfile_0040"]\''],
+                 inputs = ['dask-wf/data/mBgModel_00000050_outfile_0050', 'dask-wf/data/mProject_00000040_outfile_0040'],
+                 outputs = ['dask-wf/data/mBackground_00000052_outfile_0052'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000053'] = WorkflowTask(dag_id = 'mBackground_00000053',
+                 name = 'mBackground_00000053',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000053', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000053_outfile_0053": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000041_outfile_0041", "dask-wf/data/mBgModel_00000050_outfile_0050"]\''],
+                 inputs = ['dask-wf/data/mProject_00000041_outfile_0041', 'dask-wf/data/mBgModel_00000050_outfile_0050'],
+                 outputs = ['dask-wf/data/mBackground_00000053_outfile_0053'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mBackground_00000054'] = WorkflowTask(dag_id = 'mBackground_00000054',
+                 name = 'mBackground_00000054',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mBackground_00000054', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mBackground_00000054_outfile_0054": 114286}\'', '--input-files \'["dask-wf/data/mProject_00000042_outfile_0042", "dask-wf/data/mBgModel_00000050_outfile_0050"]\''],
+                 inputs = ['dask-wf/data/mProject_00000042_outfile_0042', 'dask-wf/data/mBgModel_00000050_outfile_0050'],
+                 outputs = ['dask-wf/data/mBackground_00000054_outfile_0054'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mImgtbl_00000055'] = WorkflowTask(dag_id = 'mImgtbl_00000055',
+                 name = 'mImgtbl_00000055',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mImgtbl_00000055', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mImgtbl_00000055_outfile_0055": 114286}\'', '--input-files \'["dask-wf/data/mBackground_00000051_outfile_0051", "dask-wf/data/mBackground_00000054_outfile_0054", "dask-wf/data/mBackground_00000052_outfile_0052", "dask-wf/data/mBackground_00000053_outfile_0053"]\''],
+                 inputs = ['dask-wf/data/mBackground_00000051_outfile_0051', 'dask-wf/data/mBackground_00000054_outfile_0054', 'dask-wf/data/mBackground_00000052_outfile_0052', 'dask-wf/data/mBackground_00000053_outfile_0053'],
+                 outputs = ['dask-wf/data/mImgtbl_00000055_outfile_0055'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mAdd_00000056'] = WorkflowTask(dag_id = 'mAdd_00000056',
+                 name = 'mAdd_00000056',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mAdd_00000056', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mAdd_00000056_outfile_0056": 114286}\'', '--input-files \'["dask-wf/data/mBackground_00000051_outfile_0051", "dask-wf/data/mImgtbl_00000055_outfile_0055", "dask-wf/data/mBackground_00000054_outfile_0054", "dask-wf/data/mBackground_00000052_outfile_0052", "dask-wf/data/mBackground_00000053_outfile_0053"]\''],
+                 inputs = ['dask-wf/data/mBackground_00000051_outfile_0051', 'dask-wf/data/mImgtbl_00000055_outfile_0055', 'dask-wf/data/mBackground_00000054_outfile_0054', 'dask-wf/data/mBackground_00000052_outfile_0052', 'dask-wf/data/mBackground_00000053_outfile_0053'],
+                 outputs = ['dask-wf/data/mAdd_00000056_outfile_0056'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mViewer_00000057'] = WorkflowTask(dag_id = 'mViewer_00000057',
+                 name = 'mViewer_00000057',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mViewer_00000057', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mViewer_00000057_outfile_0057": 114286}\'', '--input-files \'["dask-wf/data/mAdd_00000056_outfile_0056"]\''],
+                 inputs = ['dask-wf/data/mAdd_00000056_outfile_0056'],
+                 outputs = ['dask-wf/data/mViewer_00000057_outfile_0057'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    TASKS['mViewer_00000058'] = WorkflowTask(dag_id = 'mViewer_00000058',
+                 name = 'mViewer_00000058',
+                 command_arguments = ['dask-wf/bin/wfbench', '--name mViewer_00000058', '--percent-cpu 0.6', '--cpu-work 80', '--num-chunks 10', '--output-files \'{"dask-wf/data/mViewer_00000058_outfile_0058": 114286}\'', '--input-files \'["dask-wf/data/mAdd_00000056_outfile_0056", "dask-wf/data/mAdd_00000018_outfile_0018", "dask-wf/data/mAdd_00000037_outfile_0037"]\''],
+                 inputs = ['dask-wf/data/mAdd_00000056_outfile_0056', 'dask-wf/data/mAdd_00000018_outfile_0018', 'dask-wf/data/mAdd_00000037_outfile_0037'],
+                 outputs = ['dask-wf/data/mViewer_00000058_outfile_0058'],
+                 simulate = simulate,
+                 randomizer = randomizer,
+                 simulate_minimum_execution_time = 0.1,
+                 simulate_maximum_execution_time = 1.1,
+                 )
+    fut_dv_0 = client.submit(execute_task, TASKS['mProject_00000001'], [])
+    fut_dv_1 = client.submit(execute_task, TASKS['mProject_00000002'], [])
+    fut_dv_2 = client.submit(execute_task, TASKS['mDiffFit_00000005'], [fut_dv_0,fut_dv_1])
+    fut_dv_3 = client.submit(execute_task, TASKS['mProject_00000003'], [])
+    fut_dv_4 = client.submit(execute_task, TASKS['mDiffFit_00000006'], [fut_dv_0,fut_dv_3])
+    fut_dv_5 = client.submit(execute_task, TASKS['mDiffFit_00000008'], [fut_dv_1,fut_dv_3])
+    fut_dv_6 = client.submit(execute_task, TASKS['mProject_00000004'], [])
+    fut_dv_7 = client.submit(execute_task, TASKS['mDiffFit_00000007'], [fut_dv_0,fut_dv_6])
+    fut_dv_8 = client.submit(execute_task, TASKS['mDiffFit_00000009'], [fut_dv_1,fut_dv_6])
+    fut_dv_9 = client.submit(execute_task, TASKS['mDiffFit_00000010'], [fut_dv_3,fut_dv_6])
+    fut_dv_10 = client.submit(execute_task, TASKS['mConcatFit_00000011'], [fut_dv_2,fut_dv_4,fut_dv_7,fut_dv_5,fut_dv_8,fut_dv_9])
+    fut_dv_11 = client.submit(execute_task, TASKS['mBgModel_00000012'], [fut_dv_10])
+    fut_dv_12 = client.submit(execute_task, TASKS['mBackground_00000013'], [fut_dv_0,fut_dv_11])
+    fut_dv_13 = client.submit(execute_task, TASKS['mBackground_00000014'], [fut_dv_1,fut_dv_11])
+    fut_dv_14 = client.submit(execute_task, TASKS['mBackground_00000015'], [fut_dv_3,fut_dv_11])
+    fut_dv_15 = client.submit(execute_task, TASKS['mBackground_00000016'], [fut_dv_6,fut_dv_11])
+    fut_dv_16 = client.submit(execute_task, TASKS['mImgtbl_00000017'], [fut_dv_12,fut_dv_13,fut_dv_14,fut_dv_15])
+    fut_dv_17 = client.submit(execute_task, TASKS['mAdd_00000018'], [fut_dv_12,fut_dv_13,fut_dv_14,fut_dv_15,fut_dv_16])
+    fut_dv_18 = client.submit(execute_task, TASKS['mViewer_00000019'], [fut_dv_17])
+    fut_dv_19 = client.submit(execute_task, TASKS['mProject_00000020'], [])
+    fut_dv_20 = client.submit(execute_task, TASKS['mProject_00000021'], [])
+    fut_dv_21 = client.submit(execute_task, TASKS['mDiffFit_00000024'], [fut_dv_19,fut_dv_20])
+    fut_dv_22 = client.submit(execute_task, TASKS['mProject_00000022'], [])
+    fut_dv_23 = client.submit(execute_task, TASKS['mDiffFit_00000025'], [fut_dv_19,fut_dv_22])
+    fut_dv_24 = client.submit(execute_task, TASKS['mDiffFit_00000027'], [fut_dv_20,fut_dv_22])
+    fut_dv_25 = client.submit(execute_task, TASKS['mProject_00000023'], [])
+    fut_dv_26 = client.submit(execute_task, TASKS['mDiffFit_00000026'], [fut_dv_19,fut_dv_25])
+    fut_dv_27 = client.submit(execute_task, TASKS['mDiffFit_00000028'], [fut_dv_20,fut_dv_25])
+    fut_dv_28 = client.submit(execute_task, TASKS['mDiffFit_00000029'], [fut_dv_22,fut_dv_25])
+    fut_dv_29 = client.submit(execute_task, TASKS['mConcatFit_00000030'], [fut_dv_21,fut_dv_23,fut_dv_26,fut_dv_24,fut_dv_27,fut_dv_28])
+    fut_dv_30 = client.submit(execute_task, TASKS['mBgModel_00000031'], [fut_dv_29])
+    fut_dv_31 = client.submit(execute_task, TASKS['mBackground_00000032'], [fut_dv_19,fut_dv_30])
+    fut_dv_32 = client.submit(execute_task, TASKS['mBackground_00000033'], [fut_dv_20,fut_dv_30])
+    fut_dv_33 = client.submit(execute_task, TASKS['mBackground_00000034'], [fut_dv_22,fut_dv_30])
+    fut_dv_34 = client.submit(execute_task, TASKS['mBackground_00000035'], [fut_dv_25,fut_dv_30])
+    fut_dv_35 = client.submit(execute_task, TASKS['mImgtbl_00000036'], [fut_dv_31,fut_dv_32,fut_dv_33,fut_dv_34])
+    fut_dv_36 = client.submit(execute_task, TASKS['mAdd_00000037'], [fut_dv_31,fut_dv_32,fut_dv_33,fut_dv_34,fut_dv_35])
+    fut_dv_37 = client.submit(execute_task, TASKS['mViewer_00000038'], [fut_dv_36])
+    fut_dv_38 = client.submit(execute_task, TASKS['mProject_00000039'], [])
+    fut_dv_39 = client.submit(execute_task, TASKS['mProject_00000040'], [])
+    fut_dv_40 = client.submit(execute_task, TASKS['mDiffFit_00000043'], [fut_dv_38,fut_dv_39])
+    fut_dv_41 = client.submit(execute_task, TASKS['mProject_00000041'], [])
+    fut_dv_42 = client.submit(execute_task, TASKS['mDiffFit_00000044'], [fut_dv_38,fut_dv_41])
+    fut_dv_43 = client.submit(execute_task, TASKS['mDiffFit_00000046'], [fut_dv_39,fut_dv_41])
+    fut_dv_44 = client.submit(execute_task, TASKS['mProject_00000042'], [])
+    fut_dv_45 = client.submit(execute_task, TASKS['mDiffFit_00000045'], [fut_dv_38,fut_dv_44])
+    fut_dv_46 = client.submit(execute_task, TASKS['mDiffFit_00000047'], [fut_dv_39,fut_dv_44])
+    fut_dv_47 = client.submit(execute_task, TASKS['mDiffFit_00000048'], [fut_dv_41,fut_dv_44])
+    fut_dv_48 = client.submit(execute_task, TASKS['mConcatFit_00000049'], [fut_dv_40,fut_dv_42,fut_dv_45,fut_dv_43,fut_dv_46,fut_dv_47])
+    fut_dv_49 = client.submit(execute_task, TASKS['mBgModel_00000050'], [fut_dv_48])
+    fut_dv_50 = client.submit(execute_task, TASKS['mBackground_00000051'], [fut_dv_38,fut_dv_49])
+    fut_dv_51 = client.submit(execute_task, TASKS['mBackground_00000052'], [fut_dv_39,fut_dv_49])
+    fut_dv_52 = client.submit(execute_task, TASKS['mBackground_00000053'], [fut_dv_41,fut_dv_49])
+    fut_dv_53 = client.submit(execute_task, TASKS['mBackground_00000054'], [fut_dv_44,fut_dv_49])
+    fut_dv_54 = client.submit(execute_task, TASKS['mImgtbl_00000055'], [fut_dv_50,fut_dv_51,fut_dv_52,fut_dv_53])
+    fut_dv_55 = client.submit(execute_task, TASKS['mAdd_00000056'], [fut_dv_50,fut_dv_51,fut_dv_52,fut_dv_53,fut_dv_54])
+    fut_dv_56 = client.submit(execute_task, TASKS['mViewer_00000057'], [fut_dv_55])
+    fut_dv_57 = client.submit(execute_task, TASKS['mViewer_00000058'], [fut_dv_17,fut_dv_36,fut_dv_55])
+    TASKS['mViewer_00000058'] = fut_dv_57.result()
+    TASKS['mViewer_00000057'] = fut_dv_56.result()
+    TASKS['mAdd_00000056'] = fut_dv_55.result()
+    TASKS['mImgtbl_00000055'] = fut_dv_54.result()
+    TASKS['mBackground_00000054'] = fut_dv_53.result()
+    TASKS['mBackground_00000053'] = fut_dv_52.result()
+    TASKS['mBackground_00000052'] = fut_dv_51.result()
+    TASKS['mBackground_00000051'] = fut_dv_50.result()
+    TASKS['mBgModel_00000050'] = fut_dv_49.result()
+    TASKS['mConcatFit_00000049'] = fut_dv_48.result()
+    TASKS['mDiffFit_00000048'] = fut_dv_47.result()
+    TASKS['mDiffFit_00000047'] = fut_dv_46.result()
+    TASKS['mDiffFit_00000045'] = fut_dv_45.result()
+    TASKS['mProject_00000042'] = fut_dv_44.result()
+    TASKS['mDiffFit_00000046'] = fut_dv_43.result()
+    TASKS['mDiffFit_00000044'] = fut_dv_42.result()
+    TASKS['mProject_00000041'] = fut_dv_41.result()
+    TASKS['mDiffFit_00000043'] = fut_dv_40.result()
+    TASKS['mProject_00000040'] = fut_dv_39.result()
+    TASKS['mProject_00000039'] = fut_dv_38.result()
+    TASKS['mViewer_00000038'] = fut_dv_37.result()
+    TASKS['mAdd_00000037'] = fut_dv_36.result()
+    TASKS['mImgtbl_00000036'] = fut_dv_35.result()
+    TASKS['mBackground_00000035'] = fut_dv_34.result()
+    TASKS['mBackground_00000034'] = fut_dv_33.result()
+    TASKS['mBackground_00000033'] = fut_dv_32.result()
+    TASKS['mBackground_00000032'] = fut_dv_31.result()
+    TASKS['mBgModel_00000031'] = fut_dv_30.result()
+    TASKS['mConcatFit_00000030'] = fut_dv_29.result()
+    TASKS['mDiffFit_00000029'] = fut_dv_28.result()
+    TASKS['mDiffFit_00000028'] = fut_dv_27.result()
+    TASKS['mDiffFit_00000026'] = fut_dv_26.result()
+    TASKS['mProject_00000023'] = fut_dv_25.result()
+    TASKS['mDiffFit_00000027'] = fut_dv_24.result()
+    TASKS['mDiffFit_00000025'] = fut_dv_23.result()
+    TASKS['mProject_00000022'] = fut_dv_22.result()
+    TASKS['mDiffFit_00000024'] = fut_dv_21.result()
+    TASKS['mProject_00000021'] = fut_dv_20.result()
+    TASKS['mProject_00000020'] = fut_dv_19.result()
+    TASKS['mViewer_00000019'] = fut_dv_18.result()
+    TASKS['mAdd_00000018'] = fut_dv_17.result()
+    TASKS['mImgtbl_00000017'] = fut_dv_16.result()
+    TASKS['mBackground_00000016'] = fut_dv_15.result()
+    TASKS['mBackground_00000015'] = fut_dv_14.result()
+    TASKS['mBackground_00000014'] = fut_dv_13.result()
+    TASKS['mBackground_00000013'] = fut_dv_12.result()
+    TASKS['mBgModel_00000012'] = fut_dv_11.result()
+    TASKS['mConcatFit_00000011'] = fut_dv_10.result()
+    TASKS['mDiffFit_00000010'] = fut_dv_9.result()
+    TASKS['mDiffFit_00000009'] = fut_dv_8.result()
+    TASKS['mDiffFit_00000007'] = fut_dv_7.result()
+    TASKS['mProject_00000004'] = fut_dv_6.result()
+    TASKS['mDiffFit_00000008'] = fut_dv_5.result()
+    TASKS['mDiffFit_00000006'] = fut_dv_4.result()
+    TASKS['mProject_00000003'] = fut_dv_3.result()
+    TASKS['mDiffFit_00000005'] = fut_dv_2.result()
+    TASKS['mProject_00000002'] = fut_dv_1.result()
+    TASKS['mProject_00000001'] = fut_dv_0.result()
+    return TASKS
+
+
+def process_arguments():
+    parser = argparse.ArgumentParser(prog=sys.argv[0],
+                                     description='Runs a (translated) workflow using Dask')
+    parser.add_argument("-sim", "--simulate",
+                        help="Simulate all tasks (default: run the tasks for real)", action="store_true")
+    parser.add_argument("-s", "--seed", help="Randomizer seed (used only when simulating tasks)", default=42)
+    return parser.parse_args()
+
+
+def to_json(obj):
+    return json.dumps(obj, indent=2, default=lambda o: o.__dict__)
+
+
+if __name__ == '__main__':
+    # FLOWCEPT_INIT
+    args = process_arguments()
+    with build_dask_client() as client:
+        tasks = run_workflow(client, args.simulate, seed=int(args.seed))
+    with open("run.json", "w") as fp:
+        fp.write(to_json(tasks))
+    # FLOWCEPT_END
