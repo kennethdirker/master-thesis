@@ -90,7 +90,7 @@ def main():
 		walltime="00:30:00",
 		job_directives_skip=['--mem']
 	)
-	cluster.scale(8)
+	cluster.scale(12)
 	client = Client(cluster)
 
 	# Submit to DASK
