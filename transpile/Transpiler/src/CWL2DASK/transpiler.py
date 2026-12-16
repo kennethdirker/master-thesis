@@ -18,8 +18,11 @@ TODO TODO TODO TODO
 """
 
 import argparse, os
-
 from pathlib import Path
+from ruamel.yaml.scalarstring import (
+    DoubleQuotedScalarString, 
+    FoldedScalarString
+)
 from types import NoneType
 from typing import (
     Any,
@@ -156,7 +159,12 @@ def multiline_to_list(string: str, normalize_js_expr: bool = True) -> list[str]:
 
     # Because we need to encase strings in double quotation marks, we need to
     # add escapes.
-    lines = string.strip().replace('"', r'\"').split("\n")
+    lines = string.strip().replace('"', r'\"')
+    if (lines.startswith("$(") and lines.endswith(")") or
+        lines.startswith("${") and lines.endswith("}")):
+        lines = lines[2:-1]
+    
+    lines = lines.split("\n")
     if normalize_js_expr:
         ret = []
         for l in lines:
@@ -282,12 +290,24 @@ class CWLType:
             # Union of types, can also be optional
             print(tab("Input binding has multiple types, which is not supported yet."))
             print(tab(f"Selecting the first non-null type found as input type instead."))
-            self.optional = "null" in type_ or any(["?" in t for t in type_])
+            # self.optional = "null" in type_ or any(["?" in t for t in type_])
+            self.optional = False
+            for t in type_:
+                if isinstance(t, str) and "null" in t:
+                    self.optional = True
 
-            if len(type_) > 1:
+            if len(type_) > 1 and "null" in type_:
                 type_.remove("null")
             type_ = type_[0]
-            self.is_array = "[]" in type_
+
+            if isinstance(type_, (CommandInputArraySchema, 
+                                InputArraySchema, 
+                                CommandOutputArraySchema)):
+                self.is_array = True
+                type_ = type_.items
+            else:
+                self.is_array = "[]" in type_
+
             self.types = T_MAPPING[filter(type_, "?[]")]
         else:
             raise NotImplementedError(f"Found unsupported type {type(type_)}")
@@ -413,8 +433,8 @@ def gather_processes(
             gather_processes(step_path, processes, ids, step, cache, depth + 1, max_depth)
         return
 
-    if not isinstance(process, CommandLineTool):
-        raise TypeError(type(process), " is not a supported process type")
+    # if not isinstance(process, CommandLineTool):
+    #     raise TypeError(type(process), " is not a supported process type")
     
 
 def parse_default(default, cwl_type: CWLType) -> str | list[str]:
@@ -430,7 +450,10 @@ def parse_default(default, cwl_type: CWLType) -> str | list[str]:
             case "bool" | "int" | "float": 
                 value = default
             case "str":
-                value = f'"{default}"'
+                if isinstance(default, DoubleQuotedScalarString):
+                    value = f'"{str(default).replace('"','\\"')}"'
+                else:
+                    value = f'"{default}"'
             case "FileObject":
                 IM.add_from(SDK, "FileObject")
                 if isinstance(default, CWLFile):
@@ -455,7 +478,6 @@ def parse_default(default, cwl_type: CWLType) -> str | list[str]:
                                             if k in DIR_KEYS]
                 value = f'DirectoryObject({{{", ".join(value)}}})'
         return value
-
     if cwl_type.is_array:
         return [parse_item(d) for d in default]
     else:
@@ -652,8 +674,10 @@ def parse_commandline(
             exprs.append(tab(f'return js_eval("{expr[0]}", context{js})', 2))
         else:
             exprs.append(tab("expr = [", 2))
+            exprs.append(tab('"function func(){",', 3))
             for line in expr:
-                exprs.append(tab(f'"{line}",', 3))
+                exprs.append(tab(f'"{line}",', 4))
+            exprs.append(tab('"} func();"', 3))
             exprs.append(tab("]", 2))
             exprs.append(tab(f'return js_eval(expr, context{js})', 2))
         return f"{func_name}(tool_context)"
@@ -726,13 +750,27 @@ def parse_commandline(
                 else:
                     arg = f'"{arg}"'
                 ordered_items.append((0, i, arg, False, None, var_cast))
+
             elif isinstance(arg, CommandLineBinding):
-                if is_expr(arg.valueFrom):
+                if isinstance(arg.valueFrom, FoldedScalarString):
+                    valueFrom = str(arg.valueFrom).strip()
+                    if valueFrom.startswith("${"):
+                        # valueFrom = valueFrom[2:-1].strip()
+                        valueFrom = f'$({valueFrom[2:-1].strip()})'
+                    # valueFrom valueFrom.replace("\n", "")
+                elif isinstance(arg.valueFrom, DoubleQuotedScalarString):
+                    raise NotImplementedError()
+                elif isinstance(arg.valueFrom, str):
+                    valueFrom = arg.valueFrom
+                else:
+                    raise TypeError(type(arg.valueFrom), "is not supported")
+                
+                if is_expr(valueFrom):
                     var_cast = True
-                    valueFrom = add_expr_function(multiline_to_list(arg.valueFrom), n_func)
+                    valueFrom = add_expr_function(multiline_to_list(valueFrom), n_func)
                     n_func += 1
                 else:
-                    valueFrom = f'"{normalize(arg.valueFrom)}"'
+                    valueFrom = f'"{normalize(valueFrom)}"'
 
                 # Read the position attribute. If 'None' is found, set default
                 pos = getattr(arg, "position", 0)
@@ -842,7 +880,7 @@ def parse_run(
         if exists(tool, "stdout"):
             random_stdout = tool.stdout
             stdout = tool.stdout
-        
+
         for output in tool.outputs:
             # type_ may contain complex type, which can be ignored
             if not isinstance(output.type_, str): 
@@ -1058,6 +1096,90 @@ def parse_tool_output_binding(
     return tab(f'"{id}": outputs_{id}(tool_context, cwd),', 2)
 
 
+def parse_expr_tool(tool: ExpressionTool) -> list[str]:
+    header:  list[str] = []
+    switch:  list[str] = []
+    inputs:  list[str] = []
+    exprs:   list[str] = []
+    # iwr:     list[str] = [] # InitialWorkdirRequirement 
+    # command: list[str] = []
+    # outputs: list[str] = []
+
+    # Get requirements
+    requirements: dict[str, Any] = {}
+    if exists(tool, "requirements"):
+        requirements = {str(req.class_): req for req in tool.requirements}
+
+    # header
+    tool_id = tool.id.split("#")[-1]
+    if "file://" in tool_id:
+        tool_id = tool_id[8:].replace("/", "_")
+        # raise Exception(f"CWL file {tool_id} misses an ID, which is required!")
+    
+    header.append('@dask.delayed')
+    # Prepend function name with underscore '_' to reduce keyword overrides
+    header.append(f'def _{tool_id}(input_obj: dict, context: dict, env: dict) -> dict:')
+    
+    # Metadata
+    header.append(tab('"""'))
+    header.append(tab('class: ExpressionTool'))
+    if exists(tool, "label"):
+        header.append(tab('label: ' + tool.label))
+    header.append(tab('"""'))
+
+    switch.extend(comment(tab("# Create a clean temporary working directory and fitted environment dict")))
+    switch.append(tab("tool_env, cwd = checkout(env)"))
+    switch.append("")
+
+    # Insert InlineJavascriptRequirement before expression functions so we can
+    # omit access the code without providing it via function parameters.
+    # BUG FIXME Somehow parse ($include: ...) statements, currently bugged.
+    js = ""
+    if ("InlineJavascriptRequirement" in requirements and
+        exists(requirements["InlineJavascriptRequirement"], "expressionLib")
+        ):
+        js = ", js_context"
+        expressionLib = requirements["InlineJavascriptRequirement"].expressionLib
+        header.extend(parse_js_req(expressionLib))
+
+    # Input object to inputs
+    inputs.extend(comment(tab("# Gather inputs in their correct format")))
+    # Parse default values or None for optionals
+    input_params = []
+    for i in tool.inputs:
+        input_params.extend(parse_process_input_parameter(i))
+    if len(input_params) > 0:
+        inputs.append(tab("inputs = {"))
+        inputs.extend(input_params)
+        inputs.append(tab("}"))
+    else:
+        inputs.append(tab("inputs = {}"))
+
+    inputs.append(tab("inputs.update(input_obj)"))
+    inputs.extend(array_typeset(tool.inputs))
+    inputs.append(tab('tool_context = {"inputs": inputs} | context'))
+    context_pos = len(inputs)
+    inputs.append("")
+
+    # Expression
+    expression = tool.expression.strip().replace('"', '\\"')
+    if expression.startswith("${"):
+        expression = expression[2:-1].strip()
+    expression = expression.replace("{", '{\n').replace("}", '}\n')
+    exprs.append(tab("return js_eval("))
+    # exprs.append(tab(f'"{expression}",', 2))
+    exprs.append(tab("[", 2))
+    exprs.append(tab('"function func() {",', 3))
+    for l in expression.split("\n"):
+        exprs.append(tab(f'"{l}",', 4))
+    exprs.append(tab('"} func();"', 3))
+    exprs.append(tab("],", 2))
+    exprs.append(tab("tool_context", 2))
+    exprs.append(tab(")"))
+
+    return header + switch + inputs + exprs
+
+
 def parse_tool(tool: CommandLineTool) -> list[str]:
     header:  list[str] = []
     exprs:   list[str] = []
@@ -1075,7 +1197,8 @@ def parse_tool(tool: CommandLineTool) -> list[str]:
     # header
     tool_id = tool.id.split("#")[-1]
     if "file://" in tool_id:
-        raise Exception(f"CWL file {tool_id} misses an ID, which is required!")
+        # raise Exception(f"CWL file {tool_id} misses an ID, which is required!")
+        tool_id = tool_id[8:].replace("/", "_")
     
     header.append('@dask.delayed')
     # Prepend function name with underscore '_' to reduce keyword overrides
@@ -1153,8 +1276,80 @@ def parse_tool(tool: CommandLineTool) -> list[str]:
     return header + exprs + switch + inputs + iwr + command + outputs
 
 
+def order_steps(steps: list[WorkflowStep]) -> list[WorkflowStep]:
+    """
+    Return a stable dependency order, raising ValueError if steps contain a cycle.
+    Clanker code.
+    """
+    step_idxs = {step.id.rsplit("/", 1)[-1]: i 
+                 for i, step in enumerate(steps)}
+
+    # Track incoming dependencies and outgoing dependents for each step.
+    dependencies = [set() for _ in steps]
+    dependents = [[] for _ in steps]
+
+    for i, step in enumerate(steps):
+        for step_input in step.in_:
+            if not exists(step_input, "source"):
+                continue
+
+            sources = step_input.source
+            if not isinstance(sources, list):
+                sources = [sources]
+
+            for source in sources:
+                source_parts = source.split("/")
+                if len(source_parts) < 2:
+                    continue
+
+                # Sources from workflow inputs have no matching step ID
+                producer_id = source_parts[-2].split("#")[-1]
+                dep_idx = step_idxs.get(producer_id)
+                if dep_idx is not None:
+                    dependencies[i].add(dep_idx)
+
+    for i, step_deps in enumerate(dependencies):
+        for dep_idx in step_deps:
+            dependents[dep_idx].append(i)
+
+    # Seed with all independent steps in declaration order. Newly unblocked
+    # steps are appended, so these roots are emitted before dependent steps
+    ready = [index for index, step_deps in enumerate(dependencies)
+        if not step_deps
+    ]
+    ordered_idxs = []
+    next_ready = 0
+
+    # Kahn's algorithm: emit a ready step, then remove its edge from consumers
+    while next_ready < len(ready):
+        index = ready[next_ready]
+        next_ready += 1
+        ordered_idxs.append(index)
+
+        for dependent_index in dependents[index]:
+            dependencies[dependent_index].remove(index)
+            if not dependencies[dependent_index]:
+                ready.append(dependent_index)
+
+    # Any remaining dependencies mean a cycle prevents a complete ordering
+    if len(ordered_idxs) != len(steps):
+        unresolved = [
+            steps[index].id.rsplit("/", 1)[-1]
+            for index, step_deps in enumerate(dependencies)
+            if step_deps
+        ]
+        raise ValueError(
+            "Workflow step dependencies contain a cycle involving: "
+            + ", ".join(unresolved)
+        )
+
+    return [steps[index] for index in ordered_idxs]
+
+
 def extract_source(source: str):
     keys = source.split("#")[-1].split("/")
+    if len(keys) == 1:
+        raise Exception("Process misses an ID!")
     if len(keys) == 2:
         # Source is a workflow input: process_id/input_id
         return f'inputs["{keys[1]}"]'
@@ -1437,7 +1632,7 @@ def parse_workflow_output(output: WorkflowOutputParameter) -> str:
     # return tab(f'"{output_id}": {step_id}_out["{input_id}"].compute(),', 2)
 
 
-def parse_workflow(wf: Workflow):
+def parse_workflow(wf: Workflow) -> list[str]:
     """
     TODO
     """
@@ -1502,7 +1697,7 @@ def parse_workflow(wf: Workflow):
     inputs.append("")
 
     # Parse steps
-    for step in wf.steps:
+    for step in order_steps(wf.steps):
         steps.extend(parse_workflow_step(step, exprs, js))
 
     # Parse outputs
@@ -1523,17 +1718,9 @@ def parse_workflow(wf: Workflow):
     return header + exprs + switch + inputs + steps  + outputs
 
 
-def parse_main(main_id: str) -> list[str]:
-    """
-    Create the script main entry.
-    """
-    ls: list[str] = ["def main():"]
-
-    ls.extend(comment(tab("# Process program parameters")))
-    ls.append(tab('input_obj, env, preserve_tmpdir = process_cli_args()'))
-    ls.append("")
-
+def create_client():
     # Write DASK client initialization
+    ls: list[str] = ["def create_client():"]
     ls.extend(comment(tab("# Initialize cluster")))
     if SLURM:
         ls.extend(comment(tab("# NOTE: Memory argument is forced by the SLURMCluster ")))
@@ -1548,19 +1735,32 @@ def parse_main(main_id: str) -> list[str]:
         ls.append(tab('job_directives_skip=[\'--mem\']', 2))
         ls.append(tab(")"))
         ls.append(tab("cluster.scale(4)"))
-        ls.append(tab("client = Client(cluster)", 1))
+        ls.append(tab("return Client(cluster)", 1))
     else:
-        ls.append(tab("client = Client()"))
-
+        ls.append(tab("return Client()"))
     ls.append("")
-    # ls.extend(comment(tab("# Convert input YAML to dict")))
-    # ls.append(tab('input_obj = load_input_object(sys.argv[1])'))
-    # ls.append("")
+    ls.append("")
+    return ls
+
+
+def parse_main(main_id: str) -> list[str]:
+    """
+    Create the script main entry.
+    """
+    ls: list[str] = ["def main():"]
+
+    ls.extend(comment(tab("# Process program parameters")))
+    ls.append(tab('input_obj, context, env, preserve_tmpdir = process_cli_args()'))
+    ls.append("")
+
+    ls.extend(comment(tab("# Build Dask client")))
+    ls.append(tab('client = create_client()'))
+    ls.append("")
     # ls.extend(comment(tab("# Initialize CWL context")))
     # ls.append(tab("context = {}"))
     # ls.append("")
     ls.extend(comment(tab("# Submit to DASK")))
-    ls.append(tab(f"result = client.compute({main_id}(input_obj, {{}}, env)).result()"))
+    ls.append(tab(f"result = client.compute({main_id}(input_obj, context, env)).result()"))
     # ls.append(tab('print(*[f"{k}: {v}" for k, v in result.items()], sep="\\n")'))
     ls.append(tab('print(finalize(result, env, preserve_tmpdir))'))
     ls.append("")
@@ -1581,8 +1781,9 @@ def parse_cwl(cwl_path):
     # Parse tools and workflow functions inorder
     for process in reversed(processes.values()):
         if isinstance(process, ExpressionTool):
-            raise NotImplementedError("ExpressionTool transpilation is not supported")
-        if isinstance(process, CommandLineTool):
+            body_lines.extend(parse_expr_tool(process))
+            # raise NotImplementedError("ExpressionTool transpilation is not supported")
+        elif isinstance(process, CommandLineTool):
             body_lines.extend(parse_tool(process))
         elif isinstance(process, Workflow):
             body_lines.extend(parse_workflow(process))
@@ -1593,7 +1794,7 @@ def parse_cwl(cwl_path):
 
     # Prepend function names with underscore '_'
     main_id = "_" + processes[cwl_path].id.split("#")[-1]
-    return IM.get_lines() + body_lines + parse_main(main_id)
+    return IM.get_lines() + create_client() + body_lines + parse_main(main_id)
 
 
 def main():
@@ -1613,12 +1814,6 @@ def main():
     if args.comments:
         COMMENTS = True 
 
-    # # Load CWL process into an object
-    # cwl = load_document_by_uri(cwl_path)
-
-    # # Expression tools are extracted as normal tools
-    # if isinstance(cwl, ExpressionTool):
-    #     raise NotImplementedError("ExpressionTool transpilation is not supported")
     print("Transpiling", str(cwl_path), "to", str(output_path), "...")
     lines = parse_cwl(cwl_path)
     with open(output_path, "w") as output_file:

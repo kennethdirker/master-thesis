@@ -122,7 +122,7 @@ def merge_flattened(*sources):
 
 
 def js_eval(
-        expression: str,
+        expression: str | list[str],
         context: Optional[dict[str, Any]] = None,
         requirement: Optional[Sequence] = None
     ) -> Any:
@@ -156,6 +156,8 @@ def js_eval(
             js_context.execute(line)
 
     # Evaluate expression
+    if isinstance(expression, list):
+        expression = "\n".join(expression)
     result = js_context.eval(expression)
 
     if isinstance(result, js2py.base.JsObjectWrapper):
@@ -580,6 +582,7 @@ def process_cli_args() -> tuple[dict, dict[str, str], bool]:
     )
 
     env = {}
+    context = {"runtime": {}}
     args = parser.parse_args()
 
     # Check input object path validity
@@ -592,21 +595,23 @@ def process_cli_args() -> tuple[dict, dict[str, str], bool]:
         raise Exception(f"{out_dir_path} is not a directory")
     out_dir_path.mkdir(parents=True, exist_ok=True)  # Create out dir if needed
     env["OUTDIR"] = str(out_dir_path)
+    context["runtime"]["outdir"] = str(out_dir_path)
     env["HOME"] = os.getcwd()
 
     # Configure designated temporary directory
     tmp_dir_path = Path(args.tmpdir).resolve()
     if tmp_dir_path.exists() and not tmp_dir_path.is_dir():
         raise Exception(f"{tmp_dir_path} is not a directory")
-    if tmp_dir_path.exists() and any(tmp_dir_path.iterdir()):
+    if not args.leave_tmpdir and tmp_dir_path.exists() and any(tmp_dir_path.iterdir()):
         raise Exception(f'{tmp_dir_path} must be empty!')
     tmp_dir_path.mkdir(parents=True, exist_ok=True)  # Create tmp dir if needed
     env["TMPDIR"] = str(tmp_dir_path)
+    context["runtime"]["tmpdir"] = str(tmp_dir_path)
 
     env["PATH"] = os.getenv("VIRTUAL_ENV") + "/bin:" + os.getenv("PATH")
     env["VIRTUAL_ENV"] = os.getenv("VIRTUAL_ENV") # FIXME needed?
 
-    return load_input_object(args.input_object), env, args.leave_tmpdir
+    return load_input_object(args.input_object), context, env, args.leave_tmpdir
 
 
 def checkout(env: dict) -> tuple[dict, str]:
