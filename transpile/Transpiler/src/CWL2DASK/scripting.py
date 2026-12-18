@@ -11,6 +11,7 @@ import os
 import shutil
 import stat
 import yaml
+import sys
 
 from argparse import ArgumentParser, Namespace
 from copy import deepcopy
@@ -170,6 +171,10 @@ def js_eval(
                             'Uint16Array', 'Int32Array', 'Uint32Array',
                             'Float32Array', 'Float64Array', 'Arguments'):
             result = result.to_list()
+        else:
+            # TODO test whether this works. Clanker says it does.
+            # Is supposed to convert js object to dict.
+            result = result.to_dict()
     
     return result
 
@@ -500,6 +505,7 @@ class DirectoryObject:
     def set_path_attributes(self, path: str | Path) -> None:
             if isinstance(path, str):
                 path = Path(path)
+            path = path.parent.resolve() / path.name
             self.path = str(path)
             self.basename = path.name
 
@@ -533,7 +539,15 @@ class DirectoryObject:
 
 
     def create(self) -> None:
-        Path(self.path).mkdir(parents = True)
+        path = Path(self.path)
+        path.mkdir(parents = True)
+        for l in self.listing:
+            if l.exists():
+                l.copy(path)
+            else:
+                l_copy = copy(l)
+                l_copy.rebase(path / Path(l_copy.basename))
+                l_copy.create()
 
 
     def rebase(self, new_path: str | Path) -> None:
@@ -630,7 +644,7 @@ def checkout(env: dict) -> tuple[dict, str]:
     env_copy["TMPCWD"] = str(tmp_path)   # Save CWD path, as we can't use os.getcwd
     env_copy["PATH"] = str(tmp_path) + ":" + env_copy["PATH"]
     tmp_path.mkdir()
-    os.chdir(tmp_path)
+    # os.chdir(tmp_path)
     return env_copy, str(tmp_path)
 
 
@@ -821,13 +835,24 @@ def finalize(
                     print("[PROCESS]: Moving output to designated output directory:")
                     copy_alert = False
 
-                old_path = Path(o.path)
-                new_path = shutil.move(old_path, env["OUTDIR"])
+                # old_path = Path(o.path)
+                # new_path = Path(env["OUTDIR"]) / o.basename
+                # print("old: ", old_path, "\nnew: ", new_path, file=sys.stderr)
+                # new_path = shutil.move(old_path, new_path)
                 # Move the output to the output directory
-                if verbose:
-                    print(f"[PROCESS]:\t- {id}: {old_path} >> {new_path}")
-                o.rebase(new_path)
-                o = str(o)
+                # if verbose:
+                #     print(f"[PROCESS]:\t- {id}: {old_path} >> {new_path}")
+                # o.rebase(new_path)
+                o_copy = deepcopy(o)
+                new_path = Path(env["OUTDIR"]) / o_copy.basename
+                if o_copy.exists():
+                    o_copy.copy(new_path)
+                    o_copy.rebase(new_path)
+                else:
+                    o_copy.rebase(new_path)
+                    o_copy.create()
+                o = str(o_copy)
+
             new_outputs[id].append(o)
     if not preserve_tmpdir:
         shutil.rmtree(env["TMPDIR"])

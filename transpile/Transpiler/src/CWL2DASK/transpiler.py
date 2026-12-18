@@ -451,7 +451,8 @@ def parse_default(default, cwl_type: CWLType) -> str | list[str]:
                 value = default
             case "str":
                 if isinstance(default, DoubleQuotedScalarString):
-                    value = f'"{str(default).replace('"','\\"')}"'
+                    default_text = str(default).replace('"', '\\"')
+                    value = f'"{default_text}"'
                 else:
                     value = f'"{default}"'
             case "FileObject":
@@ -1090,8 +1091,11 @@ def parse_tool_output_binding(
             exprs.append(tab(f'return js_eval(expr, context{js})', 2))
 
     else:
-        p = "" if t.is_array else "[0]"
-        exprs.append(tab(f"return {t.types}({x}{p})", 2))
+        if glob_flag and t.is_array:
+            exprs.append(tab(f"return [{t.types}(g) for g in glob(pattern, cwd)]", 2))
+        else:
+            p = "" if t.is_array else "[0]"
+            exprs.append(tab(f"return {t.types}({x}{p})", 2))
 
     return tab(f'"{id}": outputs_{id}(tool_context, cwd),', 2)
 
@@ -1167,7 +1171,7 @@ def parse_expr_tool(tool: ExpressionTool) -> list[str]:
         expression = expression[2:-1].strip()
     expression = expression.replace("{", '{\n').replace("}", '}\n')
     exprs.append(tab("return js_eval("))
-    # exprs.append(tab(f'"{expression}",', 2))
+    # exprs.append(tab("expression_result = js_eval("))
     exprs.append(tab("[", 2))
     exprs.append(tab('"function func() {",', 3))
     for l in expression.split("\n"):
@@ -1176,6 +1180,22 @@ def parse_expr_tool(tool: ExpressionTool) -> list[str]:
     exprs.append(tab("],", 2))
     exprs.append(tab("tool_context", 2))
     exprs.append(tab(")"))
+    exprs.append("")
+
+    # # output
+    # output = tool.outputs
+    # t = CWLType(output.type_)
+    # if "FileObject" in t.types:
+    #     IM.add_from(SDK, "FileObject")
+    # if "DirectoryObject" in t.types:
+    #     IM.add_from(SDK, "DirectoryObject")
+    # if isinstance(output, list) and len(output) > 1:
+    #     output = output[0]
+    
+    # if t.is_array:
+    #     exprs.append(tab(f"return [{t.types}(i) for i in expression_result]"))
+    # else:
+    #     exprs.append(tab(f"return {t.types}(expression_result)"))
 
     return header + switch + inputs + exprs
 
@@ -1396,7 +1416,10 @@ def parse_workflow_step_inputs(
                     # Single source
                     source = extract_source(source[0])
                     if use_linkMerge:
-                        source = f'[{source}]'
+                        if linkMerge == "merge_nested":
+                            source = f'[{source}]'
+                        else:
+                            source = f'{linkMerge}({source})'
                 elif n_sources > 1:
                     # Multiple sources
                     sources = [extract_source(s) for s in source]
@@ -1410,7 +1433,12 @@ def parse_workflow_step_inputs(
                             source = f'{pickValue}({source})'
             else:
                 # Single source
-                source = extract_source(source)                        
+                source = extract_source(source)
+                if use_linkMerge:
+                    if linkMerge == "merge_nested":
+                        source = f'[{source}]'
+                    else:
+                        source = f'{linkMerge}({source})'
 
         if exists(input, "default") and exists(input, "source"):
             # Default+source: Add if statement that selects right input
