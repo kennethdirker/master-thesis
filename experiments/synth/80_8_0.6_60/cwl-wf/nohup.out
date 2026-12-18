@@ -1,0 +1,2129 @@
+[2026-12-15T17:01:34+0100] [MainThread] [I] [cwltool] Resolved 'main.cwl' to 'file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/main.cwl'
+[2026-12-15T17:01:39+0100] [MainThread] [I] [toil.cwl.cwltoil] Creating root job
+[2026-12-15T17:01:39+0100] [MainThread] [I] [toil.lib.history] Recording workflow creation of 86f115d0-cb9d-4856-b910-f7255b8a7e96 in file:/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/jobstore
+[2026-12-15T17:01:39+0100] [MainThread] [I] [toil.lib.history] Workflow 86f115d0-cb9d-4856-b910-f7255b8a7e96 is a run of main.cwl
+[2026-12-15T17:01:39+0100] [MainThread] [I] [toil.common] Resolved Toil run paths: job store: file:/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/jobstore, work dir: /tmp/toilwf-b953caedff4055b9ae9e5cccc1997c4f, coordination dir: /run/user/5390/toil/toilwf-b953caedff4055b9ae9e5cccc1997c4f
+[2026-12-15T17:01:39+0100] [MainThread] [I] [toil.cwl.cwltoil] Importing tool-associated files...
+[2026-12-15T17:01:39+0100] [MainThread] [I] [toil.cwl.cwltoil] Importing input files...
+[2026-12-15T17:01:39+0100] [MainThread] [I] [toil.cwl.cwltoil] Starting workflow
+[2026-12-15T17:01:39+0100] [MainThread] [I] [toil] Running Toil version 9.6.0-6793fc7f112785e13a229691d6de23225e73339e on host fs1.
+[2026-12-15T17:01:39+0100] [MainThread] [I] [toil.realtimeLogger] Starting real-time logging.
+[2026-12-15T17:01:39+0100] [MainThread] [I] [toil.leader] Resolved batch logs dir: logs
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] 0 jobs are running, 1 jobs are issued and waiting to run
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000004.shell kind-CWLJob/instance-zqkjd969 v1 with job batch system ID: 2 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000040.shell kind-CWLJob/instance-t_avkniz v1 with job batch system ID: 3 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000039.shell kind-CWLJob/instance-q8ivbc3m v1 with job batch system ID: 4 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000023.shell kind-CWLJob/instance-fg9adwgp v1 with job batch system ID: 5 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000041.shell kind-CWLJob/instance-1gl5yt2u v1 with job batch system ID: 6 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000003.shell kind-CWLJob/instance-r5bw_mbf v1 with job batch system ID: 7 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000001.shell kind-CWLJob/instance-03axxkan v1 with job batch system ID: 8 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000022.shell kind-CWLJob/instance-wfuq_xza v1 with job batch system ID: 9 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000021.shell kind-CWLJob/instance-6rk44_k0 v1 with job batch system ID: 10 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000002.shell kind-CWLJob/instance-nw783o5z v1 with job batch system ID: 11 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000042.shell kind-CWLJob/instance-knmcybiz v1 with job batch system ID: 12 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:41+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mProject_00000020.shell kind-CWLJob/instance-w_pvlidu v1 with job batch system ID: 13 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000004.shell with batch system ID 2 queued as job 2883763
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000040.shell with batch system ID 3 queued as job 2883764
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000039.shell with batch system ID 4 queued as job 2883765
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000023.shell with batch system ID 5 queued as job 2883766
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000041.shell with batch system ID 6 queued as job 2883767
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000003.shell with batch system ID 7 queued as job 2883768
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000001.shell with batch system ID 8 queued as job 2883769
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000022.shell with batch system ID 9 queued as job 2883770
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000021.shell with batch system ID 10 queued as job 2883771
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000002.shell with batch system ID 11 queued as job 2883772
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000042.shell with batch system ID 12 queued as job 2883773
+[2026-12-15T17:01:42+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mProject_00000020.shell with batch system ID 13 queued as job 2883774
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000020.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000023.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000039.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000003.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000002.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000040.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000021.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000022.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000042.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000004.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000001.shell
+[2026-12-15T17:01:47+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:47: CWL step complete: main.mProject_00000041.shell
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000043.shell kind-CWLJob/instance-8jtskfyk v1 with job batch system ID: 14 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000044.shell kind-CWLJob/instance-iyg9gh7o v1 with job batch system ID: 15 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000046.shell kind-CWLJob/instance-9rcrk9g_ v1 with job batch system ID: 16 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000010.shell kind-CWLJob/instance-u9hubhl2 v1 with job batch system ID: 17 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000007.shell kind-CWLJob/instance-s2uvu3ol v1 with job batch system ID: 18 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000006.shell kind-CWLJob/instance-eorunotu v1 with job batch system ID: 19 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000029.shell kind-CWLJob/instance-y1jqzxmj v1 with job batch system ID: 20 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000028.shell kind-CWLJob/instance-u870bgq_ v1 with job batch system ID: 21 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000027.shell kind-CWLJob/instance-wulf8ft_ v1 with job batch system ID: 22 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000008.shell kind-CWLJob/instance-b6ivtoe8 v1 with job batch system ID: 23 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000005.shell kind-CWLJob/instance-lzhka70q v1 with job batch system ID: 24 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000009.shell kind-CWLJob/instance-5u2ofutu v1 with job batch system ID: 25 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000045.shell kind-CWLJob/instance-f0vge9s4 v1 with job batch system ID: 26 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000048.shell kind-CWLJob/instance-4h0gct0b v1 with job batch system ID: 27 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000047.shell kind-CWLJob/instance-ohfwoho3 v1 with job batch system ID: 28 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000025.shell kind-CWLJob/instance-znzxb2qf v1 with job batch system ID: 29 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000024.shell kind-CWLJob/instance-xmcrmpft v1 with job batch system ID: 30 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mDiffFit_00000026.shell kind-CWLJob/instance-l81ryylz v1 with job batch system ID: 31 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000043.shell with batch system ID 14 queued as job 2883775
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000044.shell with batch system ID 15 queued as job 2883776
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000046.shell with batch system ID 16 queued as job 2883777
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000010.shell with batch system ID 17 queued as job 2883778
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000007.shell with batch system ID 18 queued as job 2883779
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000006.shell with batch system ID 19 queued as job 2883780
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000029.shell with batch system ID 20 queued as job 2883781
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000028.shell with batch system ID 21 queued as job 2883782
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000027.shell with batch system ID 22 queued as job 2883783
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000008.shell with batch system ID 23 queued as job 2883784
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000005.shell with batch system ID 24 queued as job 2883785
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000009.shell with batch system ID 25 queued as job 2883786
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000045.shell with batch system ID 26 queued as job 2883787
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000048.shell with batch system ID 27 queued as job 2883788
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000047.shell with batch system ID 28 queued as job 2883789
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000025.shell with batch system ID 29 queued as job 2883790
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000024.shell with batch system ID 30 queued as job 2883791
+[2026-12-15T17:01:48+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mDiffFit_00000026.shell with batch system ID 31 queued as job 2883792
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000028.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000009.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000007.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000008.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000005.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000010.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000046.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000029.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000027.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000006.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000044.shell
+[2026-12-15T17:01:53+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:53: CWL step complete: main.mDiffFit_00000043.shell
+[2026-12-15T17:01:54+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mConcatFit_00000011.shell kind-CWLJob/instance-hr58ryii v1 with job batch system ID: 32 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:54+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mConcatFit_00000011.shell with batch system ID 32 queued as job 2883793
+[2026-12-15T17:01:58+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:58: CWL step complete: main.mDiffFit_00000045.shell
+[2026-12-15T17:01:58+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:58: CWL step complete: main.mDiffFit_00000025.shell
+[2026-12-15T17:01:58+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:58: CWL step complete: main.mDiffFit_00000024.shell
+[2026-12-15T17:01:58+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:58: CWL step complete: main.mDiffFit_00000048.shell
+[2026-12-15T17:01:58+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:58: CWL step complete: main.mDiffFit_00000047.shell
+[2026-12-15T17:01:58+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:58: CWL step complete: main.mDiffFit_00000026.shell
+[2026-12-15T17:01:58+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mConcatFit_00000049.shell kind-CWLJob/instance-ue0jgxlv v1 with job batch system ID: 33 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:58+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mConcatFit_00000030.shell kind-CWLJob/instance-t3yqqqqm v1 with job batch system ID: 34 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:58+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mConcatFit_00000049.shell with batch system ID 33 queued as job 2883794
+[2026-12-15T17:01:58+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mConcatFit_00000030.shell with batch system ID 34 queued as job 2883795
+[2026-12-15T17:01:59+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:01:59: CWL step complete: main.mConcatFit_00000011.shell
+[2026-12-15T17:01:59+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBgModel_00000012.shell kind-CWLJob/instance-gk9a9xm6 v1 with job batch system ID: 35 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:01:59+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBgModel_00000012.shell with batch system ID 35 queued as job 2883796
+[2026-12-15T17:02:03+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:03: CWL step complete: main.mConcatFit_00000049.shell
+[2026-12-15T17:02:03+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:03: CWL step complete: main.mConcatFit_00000030.shell
+[2026-12-15T17:02:03+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBgModel_00000050.shell kind-CWLJob/instance-1e_mfbtk v1 with job batch system ID: 36 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:03+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBgModel_00000031.shell kind-CWLJob/instance-xmodwbiy v1 with job batch system ID: 37 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:03+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBgModel_00000050.shell with batch system ID 36 queued as job 2883797
+[2026-12-15T17:02:03+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBgModel_00000031.shell with batch system ID 37 queued as job 2883798
+[2026-12-15T17:02:05+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:05: CWL step complete: main.mBgModel_00000012.shell
+[2026-12-15T17:02:05+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000016.shell kind-CWLJob/instance-5tisrntr v1 with job batch system ID: 38 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:05+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000014.shell kind-CWLJob/instance-uxc9qmny v1 with job batch system ID: 39 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:05+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000015.shell kind-CWLJob/instance-qu4em4v3 v1 with job batch system ID: 40 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:05+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000013.shell kind-CWLJob/instance-mfst2u5b v1 with job batch system ID: 41 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:05+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000016.shell with batch system ID 38 queued as job 2883799
+[2026-12-15T17:02:05+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000014.shell with batch system ID 39 queued as job 2883800
+[2026-12-15T17:02:05+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000015.shell with batch system ID 40 queued as job 2883801
+[2026-12-15T17:02:05+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000013.shell with batch system ID 41 queued as job 2883802
+[2026-12-15T17:02:09+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:09: CWL step complete: main.mBgModel_00000031.shell
+[2026-12-15T17:02:09+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:09: CWL step complete: main.mBgModel_00000050.shell
+[2026-12-15T17:02:10+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000051.shell kind-CWLJob/instance-9vvg8xe8 v1 with job batch system ID: 42 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:10+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000052.shell kind-CWLJob/instance-4xemfsjt v1 with job batch system ID: 43 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:10+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000053.shell kind-CWLJob/instance-kzwg5a4_ v1 with job batch system ID: 44 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:10+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000054.shell kind-CWLJob/instance-llvz_hhr v1 with job batch system ID: 45 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:10+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000034.shell kind-CWLJob/instance-t7wamk6g v1 with job batch system ID: 46 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:10+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000032.shell kind-CWLJob/instance-us8ugfw7 v1 with job batch system ID: 47 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:10+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000035.shell kind-CWLJob/instance-9hcvofwa v1 with job batch system ID: 48 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:10+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mBackground_00000033.shell kind-CWLJob/instance-klposg65 v1 with job batch system ID: 49 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:10+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000051.shell with batch system ID 42 queued as job 2883803
+[2026-12-15T17:02:10+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000052.shell with batch system ID 43 queued as job 2883804
+[2026-12-15T17:02:10+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000053.shell with batch system ID 44 queued as job 2883805
+[2026-12-15T17:02:10+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000054.shell with batch system ID 45 queued as job 2883806
+[2026-12-15T17:02:10+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000034.shell with batch system ID 46 queued as job 2883807
+[2026-12-15T17:02:10+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000032.shell with batch system ID 47 queued as job 2883808
+[2026-12-15T17:02:10+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000035.shell with batch system ID 48 queued as job 2883809
+[2026-12-15T17:02:10+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mBackground_00000033.shell with batch system ID 49 queued as job 2883810
+[2026-12-15T17:02:11+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:11: CWL step complete: main.mBackground_00000016.shell
+[2026-12-15T17:02:11+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:11: CWL step complete: main.mBackground_00000013.shell
+[2026-12-15T17:02:11+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:11: CWL step complete: main.mBackground_00000014.shell
+[2026-12-15T17:02:11+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:11: CWL step complete: main.mBackground_00000015.shell
+[2026-12-15T17:02:12+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mImgtbl_00000017.shell kind-CWLJob/instance-e3a55rjg v1 with job batch system ID: 50 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:12+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mImgtbl_00000017.shell with batch system ID 50 queued as job 2883811
+[2026-12-15T17:02:16+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:16: CWL step complete: main.mBackground_00000033.shell
+[2026-12-15T17:02:16+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:16: CWL step complete: main.mBackground_00000051.shell
+[2026-12-15T17:02:16+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:16: CWL step complete: main.mBackground_00000034.shell
+[2026-12-15T17:02:16+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:16: CWL step complete: main.mBackground_00000053.shell
+[2026-12-15T17:02:16+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:16: CWL step complete: main.mBackground_00000032.shell
+[2026-12-15T17:02:16+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:16: CWL step complete: main.mBackground_00000052.shell
+[2026-12-15T17:02:16+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:16: CWL step complete: main.mBackground_00000054.shell
+[2026-12-15T17:02:16+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:16: CWL step complete: main.mBackground_00000035.shell
+[2026-12-15T17:02:16+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mImgtbl_00000055.shell kind-CWLJob/instance-f3eaonrw v1 with job batch system ID: 51 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:16+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mImgtbl_00000036.shell kind-CWLJob/instance-oa73w1w3 v1 with job batch system ID: 52 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:16+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mImgtbl_00000055.shell with batch system ID 51 queued as job 2883812
+[2026-12-15T17:02:16+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mImgtbl_00000036.shell with batch system ID 52 queued as job 2883813
+[2026-12-15T17:02:17+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:17: CWL step complete: main.mImgtbl_00000017.shell
+[2026-12-15T17:02:18+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mAdd_00000018.shell kind-CWLJob/instance-_rm4dney v1 with job batch system ID: 53 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:18+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mAdd_00000018.shell with batch system ID 53 queued as job 2883814
+[2026-12-15T17:02:21+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:21: CWL step complete: main.mImgtbl_00000055.shell
+[2026-12-15T17:02:21+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:21: CWL step complete: main.mImgtbl_00000036.shell
+[2026-12-15T17:02:22+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mAdd_00000056.shell kind-CWLJob/instance-lehqm2xk v1 with job batch system ID: 54 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:22+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mAdd_00000037.shell kind-CWLJob/instance-fyclbt7t v1 with job batch system ID: 55 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:22+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mAdd_00000056.shell with batch system ID 54 queued as job 2883815
+[2026-12-15T17:02:22+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mAdd_00000037.shell with batch system ID 55 queued as job 2883816
+[2026-12-15T17:02:23+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:23: CWL step complete: main.mAdd_00000018.shell
+[2026-12-15T17:02:24+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mViewer_00000019.shell kind-CWLJob/instance-_fcom_lh v1 with job batch system ID: 56 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:24+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mViewer_00000019.shell with batch system ID 56 queued as job 2883817
+[2026-12-15T17:02:27+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:27: CWL step complete: main.mAdd_00000037.shell
+[2026-12-15T17:02:27+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:27: CWL step complete: main.mAdd_00000056.shell
+[2026-12-15T17:02:27+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mViewer_00000057.shell kind-CWLJob/instance-d15bs7vy v1 with job batch system ID: 57 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:27+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mViewer_00000058.shell kind-CWLJob/instance-hrgw1m8f v1 with job batch system ID: 58 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:27+0100] [MainThread] [I] [toil.leader] Issued job 'CWLJob' main.mViewer_00000038.shell kind-CWLJob/instance-z7s7ge29 v1 with job batch system ID: 59 and disk: 1.0 Gi, memory: 256.0 Mi, cores: 10.0, accelerators: [], preemptible: False, walltime: 00-00:15:00
+[2026-12-15T17:02:27+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mViewer_00000057.shell with batch system ID 57 queued as job 2883818
+[2026-12-15T17:02:27+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mViewer_00000058.shell with batch system ID 58 queued as job 2883819
+[2026-12-15T17:02:27+0100] [Thread-236] [I] [toil.batchSystems.abstractGridEngineBatchSystem] Job main.mViewer_00000038.shell with batch system ID 59 queued as job 2883820
+[2026-12-15T17:02:30+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:30: CWL step complete: main.mViewer_00000019.shell
+[2026-12-15T17:02:32+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:32: CWL step complete: main.mViewer_00000057.shell
+[2026-12-15T17:02:32+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:32: CWL step complete: main.mViewer_00000038.shell
+[2026-12-15T17:02:32+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:32: CWL step complete: main.mViewer_00000058.shell
+[2026-12-15T17:02:34+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:34: CWL step complete: main.compile_output_files.folder
+[2026-12-15T17:02:34+0100] [Thread-239 (statsAndLoggingAggregator)] [I] [toil.statsAndLogging] Got message from job at time 12-15-2026 17:02:34: CWL step complete: main.compile_log_files.folder
+[2026-12-15T17:02:56+0100] [MainThread] [I] [toil.leader] Finished toil run successfully.
+[2026-12-15T17:02:56+0100] [MainThread] [I] [toil.realtimeLogger] Stopping real-time logging server.
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.realtimeLogger] Joining real-time logging server thread.
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Collecting workflow outputs...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000001_outfile_0001...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000002_outfile_0002...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000003_outfile_0003...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000004_outfile_0004...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000020_outfile_0020...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000021_outfile_0021...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000022_outfile_0022...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000023_outfile_0023...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000039_outfile_0039...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000040_outfile_0040...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000041_outfile_0041...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000042_outfile_0042...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000005_outfile_0005...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000006_outfile_0006...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000007_outfile_0007...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000008_outfile_0008...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000009_outfile_0009...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000010_outfile_0010...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000024_outfile_0024...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000025_outfile_0025...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000026_outfile_0026...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000027_outfile_0027...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000028_outfile_0028...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000029_outfile_0029...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000043_outfile_0043...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000044_outfile_0044...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000045_outfile_0045...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000046_outfile_0046...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000047_outfile_0047...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000048_outfile_0048...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mConcatFit_00000011_outfile_0011...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mImgtbl_00000017_outfile_0017...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mConcatFit_00000030_outfile_0030...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mImgtbl_00000036_outfile_0036...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mConcatFit_00000049_outfile_0049...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mImgtbl_00000055_outfile_0055...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mAdd_00000018_outfile_0018...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mAdd_00000037_outfile_0037...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mAdd_00000056_outfile_0056...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBgModel_00000012_outfile_0012...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBgModel_00000031_outfile_0031...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBgModel_00000050_outfile_0050...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000013_outfile_0013...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000014_outfile_0014...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000015_outfile_0015...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000016_outfile_0016...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000032_outfile_0032...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000033_outfile_0033...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000034_outfile_0034...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000035_outfile_0035...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000051_outfile_0051...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000052_outfile_0052...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000053_outfile_0053...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000054_outfile_0054...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000019_outfile_0019...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000058_outfile_0058...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000038_outfile_0038...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000057_outfile_0057...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000001.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000001.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000002.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000002.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000003.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000003.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000004.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000004.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000020.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000020.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000021.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000021.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000022.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000022.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000023.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000023.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000039.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000039.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000040.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000040.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000041.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000041.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000042.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000042.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000005.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000005.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000006.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000006.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000007.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000007.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000008.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000008.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000009.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000009.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000010.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000010.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000024.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000024.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000025.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000025.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000026.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000026.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000027.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000027.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000028.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000028.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000029.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000029.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000043.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000043.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000044.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000044.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000045.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000045.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000046.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000046.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000047.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000047.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000048.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000048.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000011.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000011.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000017.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000017.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000030.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000030.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000036.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000036.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000049.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000049.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000055.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000055.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000018.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000018.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000037.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000037.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000056.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000056.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000012.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000012.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000031.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000031.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000050.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000050.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000013.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000013.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000014.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000014.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000015.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000015.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000016.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000016.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000032.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000032.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000033.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000033.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000034.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000034.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000035.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000035.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000051.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000051.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000052.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000052.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000053.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000053.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000054.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000054.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000019.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000019.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000058.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000058.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000038.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000038.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000057.out...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Saving file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000057.err...
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Stored workflow outputs
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] Computing output file checksums...
+{
+    "data_folder": {
+        "class": "Directory",
+        "basename": "output",
+        "listing": [
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000001_outfile_0001",
+                "basename": "mProject_00000001_outfile_0001",
+                "nameroot": "mProject_00000001_outfile_0001",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$d8bc9cb0294ba2bb513eae1aded0e22db863b90f",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000001_outfile_0001"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000002_outfile_0002",
+                "basename": "mProject_00000002_outfile_0002",
+                "nameroot": "mProject_00000002_outfile_0002",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$c94d75b05b375f65d40a4484e837ee8ae1b49c39",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000002_outfile_0002"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000003_outfile_0003",
+                "basename": "mProject_00000003_outfile_0003",
+                "nameroot": "mProject_00000003_outfile_0003",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$cff8c56ca06134d0d2de7aecdeb768804a7edfb2",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000003_outfile_0003"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000004_outfile_0004",
+                "basename": "mProject_00000004_outfile_0004",
+                "nameroot": "mProject_00000004_outfile_0004",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$710c87b457b16118635e96e91125412cea1b3c47",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000004_outfile_0004"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000020_outfile_0020",
+                "basename": "mProject_00000020_outfile_0020",
+                "nameroot": "mProject_00000020_outfile_0020",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$d8f03e4083f85c75715f749073778c1f4f138588",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000020_outfile_0020"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000021_outfile_0021",
+                "basename": "mProject_00000021_outfile_0021",
+                "nameroot": "mProject_00000021_outfile_0021",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$2b52cc693cdc2af475c3441c258b3794646a9102",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000021_outfile_0021"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000022_outfile_0022",
+                "basename": "mProject_00000022_outfile_0022",
+                "nameroot": "mProject_00000022_outfile_0022",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$fe28c030783ba56796c75fc841c30bfcd0366d5c",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000022_outfile_0022"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000023_outfile_0023",
+                "basename": "mProject_00000023_outfile_0023",
+                "nameroot": "mProject_00000023_outfile_0023",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$aa73daa61aa024d3b2269a456340e478e7180127",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000023_outfile_0023"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000039_outfile_0039",
+                "basename": "mProject_00000039_outfile_0039",
+                "nameroot": "mProject_00000039_outfile_0039",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$a103835df364d0bf917e3653c221cac1dff7b741",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000039_outfile_0039"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000040_outfile_0040",
+                "basename": "mProject_00000040_outfile_0040",
+                "nameroot": "mProject_00000040_outfile_0040",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$5c0bd14e786b671809517b9ad60e83ffc6a434ec",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000040_outfile_0040"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000041_outfile_0041",
+                "basename": "mProject_00000041_outfile_0041",
+                "nameroot": "mProject_00000041_outfile_0041",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$89c3014f838a56020221cc15dab593aee8888936",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000041_outfile_0041"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000042_outfile_0042",
+                "basename": "mProject_00000042_outfile_0042",
+                "nameroot": "mProject_00000042_outfile_0042",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$f183091e81441b9c32dcd9486e765c076b3fe726",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mProject_00000042_outfile_0042"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000005_outfile_0005",
+                "basename": "mDiffFit_00000005_outfile_0005",
+                "nameroot": "mDiffFit_00000005_outfile_0005",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$ac883a868c732c975543f609225da7d24e03640c",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000005_outfile_0005"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000006_outfile_0006",
+                "basename": "mDiffFit_00000006_outfile_0006",
+                "nameroot": "mDiffFit_00000006_outfile_0006",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$ef4fb33c67f90ddba18975bb3f030a9b40963fb8",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000006_outfile_0006"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000007_outfile_0007",
+                "basename": "mDiffFit_00000007_outfile_0007",
+                "nameroot": "mDiffFit_00000007_outfile_0007",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$b915c353844b8301d6c3a53d88f0054d5de3afe4",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000007_outfile_0007"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000008_outfile_0008",
+                "basename": "mDiffFit_00000008_outfile_0008",
+                "nameroot": "mDiffFit_00000008_outfile_0008",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$d4c70a4e6b65596412444329df46522d5c410055",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000008_outfile_0008"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000009_outfile_0009",
+                "basename": "mDiffFit_00000009_outfile_0009",
+                "nameroot": "mDiffFit_00000009_outfile_0009",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$73c8beca01ded6d16e54a100120f7c0cc28fce6d",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000009_outfile_0009"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000010_outfile_0010",
+                "basename": "mDiffFit_00000010_outfile_0010",
+                "nameroot": "mDiffFit_00000010_outfile_0010",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$32c9ae601b72b5f4b5f38dd68bdd999e02c0f3cb",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000010_outfile_0010"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000024_outfile_0024",
+                "basename": "mDiffFit_00000024_outfile_0024",
+                "nameroot": "mDiffFit_00000024_outfile_0024",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$cc56b7a373fd992f66001b020961c6c25292af5e",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000024_outfile_0024"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000025_outfile_0025",
+                "basename": "mDiffFit_00000025_outfile_0025",
+                "nameroot": "mDiffFit_00000025_outfile_0025",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$4d7d3a61a085448bc968ef24b8459905ac22b391",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000025_outfile_0025"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000026_outfile_0026",
+                "basename": "mDiffFit_00000026_outfile_0026",
+                "nameroot": "mDiffFit_00000026_outfile_0026",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$5ec772a1e585d54a7f360499e6f0a5f2dae24968",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000026_outfile_0026"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000027_outfile_0027",
+                "basename": "mDiffFit_00000027_outfile_0027",
+                "nameroot": "mDiffFit_00000027_outfile_0027",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$3a31804f57ebeae2a76bbab9787f94db9784145a",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000027_outfile_0027"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000028_outfile_0028",
+                "basename": "mDiffFit_00000028_outfile_0028",
+                "nameroot": "mDiffFit_00000028_outfile_0028",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$4787db6b750986235913f0eca01c2a0075409458",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000028_outfile_0028"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000029_outfile_0029",
+                "basename": "mDiffFit_00000029_outfile_0029",
+                "nameroot": "mDiffFit_00000029_outfile_0029",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$fcf70d42189af6730d295987134667ae26e98aaa",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000029_outfile_0029"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000043_outfile_0043",
+                "basename": "mDiffFit_00000043_outfile_0043",
+                "nameroot": "mDiffFit_00000043_outfile_0043",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$4fbea41bdedea41c746d08a3afdc501d078fb56c",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000043_outfile_0043"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000044_outfile_0044",
+                "basename": "mDiffFit_00000044_outfile_0044",
+                "nameroot": "mDiffFit_00000044_outfile_0044",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$38e9957aee5a6dbf9af6e8e2e71ba6cd507549c2",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000044_outfile_0044"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000045_outfile_0045",
+                "basename": "mDiffFit_00000045_outfile_0045",
+                "nameroot": "mDiffFit_00000045_outfile_0045",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$c076ebbb2f654ecfc6a83c3edfd95058685ec7f3",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000045_outfile_0045"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000046_outfile_0046",
+                "basename": "mDiffFit_00000046_outfile_0046",
+                "nameroot": "mDiffFit_00000046_outfile_0046",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$4bc7ac8eb2056797d8f0575b6ff4dc5e308c634d",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000046_outfile_0046"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000047_outfile_0047",
+                "basename": "mDiffFit_00000047_outfile_0047",
+                "nameroot": "mDiffFit_00000047_outfile_0047",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$0a7cef1ab601b954db1bd882d799022c6322862a",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000047_outfile_0047"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000048_outfile_0048",
+                "basename": "mDiffFit_00000048_outfile_0048",
+                "nameroot": "mDiffFit_00000048_outfile_0048",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$7ae8d2e269aedc513d21caa17aa0d58d1ea6864b",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mDiffFit_00000048_outfile_0048"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mConcatFit_00000011_outfile_0011",
+                "basename": "mConcatFit_00000011_outfile_0011",
+                "nameroot": "mConcatFit_00000011_outfile_0011",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$a2855e6b32e1b382f5aa50c07c99898d80df276d",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mConcatFit_00000011_outfile_0011"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mImgtbl_00000017_outfile_0017",
+                "basename": "mImgtbl_00000017_outfile_0017",
+                "nameroot": "mImgtbl_00000017_outfile_0017",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$d50b7f4e96cdbc6649b5ce6c1ec9bec15656a09c",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mImgtbl_00000017_outfile_0017"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mConcatFit_00000030_outfile_0030",
+                "basename": "mConcatFit_00000030_outfile_0030",
+                "nameroot": "mConcatFit_00000030_outfile_0030",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$5c5ccaeb2b49c3f0e68d3b9463f1a60d22fa3c87",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mConcatFit_00000030_outfile_0030"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mImgtbl_00000036_outfile_0036",
+                "basename": "mImgtbl_00000036_outfile_0036",
+                "nameroot": "mImgtbl_00000036_outfile_0036",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$dd87caf58312318e6978acbea4a6861b7a80c432",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mImgtbl_00000036_outfile_0036"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mConcatFit_00000049_outfile_0049",
+                "basename": "mConcatFit_00000049_outfile_0049",
+                "nameroot": "mConcatFit_00000049_outfile_0049",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$0d6c641421953d983d024063c434c2410954622f",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mConcatFit_00000049_outfile_0049"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mImgtbl_00000055_outfile_0055",
+                "basename": "mImgtbl_00000055_outfile_0055",
+                "nameroot": "mImgtbl_00000055_outfile_0055",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$474acc56314da92523913334f42e9a4dc8b7b96a",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mImgtbl_00000055_outfile_0055"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mAdd_00000018_outfile_0018",
+                "basename": "mAdd_00000018_outfile_0018",
+                "nameroot": "mAdd_00000018_outfile_0018",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$d5e012026d670f00b90eddc2222a568d56c00c33",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mAdd_00000018_outfile_0018"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mAdd_00000037_outfile_0037",
+                "basename": "mAdd_00000037_outfile_0037",
+                "nameroot": "mAdd_00000037_outfile_0037",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$01b3f2dfb1165d0c6806236b61223a13d8107ec2",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mAdd_00000037_outfile_0037"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mAdd_00000056_outfile_0056",
+                "basename": "mAdd_00000056_outfile_0056",
+                "nameroot": "mAdd_00000056_outfile_0056",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$63ed31b37df417f4f9f1a8f9bfe61c0d95db03b0",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mAdd_00000056_outfile_0056"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBgModel_00000012_outfile_0012",
+                "basename": "mBgModel_00000012_outfile_0012",
+                "nameroot": "mBgModel_00000012_outfile_0012",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$bc425ac0c8cd16d8992869087761d90e22171384",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBgModel_00000012_outfile_0012"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBgModel_00000031_outfile_0031",
+                "basename": "mBgModel_00000031_outfile_0031",
+                "nameroot": "mBgModel_00000031_outfile_0031",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$b05ad9fe17e2057bde32a014524024a01253e314",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBgModel_00000031_outfile_0031"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBgModel_00000050_outfile_0050",
+                "basename": "mBgModel_00000050_outfile_0050",
+                "nameroot": "mBgModel_00000050_outfile_0050",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$9db2aadb61994a3e6adad2c79e5a476a6e816e16",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBgModel_00000050_outfile_0050"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000013_outfile_0013",
+                "basename": "mBackground_00000013_outfile_0013",
+                "nameroot": "mBackground_00000013_outfile_0013",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$75262b9248dd636f18a56be5341ec8361f20d5f5",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000013_outfile_0013"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000014_outfile_0014",
+                "basename": "mBackground_00000014_outfile_0014",
+                "nameroot": "mBackground_00000014_outfile_0014",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$cb7ab864e486ed828bed13f0f73089e81c3502f8",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000014_outfile_0014"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000015_outfile_0015",
+                "basename": "mBackground_00000015_outfile_0015",
+                "nameroot": "mBackground_00000015_outfile_0015",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$cad617bee091ce457002c7bf44c61d49ee69b316",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000015_outfile_0015"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000016_outfile_0016",
+                "basename": "mBackground_00000016_outfile_0016",
+                "nameroot": "mBackground_00000016_outfile_0016",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$7f39de954f462296ac68c5c21864dba3e460707b",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000016_outfile_0016"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000032_outfile_0032",
+                "basename": "mBackground_00000032_outfile_0032",
+                "nameroot": "mBackground_00000032_outfile_0032",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$c8f8314a0dd7a43601c2c407ca1eb0f704e475eb",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000032_outfile_0032"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000033_outfile_0033",
+                "basename": "mBackground_00000033_outfile_0033",
+                "nameroot": "mBackground_00000033_outfile_0033",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$a90b83879f6fef4c5bed41024760b6cb3d6433b8",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000033_outfile_0033"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000034_outfile_0034",
+                "basename": "mBackground_00000034_outfile_0034",
+                "nameroot": "mBackground_00000034_outfile_0034",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$3823b28d8f2018f45f7aaa56b50e994b95dade78",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000034_outfile_0034"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000035_outfile_0035",
+                "basename": "mBackground_00000035_outfile_0035",
+                "nameroot": "mBackground_00000035_outfile_0035",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$5a07dfd6f8ac8cd528cfa77bfd3e92cdde024f7c",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000035_outfile_0035"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000051_outfile_0051",
+                "basename": "mBackground_00000051_outfile_0051",
+                "nameroot": "mBackground_00000051_outfile_0051",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$2a8134f5cd643f107600b3fd73c44d810c47cd93",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000051_outfile_0051"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000052_outfile_0052",
+                "basename": "mBackground_00000052_outfile_0052",
+                "nameroot": "mBackground_00000052_outfile_0052",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$0f8a346ae5303a283c497bb129fb234ede549746",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000052_outfile_0052"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000053_outfile_0053",
+                "basename": "mBackground_00000053_outfile_0053",
+                "nameroot": "mBackground_00000053_outfile_0053",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$1138f99ce52ba8c358adfedfb69729228cab0933",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000053_outfile_0053"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000054_outfile_0054",
+                "basename": "mBackground_00000054_outfile_0054",
+                "nameroot": "mBackground_00000054_outfile_0054",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$2626065dc432cbffc44eaaabf6efd89921d82a2e",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mBackground_00000054_outfile_0054"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000019_outfile_0019",
+                "basename": "mViewer_00000019_outfile_0019",
+                "nameroot": "mViewer_00000019_outfile_0019",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$63fcb5e046cffd6db011f59466c30db08fe4596b",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000019_outfile_0019"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000058_outfile_0058",
+                "basename": "mViewer_00000058_outfile_0058",
+                "nameroot": "mViewer_00000058_outfile_0058",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$504a79952b810150ab43574b06dcf1028643f441",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000058_outfile_0058"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000038_outfile_0038",
+                "basename": "mViewer_00000038_outfile_0038",
+                "nameroot": "mViewer_00000038_outfile_0038",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$26b94a411e47b50a2b9eba9a3ed7aaa227747b5a",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000038_outfile_0038"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000057_outfile_0057",
+                "basename": "mViewer_00000057_outfile_0057",
+                "nameroot": "mViewer_00000057_outfile_0057",
+                "nameext": "",
+                "class": "File",
+                "checksum": "sha1$c7196e83f0cdafba8b82354e423df5de21399c69",
+                "size": 114286,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output/mViewer_00000057_outfile_0057"
+            }
+        ],
+        "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output",
+        "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/output"
+    },
+    "log_folder": {
+        "class": "Directory",
+        "basename": "logs",
+        "listing": [
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000001.out",
+                "basename": "mProject_00000001.out",
+                "nameroot": "mProject_00000001",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$a9a135fac35b85c2452330ae65ab75522c9fd5ed",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000001.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000001.err",
+                "basename": "mProject_00000001.err",
+                "nameroot": "mProject_00000001",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$38c93ca530e0c1d6b2fb3c12802466f2c9c0e10b",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000001.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000002.out",
+                "basename": "mProject_00000002.out",
+                "nameroot": "mProject_00000002",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$da42e757cee2bd0bf955aaf294872b77ddbe88b3",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000002.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000002.err",
+                "basename": "mProject_00000002.err",
+                "nameroot": "mProject_00000002",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$d36f6ea25ec6b92cfdb58de908c1d61d9f7ce17c",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000002.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000003.out",
+                "basename": "mProject_00000003.out",
+                "nameroot": "mProject_00000003",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$f0549e396c484c68ec92f349e213c5a0a6067351",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000003.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000003.err",
+                "basename": "mProject_00000003.err",
+                "nameroot": "mProject_00000003",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$06971a361ed391a7faa486162544ee8c134b59c6",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000003.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000004.out",
+                "basename": "mProject_00000004.out",
+                "nameroot": "mProject_00000004",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$ecf290b619597c107061c1041af5940af89a9c92",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000004.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000004.err",
+                "basename": "mProject_00000004.err",
+                "nameroot": "mProject_00000004",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$d477436ff0875a3db05e72d27c9b70dbe0f7aff5",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000004.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000020.out",
+                "basename": "mProject_00000020.out",
+                "nameroot": "mProject_00000020",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$62103cefb1a82c1537f397d65b8a75bd96aaed54",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000020.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000020.err",
+                "basename": "mProject_00000020.err",
+                "nameroot": "mProject_00000020",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$2308196416e678b2d3315e0c613cd2cc71098fc7",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000020.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000021.out",
+                "basename": "mProject_00000021.out",
+                "nameroot": "mProject_00000021",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$787d9f06d3e9e7ef1e819d7bcf14719abb49a072",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000021.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000021.err",
+                "basename": "mProject_00000021.err",
+                "nameroot": "mProject_00000021",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$e1bd0a6a3ff4e1d1b9a6efad01cb93d4d001f862",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000021.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000022.out",
+                "basename": "mProject_00000022.out",
+                "nameroot": "mProject_00000022",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$1ee7ec82b15d454a3fcd58f1bbe454410445110e",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000022.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000022.err",
+                "basename": "mProject_00000022.err",
+                "nameroot": "mProject_00000022",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$18661b3091f1a31789f08777230f482c01dae891",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000022.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000023.out",
+                "basename": "mProject_00000023.out",
+                "nameroot": "mProject_00000023",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$abb3b3b87f355f2174d2faa188b33fe15bb79222",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000023.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000023.err",
+                "basename": "mProject_00000023.err",
+                "nameroot": "mProject_00000023",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$c4cd4e810f7063ae696edc17c58d0b14a414bca4",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000023.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000039.out",
+                "basename": "mProject_00000039.out",
+                "nameroot": "mProject_00000039",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$fc693145b8d1103efb697d7a6c4414c0b7f9de19",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000039.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000039.err",
+                "basename": "mProject_00000039.err",
+                "nameroot": "mProject_00000039",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$b6101ff79642898a12fcf57aae8b616dbfe14324",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000039.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000040.out",
+                "basename": "mProject_00000040.out",
+                "nameroot": "mProject_00000040",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$9d905ebd9a41d675e159e34c15f94dcecd4b2503",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000040.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000040.err",
+                "basename": "mProject_00000040.err",
+                "nameroot": "mProject_00000040",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$dfbc6802502b7b86d1814da909c09910cc167aae",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000040.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000041.out",
+                "basename": "mProject_00000041.out",
+                "nameroot": "mProject_00000041",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$7a3bf64b10caef953923125fdc9f0df06c6e4054",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000041.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000041.err",
+                "basename": "mProject_00000041.err",
+                "nameroot": "mProject_00000041",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$0bcf601177d51f49a79215c2fc7b120cb1d45dce",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000041.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000042.out",
+                "basename": "mProject_00000042.out",
+                "nameroot": "mProject_00000042",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$9f585bd4df3cd132d94ea2541c3a2ce4e44ec10b",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000042.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000042.err",
+                "basename": "mProject_00000042.err",
+                "nameroot": "mProject_00000042",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$f6843b50d7d261bd6af3118525389c8223a3dc05",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mProject_00000042.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000005.out",
+                "basename": "mDiffFit_00000005.out",
+                "nameroot": "mDiffFit_00000005",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$0af19bced529e46335ba010cfc7d12e1fa8ce9ee",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000005.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000005.err",
+                "basename": "mDiffFit_00000005.err",
+                "nameroot": "mDiffFit_00000005",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$db10495d6c5b0687f8001aa9bb4b47d53a82bfa4",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000005.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000006.out",
+                "basename": "mDiffFit_00000006.out",
+                "nameroot": "mDiffFit_00000006",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$ea09cb2a9325d47358d9000e667229691e0baa40",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000006.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000006.err",
+                "basename": "mDiffFit_00000006.err",
+                "nameroot": "mDiffFit_00000006",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$9c43ce2348e60b52e440f9adf1eed6a559fe7dbb",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000006.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000007.out",
+                "basename": "mDiffFit_00000007.out",
+                "nameroot": "mDiffFit_00000007",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$44de9a521c9698447a428fdf3a3ba21f837a39d1",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000007.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000007.err",
+                "basename": "mDiffFit_00000007.err",
+                "nameroot": "mDiffFit_00000007",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$6f674757230e12a06719769d78996af124f00a4b",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000007.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000008.out",
+                "basename": "mDiffFit_00000008.out",
+                "nameroot": "mDiffFit_00000008",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$5a9340363f2042eff327abb3c4d24456ceed27ac",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000008.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000008.err",
+                "basename": "mDiffFit_00000008.err",
+                "nameroot": "mDiffFit_00000008",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$99d3e92a0fd9524242b12625115f98360445fcb4",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000008.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000009.out",
+                "basename": "mDiffFit_00000009.out",
+                "nameroot": "mDiffFit_00000009",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$e73eee5bb65461d4986c5d914a5273bab9a9e523",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000009.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000009.err",
+                "basename": "mDiffFit_00000009.err",
+                "nameroot": "mDiffFit_00000009",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$3b1f85d6ba4a4bc3a2b9b0ee5fb111c11f74c009",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000009.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000010.out",
+                "basename": "mDiffFit_00000010.out",
+                "nameroot": "mDiffFit_00000010",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$f6ec7eaae77a1d9d8c8462addc9b2d4b19276ea8",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000010.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000010.err",
+                "basename": "mDiffFit_00000010.err",
+                "nameroot": "mDiffFit_00000010",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$b89e9b6b5086d937dd069f3cc467bba8c5781ffb",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000010.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000024.out",
+                "basename": "mDiffFit_00000024.out",
+                "nameroot": "mDiffFit_00000024",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$5b21673f95ba07da3619ea5a76a084b702e865c3",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000024.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000024.err",
+                "basename": "mDiffFit_00000024.err",
+                "nameroot": "mDiffFit_00000024",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$fc86f22023df48dfb694c0d1d8a980b34d22786f",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000024.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000025.out",
+                "basename": "mDiffFit_00000025.out",
+                "nameroot": "mDiffFit_00000025",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$4aa0ee256134693201f2ed41ee320e9e7100d69b",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000025.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000025.err",
+                "basename": "mDiffFit_00000025.err",
+                "nameroot": "mDiffFit_00000025",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$caff717ce05fa714f4e587f8ed5e8d71a635a789",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000025.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000026.out",
+                "basename": "mDiffFit_00000026.out",
+                "nameroot": "mDiffFit_00000026",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$01f6b3186f8e25d72158ccea6dba090b43b41bfc",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000026.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000026.err",
+                "basename": "mDiffFit_00000026.err",
+                "nameroot": "mDiffFit_00000026",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$cae3afa8fdf1993944980a27bb51d7c6b9e81f04",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000026.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000027.out",
+                "basename": "mDiffFit_00000027.out",
+                "nameroot": "mDiffFit_00000027",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$14ee44a752d5c58b3a0dbbe9a701e91b181e6a54",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000027.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000027.err",
+                "basename": "mDiffFit_00000027.err",
+                "nameroot": "mDiffFit_00000027",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$41b99490203b964b63d8fcf84a58a3e8ba288ec8",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000027.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000028.out",
+                "basename": "mDiffFit_00000028.out",
+                "nameroot": "mDiffFit_00000028",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$70c375dbadbda8c4734ca11c4fd0884799705fa4",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000028.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000028.err",
+                "basename": "mDiffFit_00000028.err",
+                "nameroot": "mDiffFit_00000028",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$7dad9c1456ad082b1bbb0d16373d46c90e8c339e",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000028.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000029.out",
+                "basename": "mDiffFit_00000029.out",
+                "nameroot": "mDiffFit_00000029",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$4cc976a7e9d194a3f8e52b0afd30a3ea4a122da3",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000029.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000029.err",
+                "basename": "mDiffFit_00000029.err",
+                "nameroot": "mDiffFit_00000029",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$a1122b446f455463eb0fa6e45531fec722f898a6",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000029.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000043.out",
+                "basename": "mDiffFit_00000043.out",
+                "nameroot": "mDiffFit_00000043",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$c5424f2bbacbbaf499c27ebbc606421f62ad246f",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000043.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000043.err",
+                "basename": "mDiffFit_00000043.err",
+                "nameroot": "mDiffFit_00000043",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$2cbf3720a34466647f95ec0940834eafedc9b192",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000043.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000044.out",
+                "basename": "mDiffFit_00000044.out",
+                "nameroot": "mDiffFit_00000044",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$7e0603233af55a7862f1f406e6fcb430f505e534",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000044.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000044.err",
+                "basename": "mDiffFit_00000044.err",
+                "nameroot": "mDiffFit_00000044",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$2db9d7a9d93db483540b57990107d4bccc7d377a",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000044.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000045.out",
+                "basename": "mDiffFit_00000045.out",
+                "nameroot": "mDiffFit_00000045",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$75447298bc371cc60886f8ae72359855b1052f8b",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000045.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000045.err",
+                "basename": "mDiffFit_00000045.err",
+                "nameroot": "mDiffFit_00000045",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$a661b6e482614a055f888d86528fc0fe31acabe6",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000045.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000046.out",
+                "basename": "mDiffFit_00000046.out",
+                "nameroot": "mDiffFit_00000046",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$a8393f6ccaea4dec4615fc178dd8018bc2b1fd7c",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000046.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000046.err",
+                "basename": "mDiffFit_00000046.err",
+                "nameroot": "mDiffFit_00000046",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$856b56ef535c2bbebbae015d08ae2c87ee91f6b2",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000046.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000047.out",
+                "basename": "mDiffFit_00000047.out",
+                "nameroot": "mDiffFit_00000047",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$17fad9c7286a2dfd2a627815d291efa7641a376f",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000047.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000047.err",
+                "basename": "mDiffFit_00000047.err",
+                "nameroot": "mDiffFit_00000047",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$17b3191b514e5f5813e78db3bf37f8aab42aaec5",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000047.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000048.out",
+                "basename": "mDiffFit_00000048.out",
+                "nameroot": "mDiffFit_00000048",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$3c24c0f5fb0c6b893b1a2658b8aec0d8e45efb64",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000048.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000048.err",
+                "basename": "mDiffFit_00000048.err",
+                "nameroot": "mDiffFit_00000048",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$50d5c3f285d39494eeb673582e43d2a5384667b5",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mDiffFit_00000048.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000011.out",
+                "basename": "mConcatFit_00000011.out",
+                "nameroot": "mConcatFit_00000011",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$fde9c389a4140cbb02aa4c3c8a50d06cfc55213a",
+                "size": 44,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000011.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000011.err",
+                "basename": "mConcatFit_00000011.err",
+                "nameroot": "mConcatFit_00000011",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$627d37f367c22ae9518ef78899a6a892b246f1f1",
+                "size": 110,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000011.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000017.out",
+                "basename": "mImgtbl_00000017.out",
+                "nameroot": "mImgtbl_00000017",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$3f047f8c4568317fbfca8c06addc65dadd4a1eb0",
+                "size": 41,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000017.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000017.err",
+                "basename": "mImgtbl_00000017.err",
+                "nameroot": "mImgtbl_00000017",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$ee0294dd260ade7f7fe2e039b247eb79f2193f06",
+                "size": 104,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000017.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000030.out",
+                "basename": "mConcatFit_00000030.out",
+                "nameroot": "mConcatFit_00000030",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$1b123af36586eedc6f8029052f154c8c1d0f8361",
+                "size": 44,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000030.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000030.err",
+                "basename": "mConcatFit_00000030.err",
+                "nameroot": "mConcatFit_00000030",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$f61300fce2fea00b1c8c66b66431a67dbbfee75b",
+                "size": 110,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000030.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000036.out",
+                "basename": "mImgtbl_00000036.out",
+                "nameroot": "mImgtbl_00000036",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$5c0dcb36c9894247dfd42718e7cf5f360c998fec",
+                "size": 41,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000036.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000036.err",
+                "basename": "mImgtbl_00000036.err",
+                "nameroot": "mImgtbl_00000036",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$a35bcbb7141eb5079f6e7a0a6388d04333571fd3",
+                "size": 104,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000036.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000049.out",
+                "basename": "mConcatFit_00000049.out",
+                "nameroot": "mConcatFit_00000049",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$ce31a3d7def0a4f4914c1e285d7e86b35325f254",
+                "size": 44,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000049.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000049.err",
+                "basename": "mConcatFit_00000049.err",
+                "nameroot": "mConcatFit_00000049",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$21b317172f4d399f22ec4391d34abd7cf1e3db40",
+                "size": 110,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mConcatFit_00000049.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000055.out",
+                "basename": "mImgtbl_00000055.out",
+                "nameroot": "mImgtbl_00000055",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$4f4cf3d563654f463ad134e37dc0f1a686550d58",
+                "size": 41,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000055.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000055.err",
+                "basename": "mImgtbl_00000055.err",
+                "nameroot": "mImgtbl_00000055",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$13b2e932725b655c332ad987c15abaec6de50f4b",
+                "size": 104,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mImgtbl_00000055.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000018.out",
+                "basename": "mAdd_00000018.out",
+                "nameroot": "mAdd_00000018",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$432c8dd290bd86707bf877fd78b4a00f5499d0d8",
+                "size": 38,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000018.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000018.err",
+                "basename": "mAdd_00000018.err",
+                "nameroot": "mAdd_00000018",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$710e723f3d5550e2c4aef957e816a4ca55ae867d",
+                "size": 98,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000018.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000037.out",
+                "basename": "mAdd_00000037.out",
+                "nameroot": "mAdd_00000037",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$729f2034551d91276dc368f847ea25e6278d24f7",
+                "size": 38,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000037.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000037.err",
+                "basename": "mAdd_00000037.err",
+                "nameroot": "mAdd_00000037",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$49bb8f5b002043d51f4f664d7ac2960b0e3e4043",
+                "size": 98,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000037.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000056.out",
+                "basename": "mAdd_00000056.out",
+                "nameroot": "mAdd_00000056",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$42ac3437012a510b78485bc76f710b1ff4e8444d",
+                "size": 38,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000056.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000056.err",
+                "basename": "mAdd_00000056.err",
+                "nameroot": "mAdd_00000056",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$9696696245c2c6ac9e04bfbd9ff563e0ff22bdf2",
+                "size": 98,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mAdd_00000056.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000012.out",
+                "basename": "mBgModel_00000012.out",
+                "nameroot": "mBgModel_00000012",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$eea797bb5e92aedf9fab1a550f1f175a22e1a0b4",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000012.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000012.err",
+                "basename": "mBgModel_00000012.err",
+                "nameroot": "mBgModel_00000012",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$771676771cc6f42639fa7c05a9234b084a108e94",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000012.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000031.out",
+                "basename": "mBgModel_00000031.out",
+                "nameroot": "mBgModel_00000031",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$b90f6146635e5fea8ef69bcdcbfa51fa108fa64d",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000031.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000031.err",
+                "basename": "mBgModel_00000031.err",
+                "nameroot": "mBgModel_00000031",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$45288e90cb69765f0a45220d9a2c36f3a00933ca",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000031.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000050.out",
+                "basename": "mBgModel_00000050.out",
+                "nameroot": "mBgModel_00000050",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$ebfd4a116cb14041407e55ec2bf2fb6dcfb41b65",
+                "size": 42,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000050.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000050.err",
+                "basename": "mBgModel_00000050.err",
+                "nameroot": "mBgModel_00000050",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$5a5181ecc2a857e8b64d0dc380351619744f49f0",
+                "size": 106,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBgModel_00000050.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000013.out",
+                "basename": "mBackground_00000013.out",
+                "nameroot": "mBackground_00000013",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$973f333d36a8faf05f99cd59a8c4b980a7f1eca6",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000013.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000013.err",
+                "basename": "mBackground_00000013.err",
+                "nameroot": "mBackground_00000013",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$693ea7e7de5d60b78127c94d416363f43bd75930",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000013.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000014.out",
+                "basename": "mBackground_00000014.out",
+                "nameroot": "mBackground_00000014",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$64a7e79c60c2ae91eecd39d1c4f3ccc1ba26e37b",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000014.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000014.err",
+                "basename": "mBackground_00000014.err",
+                "nameroot": "mBackground_00000014",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$2fd6a40c0d3fa2c74db891d93d555f229fcd3091",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000014.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000015.out",
+                "basename": "mBackground_00000015.out",
+                "nameroot": "mBackground_00000015",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$2eb58fa128db3683126797e28b2923ddcbf4552c",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000015.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000015.err",
+                "basename": "mBackground_00000015.err",
+                "nameroot": "mBackground_00000015",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$38edc90605657cd5974cdc3ceb6e196e5e326e31",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000015.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000016.out",
+                "basename": "mBackground_00000016.out",
+                "nameroot": "mBackground_00000016",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$c6f7b8121ad372fded3bdf9ffa66920104553898",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000016.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000016.err",
+                "basename": "mBackground_00000016.err",
+                "nameroot": "mBackground_00000016",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$a57a420b1c97d70bc46be30f72416e9363b63d91",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000016.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000032.out",
+                "basename": "mBackground_00000032.out",
+                "nameroot": "mBackground_00000032",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$8e114e23ec174622fe1b3b949b0f8afb3a398550",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000032.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000032.err",
+                "basename": "mBackground_00000032.err",
+                "nameroot": "mBackground_00000032",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$9576010b0c3a9ad7ca94cd3b45efeca64c76e153",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000032.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000033.out",
+                "basename": "mBackground_00000033.out",
+                "nameroot": "mBackground_00000033",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$f0e6281556547ccdc813d6d6204cd87894a9b0b1",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000033.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000033.err",
+                "basename": "mBackground_00000033.err",
+                "nameroot": "mBackground_00000033",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$9a7319bdf8bb995cc6a77daf4e7d2ce09be74157",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000033.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000034.out",
+                "basename": "mBackground_00000034.out",
+                "nameroot": "mBackground_00000034",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$56f080ceab247074513a82c5f80151472f48aa38",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000034.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000034.err",
+                "basename": "mBackground_00000034.err",
+                "nameroot": "mBackground_00000034",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$00d5e6f84952af58ab0c122baaae9aed7e78ac57",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000034.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000035.out",
+                "basename": "mBackground_00000035.out",
+                "nameroot": "mBackground_00000035",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$1a205d158b0af110ffff86738773c30a4e9d9c0f",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000035.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000035.err",
+                "basename": "mBackground_00000035.err",
+                "nameroot": "mBackground_00000035",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$8d8be5ff23a1cf96e003de13b9d62b472e8bcfb2",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000035.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000051.out",
+                "basename": "mBackground_00000051.out",
+                "nameroot": "mBackground_00000051",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$2e9e628705326d33f91ccb032650f744ab43d155",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000051.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000051.err",
+                "basename": "mBackground_00000051.err",
+                "nameroot": "mBackground_00000051",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$564e9a16559dc48ae5534ffc0472897bfd0cf35b",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000051.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000052.out",
+                "basename": "mBackground_00000052.out",
+                "nameroot": "mBackground_00000052",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$9e7c110663ca86f1912f0d079a6ddb921e4b05fc",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000052.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000052.err",
+                "basename": "mBackground_00000052.err",
+                "nameroot": "mBackground_00000052",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$6355ac8ba3a7f437e26de28a528d0d7d1ba4d2cc",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000052.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000053.out",
+                "basename": "mBackground_00000053.out",
+                "nameroot": "mBackground_00000053",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$f3e02b8891a53ebb1d3f3e2de9fffe21415e7bbc",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000053.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000053.err",
+                "basename": "mBackground_00000053.err",
+                "nameroot": "mBackground_00000053",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$b0663cdaab5900336de2f4ba6e94df3050d9d6ea",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000053.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000054.out",
+                "basename": "mBackground_00000054.out",
+                "nameroot": "mBackground_00000054",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$de1c49762e7b86e3675ec9164b053203afaf3f3c",
+                "size": 45,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000054.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000054.err",
+                "basename": "mBackground_00000054.err",
+                "nameroot": "mBackground_00000054",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$3c62621e044981a0ec1dc4e590178752f2f572c5",
+                "size": 112,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mBackground_00000054.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000019.out",
+                "basename": "mViewer_00000019.out",
+                "nameroot": "mViewer_00000019",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$108cbf12019b0c60d7d352545e906063459b83a2",
+                "size": 41,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000019.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000019.err",
+                "basename": "mViewer_00000019.err",
+                "nameroot": "mViewer_00000019",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$8194378d08be43e86072e545d26746f439f13819",
+                "size": 104,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000019.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000058.out",
+                "basename": "mViewer_00000058.out",
+                "nameroot": "mViewer_00000058",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$e2c45f1e41f6acd3f5d56c810d6d35ad963b2e1d",
+                "size": 41,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000058.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000058.err",
+                "basename": "mViewer_00000058.err",
+                "nameroot": "mViewer_00000058",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$ba77451893460ac1a4dfa7dd1cca866b4a5c6507",
+                "size": 104,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000058.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000038.out",
+                "basename": "mViewer_00000038.out",
+                "nameroot": "mViewer_00000038",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$cc2f4eaa35378da48978f2e4401232bba97cee51",
+                "size": 41,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000038.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000038.err",
+                "basename": "mViewer_00000038.err",
+                "nameroot": "mViewer_00000038",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$17446c07da54174950064dfa26373f7f1ceef48f",
+                "size": 104,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000038.err"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000057.out",
+                "basename": "mViewer_00000057.out",
+                "nameroot": "mViewer_00000057",
+                "nameext": ".out",
+                "class": "File",
+                "checksum": "sha1$dfe82d89ef3ca309bae83a44ea2095570847f4dd",
+                "size": 41,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000057.out"
+            },
+            {
+                "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000057.err",
+                "basename": "mViewer_00000057.err",
+                "nameroot": "mViewer_00000057",
+                "nameext": ".err",
+                "class": "File",
+                "checksum": "sha1$1deb8f994f4cc197dcae3f5a6feccd8cdc9c0478",
+                "size": 104,
+                "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs/mViewer_00000057.err"
+            }
+        ],
+        "location": "file:///var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs",
+        "path": "/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/out/logs"
+    }
+}[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.cwl.cwltoil] CWL run complete!
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.lib.history] Workflow 86f115d0-cb9d-4856-b910-f7255b8a7e96 stopped. Success: True
+[2026-12-15T17:02:57+0100] [MainThread] [I] [toil.common] Successfully deleted the job store: FileJobStore(/var/scratch/kdirker/master-thesis/experiments/synth/80_8_0.6_60_example/cwl-wf/jobstore)
+

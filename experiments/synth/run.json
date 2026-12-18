@@ -1,0 +1,1578 @@
+{
+  "mProject_00000001": {
+    "dag_id": "mProject_00000001",
+    "name": "mProject_00000001",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000001",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000001_outfile_0001\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0001\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0001"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000001_outfile_0001"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.384448766708374
+  },
+  "mProject_00000002": {
+    "dag_id": "mProject_00000002",
+    "name": "mProject_00000002",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000002",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000002_outfile_0002\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0002\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0002"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000002_outfile_0002"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1806745529174805
+  },
+  "mProject_00000003": {
+    "dag_id": "mProject_00000003",
+    "name": "mProject_00000003",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000003",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000003_outfile_0003\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0003\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0003"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000003_outfile_0003"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.3453361988067627
+  },
+  "mProject_00000004": {
+    "dag_id": "mProject_00000004",
+    "name": "mProject_00000004",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000004",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000004_outfile_0004\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0004\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0004"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000004_outfile_0004"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.3614826202392578
+  },
+  "mDiffFit_00000005": {
+    "dag_id": "mDiffFit_00000005",
+    "name": "mDiffFit_00000005",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000005",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000005_outfile_0005\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000001_outfile_0001\", \"80_8_0.6_60/dask-wf/data/mProject_00000002_outfile_0002\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000001_outfile_0001",
+      "80_8_0.6_60/dask-wf/data/mProject_00000002_outfile_0002"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000005_outfile_0005"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.190150260925293
+  },
+  "mDiffFit_00000006": {
+    "dag_id": "mDiffFit_00000006",
+    "name": "mDiffFit_00000006",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000006",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000006_outfile_0006\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000001_outfile_0001\", \"80_8_0.6_60/dask-wf/data/mProject_00000003_outfile_0003\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000001_outfile_0001",
+      "80_8_0.6_60/dask-wf/data/mProject_00000003_outfile_0003"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000006_outfile_0006"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2317759990692139
+  },
+  "mDiffFit_00000007": {
+    "dag_id": "mDiffFit_00000007",
+    "name": "mDiffFit_00000007",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000007",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000007_outfile_0007\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000004_outfile_0004\", \"80_8_0.6_60/dask-wf/data/mProject_00000001_outfile_0001\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000004_outfile_0004",
+      "80_8_0.6_60/dask-wf/data/mProject_00000001_outfile_0001"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000007_outfile_0007"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.201129674911499
+  },
+  "mDiffFit_00000008": {
+    "dag_id": "mDiffFit_00000008",
+    "name": "mDiffFit_00000008",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000008",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000008_outfile_0008\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000003_outfile_0003\", \"80_8_0.6_60/dask-wf/data/mProject_00000002_outfile_0002\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000003_outfile_0003",
+      "80_8_0.6_60/dask-wf/data/mProject_00000002_outfile_0002"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000008_outfile_0008"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2231254577636719
+  },
+  "mDiffFit_00000009": {
+    "dag_id": "mDiffFit_00000009",
+    "name": "mDiffFit_00000009",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000009",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000009_outfile_0009\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000004_outfile_0004\", \"80_8_0.6_60/dask-wf/data/mProject_00000002_outfile_0002\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000004_outfile_0004",
+      "80_8_0.6_60/dask-wf/data/mProject_00000002_outfile_0002"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000009_outfile_0009"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.193164348602295
+  },
+  "mDiffFit_00000010": {
+    "dag_id": "mDiffFit_00000010",
+    "name": "mDiffFit_00000010",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000010",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000010_outfile_0010\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000004_outfile_0004\", \"80_8_0.6_60/dask-wf/data/mProject_00000003_outfile_0003\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000004_outfile_0004",
+      "80_8_0.6_60/dask-wf/data/mProject_00000003_outfile_0003"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000010_outfile_0010"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1996076107025146
+  },
+  "mConcatFit_00000011": {
+    "dag_id": "mConcatFit_00000011",
+    "name": "mConcatFit_00000011",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mConcatFit_00000011",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mConcatFit_00000011_outfile_0011\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mDiffFit_00000006_outfile_0006\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000005_outfile_0005\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000007_outfile_0007\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000008_outfile_0008\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000009_outfile_0009\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000010_outfile_0010\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000006_outfile_0006",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000005_outfile_0005",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000007_outfile_0007",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000008_outfile_0008",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000009_outfile_0009",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000010_outfile_0010"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mConcatFit_00000011_outfile_0011"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1587069034576416
+  },
+  "mBgModel_00000012": {
+    "dag_id": "mBgModel_00000012",
+    "name": "mBgModel_00000012",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBgModel_00000012",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBgModel_00000012_outfile_0012\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mConcatFit_00000011_outfile_0011\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mConcatFit_00000011_outfile_0011"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000012_outfile_0012"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2212514877319336
+  },
+  "mBackground_00000013": {
+    "dag_id": "mBackground_00000013",
+    "name": "mBackground_00000013",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000013",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000013_outfile_0013\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000001_outfile_0001\", \"80_8_0.6_60/dask-wf/data/mBgModel_00000012_outfile_0012\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000001_outfile_0001",
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000012_outfile_0012"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000013_outfile_0013"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2145228385925293
+  },
+  "mBackground_00000014": {
+    "dag_id": "mBackground_00000014",
+    "name": "mBackground_00000014",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000014",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000014_outfile_0014\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBgModel_00000012_outfile_0012\", \"80_8_0.6_60/dask-wf/data/mProject_00000002_outfile_0002\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000012_outfile_0012",
+      "80_8_0.6_60/dask-wf/data/mProject_00000002_outfile_0002"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000014_outfile_0014"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2573683261871338
+  },
+  "mBackground_00000015": {
+    "dag_id": "mBackground_00000015",
+    "name": "mBackground_00000015",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000015",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000015_outfile_0015\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBgModel_00000012_outfile_0012\", \"80_8_0.6_60/dask-wf/data/mProject_00000003_outfile_0003\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000012_outfile_0012",
+      "80_8_0.6_60/dask-wf/data/mProject_00000003_outfile_0003"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000015_outfile_0015"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2444806098937988
+  },
+  "mBackground_00000016": {
+    "dag_id": "mBackground_00000016",
+    "name": "mBackground_00000016",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000016",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000016_outfile_0016\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000004_outfile_0004\", \"80_8_0.6_60/dask-wf/data/mBgModel_00000012_outfile_0012\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000004_outfile_0004",
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000012_outfile_0012"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000016_outfile_0016"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1874587535858154
+  },
+  "mImgtbl_00000017": {
+    "dag_id": "mImgtbl_00000017",
+    "name": "mImgtbl_00000017",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mImgtbl_00000017",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mImgtbl_00000017_outfile_0017\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBackground_00000013_outfile_0013\", \"80_8_0.6_60/dask-wf/data/mBackground_00000016_outfile_0016\", \"80_8_0.6_60/dask-wf/data/mBackground_00000014_outfile_0014\", \"80_8_0.6_60/dask-wf/data/mBackground_00000015_outfile_0015\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000013_outfile_0013",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000016_outfile_0016",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000014_outfile_0014",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000015_outfile_0015"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mImgtbl_00000017_outfile_0017"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2824733257293701
+  },
+  "mAdd_00000018": {
+    "dag_id": "mAdd_00000018",
+    "name": "mAdd_00000018",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mAdd_00000018",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mAdd_00000018_outfile_0018\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mImgtbl_00000017_outfile_0017\", \"80_8_0.6_60/dask-wf/data/mBackground_00000013_outfile_0013\", \"80_8_0.6_60/dask-wf/data/mBackground_00000014_outfile_0014\", \"80_8_0.6_60/dask-wf/data/mBackground_00000016_outfile_0016\", \"80_8_0.6_60/dask-wf/data/mBackground_00000015_outfile_0015\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mImgtbl_00000017_outfile_0017",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000013_outfile_0013",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000014_outfile_0014",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000016_outfile_0016",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000015_outfile_0015"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mAdd_00000018_outfile_0018"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2056896686553955
+  },
+  "mViewer_00000019": {
+    "dag_id": "mViewer_00000019",
+    "name": "mViewer_00000019",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mViewer_00000019",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mViewer_00000019_outfile_0019\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mAdd_00000018_outfile_0018\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mAdd_00000018_outfile_0018"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mViewer_00000019_outfile_0019"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2066679000854492
+  },
+  "mProject_00000020": {
+    "dag_id": "mProject_00000020",
+    "name": "mProject_00000020",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000020",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000020_outfile_0020\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0005\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0005"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000020_outfile_0020"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.424079418182373
+  },
+  "mProject_00000021": {
+    "dag_id": "mProject_00000021",
+    "name": "mProject_00000021",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000021",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000021_outfile_0021\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0006\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0006"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000021_outfile_0021"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.4321000576019287
+  },
+  "mProject_00000022": {
+    "dag_id": "mProject_00000022",
+    "name": "mProject_00000022",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000022",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000022_outfile_0022\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0007\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0007"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000022_outfile_0022"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.3949718475341797
+  },
+  "mProject_00000023": {
+    "dag_id": "mProject_00000023",
+    "name": "mProject_00000023",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000023",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000023_outfile_0023\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0008\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0008"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000023_outfile_0023"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.4329142570495605
+  },
+  "mDiffFit_00000024": {
+    "dag_id": "mDiffFit_00000024",
+    "name": "mDiffFit_00000024",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000024",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000024_outfile_0024\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000021_outfile_0021\", \"80_8_0.6_60/dask-wf/data/mProject_00000020_outfile_0020\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000021_outfile_0021",
+      "80_8_0.6_60/dask-wf/data/mProject_00000020_outfile_0020"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000024_outfile_0024"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.224025011062622
+  },
+  "mDiffFit_00000025": {
+    "dag_id": "mDiffFit_00000025",
+    "name": "mDiffFit_00000025",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000025",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000025_outfile_0025\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000022_outfile_0022\", \"80_8_0.6_60/dask-wf/data/mProject_00000020_outfile_0020\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000022_outfile_0022",
+      "80_8_0.6_60/dask-wf/data/mProject_00000020_outfile_0020"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000025_outfile_0025"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2083783149719238
+  },
+  "mDiffFit_00000026": {
+    "dag_id": "mDiffFit_00000026",
+    "name": "mDiffFit_00000026",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000026",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000026_outfile_0026\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000020_outfile_0020\", \"80_8_0.6_60/dask-wf/data/mProject_00000023_outfile_0023\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000020_outfile_0020",
+      "80_8_0.6_60/dask-wf/data/mProject_00000023_outfile_0023"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000026_outfile_0026"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2109999656677246
+  },
+  "mDiffFit_00000027": {
+    "dag_id": "mDiffFit_00000027",
+    "name": "mDiffFit_00000027",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000027",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000027_outfile_0027\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000022_outfile_0022\", \"80_8_0.6_60/dask-wf/data/mProject_00000021_outfile_0021\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000022_outfile_0022",
+      "80_8_0.6_60/dask-wf/data/mProject_00000021_outfile_0021"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000027_outfile_0027"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.193854570388794
+  },
+  "mDiffFit_00000028": {
+    "dag_id": "mDiffFit_00000028",
+    "name": "mDiffFit_00000028",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000028",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000028_outfile_0028\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000021_outfile_0021\", \"80_8_0.6_60/dask-wf/data/mProject_00000023_outfile_0023\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000021_outfile_0021",
+      "80_8_0.6_60/dask-wf/data/mProject_00000023_outfile_0023"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000028_outfile_0028"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.245720386505127
+  },
+  "mDiffFit_00000029": {
+    "dag_id": "mDiffFit_00000029",
+    "name": "mDiffFit_00000029",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000029",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000029_outfile_0029\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000022_outfile_0022\", \"80_8_0.6_60/dask-wf/data/mProject_00000023_outfile_0023\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000022_outfile_0022",
+      "80_8_0.6_60/dask-wf/data/mProject_00000023_outfile_0023"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000029_outfile_0029"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2015280723571777
+  },
+  "mConcatFit_00000030": {
+    "dag_id": "mConcatFit_00000030",
+    "name": "mConcatFit_00000030",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mConcatFit_00000030",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mConcatFit_00000030_outfile_0030\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mDiffFit_00000028_outfile_0028\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000029_outfile_0029\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000025_outfile_0025\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000024_outfile_0024\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000026_outfile_0026\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000027_outfile_0027\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000028_outfile_0028",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000029_outfile_0029",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000025_outfile_0025",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000024_outfile_0024",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000026_outfile_0026",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000027_outfile_0027"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mConcatFit_00000030_outfile_0030"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2274377346038818
+  },
+  "mBgModel_00000031": {
+    "dag_id": "mBgModel_00000031",
+    "name": "mBgModel_00000031",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBgModel_00000031",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBgModel_00000031_outfile_0031\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mConcatFit_00000030_outfile_0030\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mConcatFit_00000030_outfile_0030"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000031_outfile_0031"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2130372524261475
+  },
+  "mBackground_00000032": {
+    "dag_id": "mBackground_00000032",
+    "name": "mBackground_00000032",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000032",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000032_outfile_0032\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000020_outfile_0020\", \"80_8_0.6_60/dask-wf/data/mBgModel_00000031_outfile_0031\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000020_outfile_0020",
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000031_outfile_0031"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000032_outfile_0032"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.213146448135376
+  },
+  "mBackground_00000033": {
+    "dag_id": "mBackground_00000033",
+    "name": "mBackground_00000033",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000033",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000033_outfile_0033\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000021_outfile_0021\", \"80_8_0.6_60/dask-wf/data/mBgModel_00000031_outfile_0031\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000021_outfile_0021",
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000031_outfile_0031"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000033_outfile_0033"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2298519611358643
+  },
+  "mBackground_00000034": {
+    "dag_id": "mBackground_00000034",
+    "name": "mBackground_00000034",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000034",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000034_outfile_0034\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000022_outfile_0022\", \"80_8_0.6_60/dask-wf/data/mBgModel_00000031_outfile_0031\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000022_outfile_0022",
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000031_outfile_0031"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000034_outfile_0034"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2915513515472412
+  },
+  "mBackground_00000035": {
+    "dag_id": "mBackground_00000035",
+    "name": "mBackground_00000035",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000035",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000035_outfile_0035\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBgModel_00000031_outfile_0031\", \"80_8_0.6_60/dask-wf/data/mProject_00000023_outfile_0023\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000031_outfile_0031",
+      "80_8_0.6_60/dask-wf/data/mProject_00000023_outfile_0023"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000035_outfile_0035"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.25600004196167
+  },
+  "mImgtbl_00000036": {
+    "dag_id": "mImgtbl_00000036",
+    "name": "mImgtbl_00000036",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mImgtbl_00000036",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mImgtbl_00000036_outfile_0036\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBackground_00000035_outfile_0035\", \"80_8_0.6_60/dask-wf/data/mBackground_00000034_outfile_0034\", \"80_8_0.6_60/dask-wf/data/mBackground_00000033_outfile_0033\", \"80_8_0.6_60/dask-wf/data/mBackground_00000032_outfile_0032\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000035_outfile_0035",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000034_outfile_0034",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000033_outfile_0033",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000032_outfile_0032"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mImgtbl_00000036_outfile_0036"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1981744766235352
+  },
+  "mAdd_00000037": {
+    "dag_id": "mAdd_00000037",
+    "name": "mAdd_00000037",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mAdd_00000037",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mAdd_00000037_outfile_0037\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBackground_00000035_outfile_0035\", \"80_8_0.6_60/dask-wf/data/mBackground_00000034_outfile_0034\", \"80_8_0.6_60/dask-wf/data/mImgtbl_00000036_outfile_0036\", \"80_8_0.6_60/dask-wf/data/mBackground_00000032_outfile_0032\", \"80_8_0.6_60/dask-wf/data/mBackground_00000033_outfile_0033\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000035_outfile_0035",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000034_outfile_0034",
+      "80_8_0.6_60/dask-wf/data/mImgtbl_00000036_outfile_0036",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000032_outfile_0032",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000033_outfile_0033"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mAdd_00000037_outfile_0037"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1800575256347656
+  },
+  "mViewer_00000038": {
+    "dag_id": "mViewer_00000038",
+    "name": "mViewer_00000038",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mViewer_00000038",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mViewer_00000038_outfile_0038\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mAdd_00000037_outfile_0037\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mAdd_00000037_outfile_0037"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mViewer_00000038_outfile_0038"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1743617057800293
+  },
+  "mProject_00000039": {
+    "dag_id": "mProject_00000039",
+    "name": "mProject_00000039",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000039",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000039_outfile_0039\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0009\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0009"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000039_outfile_0039"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1881377696990967
+  },
+  "mProject_00000040": {
+    "dag_id": "mProject_00000040",
+    "name": "mProject_00000040",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000040",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000040_outfile_0040\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0010\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0010"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000040_outfile_0040"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.4197821617126465
+  },
+  "mProject_00000041": {
+    "dag_id": "mProject_00000041",
+    "name": "mProject_00000041",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000041",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000041_outfile_0041\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0011\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0011"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000041_outfile_0041"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.417011022567749
+  },
+  "mProject_00000042": {
+    "dag_id": "mProject_00000042",
+    "name": "mProject_00000042",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mProject_00000042",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mProject_00000042_outfile_0042\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/workflow_infile_0012\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/workflow_infile_0012"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000042_outfile_0042"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.369079828262329
+  },
+  "mDiffFit_00000043": {
+    "dag_id": "mDiffFit_00000043",
+    "name": "mDiffFit_00000043",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000043",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000043_outfile_0043\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000040_outfile_0040\", \"80_8_0.6_60/dask-wf/data/mProject_00000039_outfile_0039\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000040_outfile_0040",
+      "80_8_0.6_60/dask-wf/data/mProject_00000039_outfile_0039"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000043_outfile_0043"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.197892189025879
+  },
+  "mDiffFit_00000044": {
+    "dag_id": "mDiffFit_00000044",
+    "name": "mDiffFit_00000044",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000044",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000044_outfile_0044\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000041_outfile_0041\", \"80_8_0.6_60/dask-wf/data/mProject_00000039_outfile_0039\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000041_outfile_0041",
+      "80_8_0.6_60/dask-wf/data/mProject_00000039_outfile_0039"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000044_outfile_0044"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.209723711013794
+  },
+  "mDiffFit_00000045": {
+    "dag_id": "mDiffFit_00000045",
+    "name": "mDiffFit_00000045",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000045",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000045_outfile_0045\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000042_outfile_0042\", \"80_8_0.6_60/dask-wf/data/mProject_00000039_outfile_0039\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000042_outfile_0042",
+      "80_8_0.6_60/dask-wf/data/mProject_00000039_outfile_0039"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000045_outfile_0045"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2465829849243164
+  },
+  "mDiffFit_00000046": {
+    "dag_id": "mDiffFit_00000046",
+    "name": "mDiffFit_00000046",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000046",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000046_outfile_0046\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000040_outfile_0040\", \"80_8_0.6_60/dask-wf/data/mProject_00000041_outfile_0041\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000040_outfile_0040",
+      "80_8_0.6_60/dask-wf/data/mProject_00000041_outfile_0041"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000046_outfile_0046"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2172017097473145
+  },
+  "mDiffFit_00000047": {
+    "dag_id": "mDiffFit_00000047",
+    "name": "mDiffFit_00000047",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000047",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000047_outfile_0047\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000042_outfile_0042\", \"80_8_0.6_60/dask-wf/data/mProject_00000040_outfile_0040\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000042_outfile_0042",
+      "80_8_0.6_60/dask-wf/data/mProject_00000040_outfile_0040"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000047_outfile_0047"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2325453758239746
+  },
+  "mDiffFit_00000048": {
+    "dag_id": "mDiffFit_00000048",
+    "name": "mDiffFit_00000048",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mDiffFit_00000048",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mDiffFit_00000048_outfile_0048\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000042_outfile_0042\", \"80_8_0.6_60/dask-wf/data/mProject_00000041_outfile_0041\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000042_outfile_0042",
+      "80_8_0.6_60/dask-wf/data/mProject_00000041_outfile_0041"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000048_outfile_0048"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.24629545211792
+  },
+  "mConcatFit_00000049": {
+    "dag_id": "mConcatFit_00000049",
+    "name": "mConcatFit_00000049",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mConcatFit_00000049",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mConcatFit_00000049_outfile_0049\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mDiffFit_00000043_outfile_0043\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000044_outfile_0044\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000048_outfile_0048\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000047_outfile_0047\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000046_outfile_0046\", \"80_8_0.6_60/dask-wf/data/mDiffFit_00000045_outfile_0045\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000043_outfile_0043",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000044_outfile_0044",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000048_outfile_0048",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000047_outfile_0047",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000046_outfile_0046",
+      "80_8_0.6_60/dask-wf/data/mDiffFit_00000045_outfile_0045"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mConcatFit_00000049_outfile_0049"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.258727788925171
+  },
+  "mBgModel_00000050": {
+    "dag_id": "mBgModel_00000050",
+    "name": "mBgModel_00000050",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBgModel_00000050",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBgModel_00000050_outfile_0050\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mConcatFit_00000049_outfile_0049\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mConcatFit_00000049_outfile_0049"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000050_outfile_0050"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1926424503326416
+  },
+  "mBackground_00000051": {
+    "dag_id": "mBackground_00000051",
+    "name": "mBackground_00000051",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000051",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000051_outfile_0051\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBgModel_00000050_outfile_0050\", \"80_8_0.6_60/dask-wf/data/mProject_00000039_outfile_0039\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000050_outfile_0050",
+      "80_8_0.6_60/dask-wf/data/mProject_00000039_outfile_0039"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000051_outfile_0051"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2559943199157715
+  },
+  "mBackground_00000052": {
+    "dag_id": "mBackground_00000052",
+    "name": "mBackground_00000052",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000052",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000052_outfile_0052\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBgModel_00000050_outfile_0050\", \"80_8_0.6_60/dask-wf/data/mProject_00000040_outfile_0040\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000050_outfile_0050",
+      "80_8_0.6_60/dask-wf/data/mProject_00000040_outfile_0040"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000052_outfile_0052"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.246687650680542
+  },
+  "mBackground_00000053": {
+    "dag_id": "mBackground_00000053",
+    "name": "mBackground_00000053",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000053",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000053_outfile_0053\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBgModel_00000050_outfile_0050\", \"80_8_0.6_60/dask-wf/data/mProject_00000041_outfile_0041\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000050_outfile_0050",
+      "80_8_0.6_60/dask-wf/data/mProject_00000041_outfile_0041"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000053_outfile_0053"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2082488536834717
+  },
+  "mBackground_00000054": {
+    "dag_id": "mBackground_00000054",
+    "name": "mBackground_00000054",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mBackground_00000054",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mBackground_00000054_outfile_0054\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mProject_00000042_outfile_0042\", \"80_8_0.6_60/dask-wf/data/mBgModel_00000050_outfile_0050\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mProject_00000042_outfile_0042",
+      "80_8_0.6_60/dask-wf/data/mBgModel_00000050_outfile_0050"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000054_outfile_0054"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1987907886505127
+  },
+  "mImgtbl_00000055": {
+    "dag_id": "mImgtbl_00000055",
+    "name": "mImgtbl_00000055",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mImgtbl_00000055",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mImgtbl_00000055_outfile_0055\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBackground_00000051_outfile_0051\", \"80_8_0.6_60/dask-wf/data/mBackground_00000054_outfile_0054\", \"80_8_0.6_60/dask-wf/data/mBackground_00000052_outfile_0052\", \"80_8_0.6_60/dask-wf/data/mBackground_00000053_outfile_0053\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000051_outfile_0051",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000054_outfile_0054",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000052_outfile_0052",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000053_outfile_0053"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mImgtbl_00000055_outfile_0055"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2527918815612793
+  },
+  "mAdd_00000056": {
+    "dag_id": "mAdd_00000056",
+    "name": "mAdd_00000056",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mAdd_00000056",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mAdd_00000056_outfile_0056\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mBackground_00000052_outfile_0052\", \"80_8_0.6_60/dask-wf/data/mBackground_00000051_outfile_0051\", \"80_8_0.6_60/dask-wf/data/mImgtbl_00000055_outfile_0055\", \"80_8_0.6_60/dask-wf/data/mBackground_00000053_outfile_0053\", \"80_8_0.6_60/dask-wf/data/mBackground_00000054_outfile_0054\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mBackground_00000052_outfile_0052",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000051_outfile_0051",
+      "80_8_0.6_60/dask-wf/data/mImgtbl_00000055_outfile_0055",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000053_outfile_0053",
+      "80_8_0.6_60/dask-wf/data/mBackground_00000054_outfile_0054"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mAdd_00000056_outfile_0056"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2105231285095215
+  },
+  "mViewer_00000057": {
+    "dag_id": "mViewer_00000057",
+    "name": "mViewer_00000057",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mViewer_00000057",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mViewer_00000057_outfile_0057\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mAdd_00000056_outfile_0056\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mAdd_00000056_outfile_0056"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mViewer_00000057_outfile_0057"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.1924402713775635
+  },
+  "mViewer_00000058": {
+    "dag_id": "mViewer_00000058",
+    "name": "mViewer_00000058",
+    "command_arguments": [
+      "80_8_0.6_60/dask-wf/bin/wfbench",
+      "--name mViewer_00000058",
+      "--percent-cpu 0.6",
+      "--cpu-work 80",
+      "--num-chunks 10",
+      "--output-files '{\"80_8_0.6_60/dask-wf/data/mViewer_00000058_outfile_0058\": 114286}'",
+      "--input-files '[\"80_8_0.6_60/dask-wf/data/mAdd_00000018_outfile_0018\", \"80_8_0.6_60/dask-wf/data/mAdd_00000037_outfile_0037\", \"80_8_0.6_60/dask-wf/data/mAdd_00000056_outfile_0056\"]'"
+    ],
+    "inputs": [
+      "80_8_0.6_60/dask-wf/data/mAdd_00000018_outfile_0018",
+      "80_8_0.6_60/dask-wf/data/mAdd_00000037_outfile_0037",
+      "80_8_0.6_60/dask-wf/data/mAdd_00000056_outfile_0056"
+    ],
+    "outputs": [
+      "80_8_0.6_60/dask-wf/data/mViewer_00000058_outfile_0058"
+    ],
+    "simulate": false,
+    "randomizer": {
+      "gauss_next": null
+    },
+    "simulate_minimum_execution_time": 0.1,
+    "simulate_maximum_execution_time": 1.1,
+    "execution_time": 1.2473888397216797
+  }
+}

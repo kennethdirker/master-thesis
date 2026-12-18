@@ -254,7 +254,7 @@ steps:
         source:
           - mProject_00000020/output_files
           - mProject_00000021/output_files
-      command: {default: "wfbench --name mDiffFit_00000024 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000024_outfile_0024\": 114286}' --input-files '[\"mProject_00000020_outfile_0020\", \"mProject_00000021_outfile_0021\"]'"}
+      command: {default: "wfbench --name mDiffFit_00000024 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000024_outfile_0024\": 114286}' --input-files '[\"mProject_00000021_outfile_0021\", \"mProject_00000020_outfile_0020\"]'"}
       step_name:
         valueFrom: "mDiffFit_00000024"
       output_filenames: {default: ['mDiffFit_00000024_outfile_0024']}
@@ -310,7 +310,7 @@ steps:
         source:
           - mProject_00000021/output_files
           - mProject_00000023/output_files
-      command: {default: "wfbench --name mDiffFit_00000028 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000028_outfile_0028\": 114286}' --input-files '[\"mProject_00000023_outfile_0023\", \"mProject_00000021_outfile_0021\"]'"}
+      command: {default: "wfbench --name mDiffFit_00000028 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000028_outfile_0028\": 114286}' --input-files '[\"mProject_00000021_outfile_0021\", \"mProject_00000023_outfile_0023\"]'"}
       step_name:
         valueFrom: "mDiffFit_00000028"
       output_filenames: {default: ['mDiffFit_00000028_outfile_0028']}
@@ -338,7 +338,7 @@ steps:
         source:
           - mProject_00000039/output_files
           - mProject_00000040/output_files
-      command: {default: "wfbench --name mDiffFit_00000043 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000043_outfile_0043\": 114286}' --input-files '[\"mProject_00000039_outfile_0039\", \"mProject_00000040_outfile_0040\"]'"}
+      command: {default: "wfbench --name mDiffFit_00000043 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000043_outfile_0043\": 114286}' --input-files '[\"mProject_00000040_outfile_0040\", \"mProject_00000039_outfile_0039\"]'"}
       step_name:
         valueFrom: "mDiffFit_00000043"
       output_filenames: {default: ['mDiffFit_00000043_outfile_0043']}
@@ -366,7 +366,7 @@ steps:
         source:
           - mProject_00000039/output_files
           - mProject_00000042/output_files
-      command: {default: "wfbench --name mDiffFit_00000045 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000045_outfile_0045\": 114286}' --input-files '[\"mProject_00000039_outfile_0039\", \"mProject_00000042_outfile_0042\"]'"}
+      command: {default: "wfbench --name mDiffFit_00000045 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000045_outfile_0045\": 114286}' --input-files '[\"mProject_00000042_outfile_0042\", \"mProject_00000039_outfile_0039\"]'"}
       step_name:
         valueFrom: "mDiffFit_00000045"
       output_filenames: {default: ['mDiffFit_00000045_outfile_0045']}
@@ -380,7 +380,7 @@ steps:
         source:
           - mProject_00000040/output_files
           - mProject_00000041/output_files
-      command: {default: "wfbench --name mDiffFit_00000046 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000046_outfile_0046\": 114286}' --input-files '[\"mProject_00000041_outfile_0041\", \"mProject_00000040_outfile_0040\"]'"}
+      command: {default: "wfbench --name mDiffFit_00000046 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000046_outfile_0046\": 114286}' --input-files '[\"mProject_00000040_outfile_0040\", \"mProject_00000041_outfile_0041\"]'"}
       step_name:
         valueFrom: "mDiffFit_00000046"
       output_filenames: {default: ['mDiffFit_00000046_outfile_0046']}
@@ -408,7 +408,7 @@ steps:
         source:
           - mProject_00000041/output_files
           - mProject_00000042/output_files
-      command: {default: "wfbench --name mDiffFit_00000048 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000048_outfile_0048\": 114286}' --input-files '[\"mProject_00000041_outfile_0041\", \"mProject_00000042_outfile_0042\"]'"}
+      command: {default: "wfbench --name mDiffFit_00000048 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mDiffFit_00000048_outfile_0048\": 114286}' --input-files '[\"mProject_00000042_outfile_0042\", \"mProject_00000041_outfile_0041\"]'"}
       step_name:
         valueFrom: "mDiffFit_00000048"
       output_filenames: {default: ['mDiffFit_00000048_outfile_0048']}
@@ -426,7 +426,7 @@ steps:
           - mDiffFit_00000008/output_files
           - mDiffFit_00000009/output_files
           - mDiffFit_00000010/output_files
-      command: {default: "wfbench --name mConcatFit_00000011 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mConcatFit_00000011_outfile_0011\": 114286}' --input-files '[\"mDiffFit_00000010_outfile_0010\", \"mDiffFit_00000006_outfile_0006\", \"mDiffFit_00000005_outfile_0005\", \"mDiffFit_00000008_outfile_0008\", \"mDiffFit_00000007_outfile_0007\", \"mDiffFit_00000009_outfile_0009\"]'"}
+      command: {default: "wfbench --name mConcatFit_00000011 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mConcatFit_00000011_outfile_0011\": 114286}' --input-files '[\"mDiffFit_00000006_outfile_0006\", \"mDiffFit_00000005_outfile_0005\", \"mDiffFit_00000007_outfile_0007\", \"mDiffFit_00000008_outfile_0008\", \"mDiffFit_00000009_outfile_0009\", \"mDiffFit_00000010_outfile_0010\"]'"}
       step_name:
         valueFrom: "mConcatFit_00000011"
       output_filenames: {default: ['mConcatFit_00000011_outfile_0011']}
@@ -442,7 +442,7 @@ steps:
           - mBackground_00000014/output_files
           - mBackground_00000015/output_files
           - mBackground_00000016/output_files
-      command: {default: "wfbench --name mImgtbl_00000017 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mImgtbl_00000017_outfile_0017\": 114286}' --input-files '[\"mBackground_00000015_outfile_0015\", \"mBackground_00000014_outfile_0014\", \"mBackground_00000016_outfile_0016\", \"mBackground_00000013_outfile_0013\"]'"}
+      command: {default: "wfbench --name mImgtbl_00000017 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mImgtbl_00000017_outfile_0017\": 114286}' --input-files '[\"mBackground_00000013_outfile_0013\", \"mBackground_00000016_outfile_0016\", \"mBackground_00000014_outfile_0014\", \"mBackground_00000015_outfile_0015\"]'"}
       step_name:
         valueFrom: "mImgtbl_00000017"
       output_filenames: {default: ['mImgtbl_00000017_outfile_0017']}
@@ -460,7 +460,7 @@ steps:
           - mDiffFit_00000027/output_files
           - mDiffFit_00000028/output_files
           - mDiffFit_00000029/output_files
-      command: {default: "wfbench --name mConcatFit_00000030 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mConcatFit_00000030_outfile_0030\": 114286}' --input-files '[\"mDiffFit_00000026_outfile_0026\", \"mDiffFit_00000028_outfile_0028\", \"mDiffFit_00000029_outfile_0029\", \"mDiffFit_00000025_outfile_0025\", \"mDiffFit_00000024_outfile_0024\", \"mDiffFit_00000027_outfile_0027\"]'"}
+      command: {default: "wfbench --name mConcatFit_00000030 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mConcatFit_00000030_outfile_0030\": 114286}' --input-files '[\"mDiffFit_00000028_outfile_0028\", \"mDiffFit_00000029_outfile_0029\", \"mDiffFit_00000025_outfile_0025\", \"mDiffFit_00000024_outfile_0024\", \"mDiffFit_00000026_outfile_0026\", \"mDiffFit_00000027_outfile_0027\"]'"}
       step_name:
         valueFrom: "mConcatFit_00000030"
       output_filenames: {default: ['mConcatFit_00000030_outfile_0030']}
@@ -476,7 +476,7 @@ steps:
           - mBackground_00000033/output_files
           - mBackground_00000034/output_files
           - mBackground_00000035/output_files
-      command: {default: "wfbench --name mImgtbl_00000036 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mImgtbl_00000036_outfile_0036\": 114286}' --input-files '[\"mBackground_00000035_outfile_0035\", \"mBackground_00000032_outfile_0032\", \"mBackground_00000033_outfile_0033\", \"mBackground_00000034_outfile_0034\"]'"}
+      command: {default: "wfbench --name mImgtbl_00000036 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mImgtbl_00000036_outfile_0036\": 114286}' --input-files '[\"mBackground_00000035_outfile_0035\", \"mBackground_00000034_outfile_0034\", \"mBackground_00000033_outfile_0033\", \"mBackground_00000032_outfile_0032\"]'"}
       step_name:
         valueFrom: "mImgtbl_00000036"
       output_filenames: {default: ['mImgtbl_00000036_outfile_0036']}
@@ -494,7 +494,7 @@ steps:
           - mDiffFit_00000046/output_files
           - mDiffFit_00000047/output_files
           - mDiffFit_00000048/output_files
-      command: {default: "wfbench --name mConcatFit_00000049 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mConcatFit_00000049_outfile_0049\": 114286}' --input-files '[\"mDiffFit_00000043_outfile_0043\", \"mDiffFit_00000048_outfile_0048\", \"mDiffFit_00000047_outfile_0047\", \"mDiffFit_00000044_outfile_0044\", \"mDiffFit_00000046_outfile_0046\", \"mDiffFit_00000045_outfile_0045\"]'"}
+      command: {default: "wfbench --name mConcatFit_00000049 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mConcatFit_00000049_outfile_0049\": 114286}' --input-files '[\"mDiffFit_00000043_outfile_0043\", \"mDiffFit_00000044_outfile_0044\", \"mDiffFit_00000048_outfile_0048\", \"mDiffFit_00000047_outfile_0047\", \"mDiffFit_00000046_outfile_0046\", \"mDiffFit_00000045_outfile_0045\"]'"}
       step_name:
         valueFrom: "mConcatFit_00000049"
       output_filenames: {default: ['mConcatFit_00000049_outfile_0049']}
@@ -527,7 +527,7 @@ steps:
           - mBackground_00000015/output_files
           - mBackground_00000016/output_files
           - mImgtbl_00000017/output_files
-      command: {default: "wfbench --name mAdd_00000018 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mAdd_00000018_outfile_0018\": 114286}' --input-files '[\"mBackground_00000015_outfile_0015\", \"mBackground_00000014_outfile_0014\", \"mBackground_00000016_outfile_0016\", \"mImgtbl_00000017_outfile_0017\", \"mBackground_00000013_outfile_0013\"]'"}
+      command: {default: "wfbench --name mAdd_00000018 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mAdd_00000018_outfile_0018\": 114286}' --input-files '[\"mImgtbl_00000017_outfile_0017\", \"mBackground_00000013_outfile_0013\", \"mBackground_00000014_outfile_0014\", \"mBackground_00000016_outfile_0016\", \"mBackground_00000015_outfile_0015\"]'"}
       step_name:
         valueFrom: "mAdd_00000018"
       output_filenames: {default: ['mAdd_00000018_outfile_0018']}
@@ -544,7 +544,7 @@ steps:
           - mBackground_00000034/output_files
           - mBackground_00000035/output_files
           - mImgtbl_00000036/output_files
-      command: {default: "wfbench --name mAdd_00000037 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mAdd_00000037_outfile_0037\": 114286}' --input-files '[\"mBackground_00000032_outfile_0032\", \"mImgtbl_00000036_outfile_0036\", \"mBackground_00000035_outfile_0035\", \"mBackground_00000033_outfile_0033\", \"mBackground_00000034_outfile_0034\"]'"}
+      command: {default: "wfbench --name mAdd_00000037 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mAdd_00000037_outfile_0037\": 114286}' --input-files '[\"mBackground_00000035_outfile_0035\", \"mBackground_00000034_outfile_0034\", \"mImgtbl_00000036_outfile_0036\", \"mBackground_00000032_outfile_0032\", \"mBackground_00000033_outfile_0033\"]'"}
       step_name:
         valueFrom: "mAdd_00000037"
       output_filenames: {default: ['mAdd_00000037_outfile_0037']}
@@ -561,7 +561,7 @@ steps:
           - mBackground_00000053/output_files
           - mBackground_00000054/output_files
           - mImgtbl_00000055/output_files
-      command: {default: "wfbench --name mAdd_00000056 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mAdd_00000056_outfile_0056\": 114286}' --input-files '[\"mBackground_00000051_outfile_0051\", \"mImgtbl_00000055_outfile_0055\", \"mBackground_00000054_outfile_0054\", \"mBackground_00000052_outfile_0052\", \"mBackground_00000053_outfile_0053\"]'"}
+      command: {default: "wfbench --name mAdd_00000056 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mAdd_00000056_outfile_0056\": 114286}' --input-files '[\"mBackground_00000052_outfile_0052\", \"mBackground_00000051_outfile_0051\", \"mImgtbl_00000055_outfile_0055\", \"mBackground_00000053_outfile_0053\", \"mBackground_00000054_outfile_0054\"]'"}
       step_name:
         valueFrom: "mAdd_00000056"
       output_filenames: {default: ['mAdd_00000056_outfile_0056']}
@@ -614,7 +614,7 @@ steps:
         source:
           - mProject_00000001/output_files
           - mBgModel_00000012/output_files
-      command: {default: "wfbench --name mBackground_00000013 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mBackground_00000013_outfile_0013\": 114286}' --input-files '[\"mBgModel_00000012_outfile_0012\", \"mProject_00000001_outfile_0001\"]'"}
+      command: {default: "wfbench --name mBackground_00000013 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mBackground_00000013_outfile_0013\": 114286}' --input-files '[\"mProject_00000001_outfile_0001\", \"mBgModel_00000012_outfile_0012\"]'"}
       step_name:
         valueFrom: "mBackground_00000013"
       output_filenames: {default: ['mBackground_00000013_outfile_0013']}
@@ -656,7 +656,7 @@ steps:
         source:
           - mProject_00000004/output_files
           - mBgModel_00000012/output_files
-      command: {default: "wfbench --name mBackground_00000016 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mBackground_00000016_outfile_0016\": 114286}' --input-files '[\"mBgModel_00000012_outfile_0012\", \"mProject_00000004_outfile_0004\"]'"}
+      command: {default: "wfbench --name mBackground_00000016 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mBackground_00000016_outfile_0016\": 114286}' --input-files '[\"mProject_00000004_outfile_0004\", \"mBgModel_00000012_outfile_0012\"]'"}
       step_name:
         valueFrom: "mBackground_00000016"
       output_filenames: {default: ['mBackground_00000016_outfile_0016']}
@@ -712,7 +712,7 @@ steps:
         source:
           - mProject_00000023/output_files
           - mBgModel_00000031/output_files
-      command: {default: "wfbench --name mBackground_00000035 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mBackground_00000035_outfile_0035\": 114286}' --input-files '[\"mProject_00000023_outfile_0023\", \"mBgModel_00000031_outfile_0031\"]'"}
+      command: {default: "wfbench --name mBackground_00000035 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mBackground_00000035_outfile_0035\": 114286}' --input-files '[\"mBgModel_00000031_outfile_0031\", \"mProject_00000023_outfile_0023\"]'"}
       step_name:
         valueFrom: "mBackground_00000035"
       output_filenames: {default: ['mBackground_00000035_outfile_0035']}
@@ -726,7 +726,7 @@ steps:
         source:
           - mProject_00000039/output_files
           - mBgModel_00000050/output_files
-      command: {default: "wfbench --name mBackground_00000051 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mBackground_00000051_outfile_0051\": 114286}' --input-files '[\"mProject_00000039_outfile_0039\", \"mBgModel_00000050_outfile_0050\"]'"}
+      command: {default: "wfbench --name mBackground_00000051 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mBackground_00000051_outfile_0051\": 114286}' --input-files '[\"mBgModel_00000050_outfile_0050\", \"mProject_00000039_outfile_0039\"]'"}
       step_name:
         valueFrom: "mBackground_00000051"
       output_filenames: {default: ['mBackground_00000051_outfile_0051']}
@@ -754,7 +754,7 @@ steps:
         source:
           - mProject_00000041/output_files
           - mBgModel_00000050/output_files
-      command: {default: "wfbench --name mBackground_00000053 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mBackground_00000053_outfile_0053\": 114286}' --input-files '[\"mProject_00000041_outfile_0041\", \"mBgModel_00000050_outfile_0050\"]'"}
+      command: {default: "wfbench --name mBackground_00000053 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mBackground_00000053_outfile_0053\": 114286}' --input-files '[\"mBgModel_00000050_outfile_0050\", \"mProject_00000041_outfile_0041\"]'"}
       step_name:
         valueFrom: "mBackground_00000053"
       output_filenames: {default: ['mBackground_00000053_outfile_0053']}
@@ -796,7 +796,7 @@ steps:
           - mAdd_00000018/output_files
           - mAdd_00000037/output_files
           - mAdd_00000056/output_files
-      command: {default: "wfbench --name mViewer_00000058 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mViewer_00000058_outfile_0058\": 114286}' --input-files '[\"mAdd_00000056_outfile_0056\", \"mAdd_00000018_outfile_0018\", \"mAdd_00000037_outfile_0037\"]'"}
+      command: {default: "wfbench --name mViewer_00000058 --percent-cpu 0.6 --cpu-work 80 --num-chunks 10 --output-files '{\"mViewer_00000058_outfile_0058\": 114286}' --input-files '[\"mAdd_00000018_outfile_0018\", \"mAdd_00000037_outfile_0037\", \"mAdd_00000056_outfile_0056\"]'"}
       step_name:
         valueFrom: "mViewer_00000058"
       output_filenames: {default: ['mViewer_00000058_outfile_0058']}

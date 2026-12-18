@@ -8,4 +8,4 @@ fi
 python3.12 -m venv --copies $ENV_NAME
 source ./$ENV_NAME/bin/activate
 python3.12 -m pip install pip --upgrade
-python3.12 -m pip install toil[cwl]
+python3.12 -m pip install toil[cwl] wfcommons
