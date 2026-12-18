@@ -24,4 +24,5 @@ chmod +x pwf-wf/run_pwf.sh
 echo
 echo "config.yml: Dont forget to make input yaml paths absolute!"
 echo "main.py: Dont forget to edit the SLURM config!"
-echo "main.py: Dont forget to remove _shell() '+ runtime.outdir + \"/\"'!"
+# echo "main.py: Dont forget to remove _shell() '+ runtime.outdir + \"/\"'!"
+echo "main.py: Convert JS in _folder/_shell to python to remove JS2Py bug"
