@@ -1,0 +1,135 @@
+mProject_00000001_input:
+  - class: File
+    path: data/workflow_infile_0001
+mProject_00000002_input:
+  - class: File
+    path: data/workflow_infile_0002
+mProject_00000003_input:
+  - class: File
+    path: data/workflow_infile_0003
+mProject_00000004_input:
+  - class: File
+    path: data/workflow_infile_0004
+mProject_00000005_input:
+  - class: File
+    path: data/workflow_infile_0005
+mProject_00000006_input:
+  - class: File
+    path: data/workflow_infile_0006
+mProject_00000007_input:
+  - class: File
+    path: data/workflow_infile_0007
+mProject_00000008_input:
+  - class: File
+    path: data/workflow_infile_0008
+mProject_00000009_input:
+  - class: File
+    path: data/workflow_infile_0009
+mProject_00000060_input:
+  - class: File
+    path: data/workflow_infile_0010
+mProject_00000061_input:
+  - class: File
+    path: data/workflow_infile_0011
+mProject_00000062_input:
+  - class: File
+    path: data/workflow_infile_0012
+mProject_00000063_input:
+  - class: File
+    path: data/workflow_infile_0013
+mProject_00000064_input:
+  - class: File
+    path: data/workflow_infile_0014
+mProject_00000065_input:
+  - class: File
+    path: data/workflow_infile_0015
+mProject_00000066_input:
+  - class: File
+    path: data/workflow_infile_0016
+mProject_00000067_input:
+  - class: File
+    path: data/workflow_infile_0017
+mProject_00000068_input:
+  - class: File
+    path: data/workflow_infile_0018
+mProject_00000119_input:
+  - class: File
+    path: data/workflow_infile_0019
+mProject_00000120_input:
+  - class: File
+    path: data/workflow_infile_0020
+mProject_00000121_input:
+  - class: File
+    path: data/workflow_infile_0021
+mProject_00000122_input:
+  - class: File
+    path: data/workflow_infile_0022
+mProject_00000123_input:
+  - class: File
+    path: data/workflow_infile_0023
+mProject_00000124_input:
+  - class: File
+    path: data/workflow_infile_0024
+mProject_00000125_input:
+  - class: File
+    path: data/workflow_infile_0025
+mProject_00000126_input:
+  - class: File
+    path: data/workflow_infile_0026
+mProject_00000127_input:
+  - class: File
+    path: data/workflow_infile_0027
+mProject_00000182_input:
+  - class: File
+    path: data/workflow_infile_0028
+mProject_00000184_input:
+  - class: File
+    path: data/workflow_infile_0029
+mProject_00000185_input:
+  - class: File
+    path: data/workflow_infile_0030
+mProject_00000197_input:
+  - class: File
+    path: data/workflow_infile_0031
+mProject_00000199_input:
+  - class: File
+    path: data/workflow_infile_0032
+mProject_00000213_input:
+  - class: File
+    path: data/workflow_infile_0033
+mProject_00000223_input:
+  - class: File
+    path: data/workflow_infile_0034
+mProject_00000226_input:
+  - class: File
+    path: data/workflow_infile_0035
+mProject_00000230_input:
+  - class: File
+    path: data/workflow_infile_0036
+mProject_00000246_input:
+  - class: File
+    path: data/workflow_infile_0037
+mProject_00000259_input:
+  - class: File
+    path: data/workflow_infile_0038
+mProject_00000271_input:
+  - class: File
+    path: data/workflow_infile_0039
+mProject_00000272_input:
+  - class: File
+    path: data/workflow_infile_0040
+mProject_00000282_input:
+  - class: File
+    path: data/workflow_infile_0041
+mProject_00000283_input:
+  - class: File
+    path: data/workflow_infile_0042
+mProject_00000284_input:
+  - class: File
+    path: data/workflow_infile_0043
+mProject_00000285_input:
+  - class: File
+    path: data/workflow_infile_0044
+mProject_00000290_input:
+  - class: File
+    path: data/workflow_infile_0045
