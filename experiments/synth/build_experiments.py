@@ -8,6 +8,7 @@ from wfcommons.wfbench import (
     CWLTranslator,
     DaskTranslator
 )
+from time import sleep
 
 def main(parser):
     args = parser.parse_args()
@@ -36,27 +37,34 @@ def main(parser):
     )
 
     # Build CWL workflow
-    translator = CWLTranslator(benchmark.workflow)
     cwlpath = path / "cwl-wf"
     if cwlpath.exists():
         rmtree(cwlpath)
+    sleep(1)
     print("Creating CWL workflow in ", str(cwlpath))
+    translator = CWLTranslator(benchmark.workflow)
     translator.translate(output_folder=cwlpath)
+    run(["sh", "fix_cwl.sh", str(path)])
 
     # Build Dask workflow
-    translator = DaskTranslator(benchmark.workflow)
     daskpath = path / "dask-wf"
     if daskpath.exists():
         rmtree(daskpath)
+    sleep(1)
     print("Creating Dask workflow in ", str(daskpath))
+    translator = DaskTranslator(benchmark.workflow)
     translator.translate(output_folder=daskpath)
-    # subpath = daskpath / "dask-wf"  # Yes this is {path}/dask-wf/dask-wf/
-    # print("\tMoving /data and /bin to ", str(subpath))
-    # subpath.mkdir()
-    # move(daskpath / "bin", subpath / "bin")
-    # move(daskpath / "data", subpath / "data")
 
-    print("Workflows created!\n\n!!! Dont forget to adjust CWL versions and add process IDs !!!\n")
+    # Build PWF workflow
+    pwfpath = path / "pwf-wf"
+    if pwfpath.exists():
+        rmtree(pwfpath)
+    sleep(1)
+    print("Creating PWF workflow in ", str(pwfpath))
+    run(["sh", "transpile.sh", str(path)])
+
+    # # print("Workflows created!\n\n!!! Dont forget to adjust CWL versions and add process IDs !!!\n")
+
 
 if __name__ == "__main__":
     parser = ArgumentParser(description="Build synthetic benchmark workflows")

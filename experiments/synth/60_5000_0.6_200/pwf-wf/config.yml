@@ -1,0 +1,120 @@
+mProject_00000001_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0001
+mProject_00000002_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0002
+mProject_00000003_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0003
+mProject_00000004_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0004
+mProject_00000005_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0005
+mProject_00000006_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0006
+mProject_00000007_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0007
+mProject_00000035_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0008
+mProject_00000036_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0009
+mProject_00000037_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0010
+mProject_00000038_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0011
+mProject_00000039_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0012
+mProject_00000040_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0013
+mProject_00000041_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0014
+mProject_00000069_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0015
+mProject_00000070_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0016
+mProject_00000071_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0017
+mProject_00000072_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0018
+mProject_00000073_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0019
+mProject_00000074_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0020
+mProject_00000075_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0021
+mProject_00000105_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0022
+mProject_00000110_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0023
+mProject_00000114_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0024
+mProject_00000121_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0025
+mProject_00000130_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0026
+mProject_00000133_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0027
+mProject_00000136_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0028
+mProject_00000139_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0029
+mProject_00000144_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0030
+mProject_00000148_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0031
+mProject_00000155_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0032
+mProject_00000164_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0033
+mProject_00000167_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0034
+mProject_00000170_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0035
+mProject_00000175_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0036
+mProject_00000179_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0037
+mProject_00000180_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0038
+mProject_00000188_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0039
+mProject_00000194_input:
+  - class: File
+    path: /var/scratch/kdirker/master-thesis/experiments/synth/60_5000_0.6_200/pwf-wf/data/workflow_infile_0040

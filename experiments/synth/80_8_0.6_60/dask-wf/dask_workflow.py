@@ -36,15 +36,16 @@ def build_dask_client():
     # threads_per_cpu = 2
     # return Client(n_workers=cpu_count, threads_per_worker=threads_per_cpu)
 
-    from dask_jobqueue.slurm import SLURMCluster
-    cluster = SLURMCluster(
-        cores=16,
-        memory="16GB",
-        walltime="00:30:00",
-        job_directives_skip=['--mem']
-    )
-    cluster.scale(10)
-    return Client(cluster)
+    # from dask_jobqueue.slurm import SLURMCluster
+	# cluster = SLURMCluster(
+	# 	cores=1,
+	# 	memory="16GB",
+	# 	walltime="00:15:00",
+	# 	job_directives_skip=['--mem']
+	# )
+	# cluster.scale(8)
+	# client = Client(cluster)
+	return Client()
 
 
 class WorkflowTask:

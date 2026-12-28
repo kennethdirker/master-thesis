@@ -1,8 +1,8 @@
 
 cpu_work=60
-data=15000
 percent_cpu=0.6
-tasks=300
+data=5000
+tasks=200
 
 source wfgen_env/bin/activate
 python build_experiments.py \
