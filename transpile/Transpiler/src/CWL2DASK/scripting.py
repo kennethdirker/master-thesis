@@ -11,6 +11,7 @@ import os
 import shutil
 import stat
 import yaml
+import sys
 
 from argparse import ArgumentParser, Namespace
 from copy import deepcopy
@@ -122,7 +123,7 @@ def merge_flattened(*sources):
 
 
 def js_eval(
-        expression: str,
+        expression: str | list[str],
         context: Optional[dict[str, Any]] = None,
         requirement: Optional[Sequence] = None
     ) -> Any:
@@ -156,6 +157,8 @@ def js_eval(
             js_context.execute(line)
 
     # Evaluate expression
+    if isinstance(expression, list):
+        expression = "\n".join(expression)
     result = js_context.eval(expression)
 
     if isinstance(result, js2py.base.JsObjectWrapper):
@@ -168,6 +171,10 @@ def js_eval(
                             'Uint16Array', 'Int32Array', 'Uint32Array',
                             'Float32Array', 'Float64Array', 'Arguments'):
             result = result.to_list()
+        else:
+            # TODO test whether this works. Clanker says it does.
+            # Is supposed to convert js object to dict.
+            result = result.to_dict()
     
     return result
 
@@ -189,10 +196,11 @@ def load_input_object(yaml_path):
             elif isinstance(v, list):
                 if len(v) == 0:
                     continue
-                if "file" in v[0]["class"].lower():
-                    input_yaml[k] = [FileObject(i) for i in v]
-                elif "directory" in v[0]["class"].lower():
-                    input_yaml[k] = [DirectoryObject(i) for i in v]
+                if isinstance(v[0], dict):
+                    if "file" in v[0]["class"].lower():
+                        input_yaml[k] = [FileObject(i) for i in v]
+                    elif "directory" in v[0]["class"].lower():
+                        input_yaml[k] = [DirectoryObject(i) for i in v]
         return input_yaml
                 
 
@@ -497,6 +505,7 @@ class DirectoryObject:
     def set_path_attributes(self, path: str | Path) -> None:
             if isinstance(path, str):
                 path = Path(path)
+            path = path.parent.resolve() / path.name
             self.path = str(path)
             self.basename = path.name
 
@@ -530,7 +539,15 @@ class DirectoryObject:
 
 
     def create(self) -> None:
-        Path(self.path).mkdir(parents = True)
+        path = Path(self.path)
+        path.mkdir(parents = True)
+        for l in self.listing:
+            if l.exists():
+                l.copy(path)
+            else:
+                l_copy = copy(l)
+                l_copy.rebase(path / Path(l_copy.basename))
+                l_copy.create()
 
 
     def rebase(self, new_path: str | Path) -> None:
@@ -579,6 +596,7 @@ def process_cli_args() -> tuple[dict, dict[str, str], bool]:
     )
 
     env = {}
+    context = {"runtime": {}}
     args = parser.parse_args()
 
     # Check input object path validity
@@ -591,21 +609,23 @@ def process_cli_args() -> tuple[dict, dict[str, str], bool]:
         raise Exception(f"{out_dir_path} is not a directory")
     out_dir_path.mkdir(parents=True, exist_ok=True)  # Create out dir if needed
     env["OUTDIR"] = str(out_dir_path)
+    context["runtime"]["outdir"] = str(out_dir_path)
     env["HOME"] = os.getcwd()
 
     # Configure designated temporary directory
     tmp_dir_path = Path(args.tmpdir).resolve()
     if tmp_dir_path.exists() and not tmp_dir_path.is_dir():
         raise Exception(f"{tmp_dir_path} is not a directory")
-    if tmp_dir_path.exists() and any(tmp_dir_path.iterdir()):
+    if not args.leave_tmpdir and tmp_dir_path.exists() and any(tmp_dir_path.iterdir()):
         raise Exception(f'{tmp_dir_path} must be empty!')
     tmp_dir_path.mkdir(parents=True, exist_ok=True)  # Create tmp dir if needed
     env["TMPDIR"] = str(tmp_dir_path)
+    context["runtime"]["tmpdir"] = str(tmp_dir_path)
 
     env["PATH"] = os.getenv("VIRTUAL_ENV") + "/bin:" + os.getenv("PATH")
     env["VIRTUAL_ENV"] = os.getenv("VIRTUAL_ENV") # FIXME needed?
 
-    return load_input_object(args.input_object), env, args.leave_tmpdir
+    return load_input_object(args.input_object), context, env, args.leave_tmpdir
 
 
 def checkout(env: dict) -> tuple[dict, str]:
@@ -624,7 +644,7 @@ def checkout(env: dict) -> tuple[dict, str]:
     env_copy["TMPCWD"] = str(tmp_path)   # Save CWD path, as we can't use os.getcwd
     env_copy["PATH"] = str(tmp_path) + ":" + env_copy["PATH"]
     tmp_path.mkdir()
-    os.chdir(tmp_path)
+    # os.chdir(tmp_path)
     return env_copy, str(tmp_path)
 
 
@@ -806,6 +826,8 @@ def finalize(
             new_outputs[id] = output
             continue
 
+        # We are dealing with an array
+        new_outputs[id] = []
         for o in output:
             if isinstance(o, (FileObject, DirectoryObject)):
                 # Files and directories need to be moved to the output directory
@@ -813,14 +835,25 @@ def finalize(
                     print("[PROCESS]: Moving output to designated output directory:")
                     copy_alert = False
 
-                old_path = Path(o.path)
-                new_path = shutil.move(old_path, env["OUTDIR"])
+                # old_path = Path(o.path)
+                # new_path = Path(env["OUTDIR"]) / o.basename
+                # print("old: ", old_path, "\nnew: ", new_path, file=sys.stderr)
+                # new_path = shutil.move(old_path, new_path)
                 # Move the output to the output directory
-                if verbose:
-                    print(f"[PROCESS]:\t- {id}: {old_path} >> {new_path}")
-                o.rebase(new_path)
-                o = str(o)
-            new_outputs[id] = o
+                # if verbose:
+                #     print(f"[PROCESS]:\t- {id}: {old_path} >> {new_path}")
+                # o.rebase(new_path)
+                o_copy = deepcopy(o)
+                new_path = Path(env["OUTDIR"]) / o_copy.basename
+                if o_copy.exists():
+                    o_copy.copy(new_path)
+                    o_copy.rebase(new_path)
+                else:
+                    o_copy.rebase(new_path)
+                    o_copy.create()
+                o = str(o_copy)
+
+            new_outputs[id].append(o)
     if not preserve_tmpdir:
         shutil.rmtree(env["TMPDIR"])
     return json.dumps(new_outputs, indent = 4)

@@ -4,7 +4,6 @@ id: scatter_no_op_wf
 inputs: 
     - id: range
       type: int[]
-      default: [0,1,2,3,4,5,6,7,8,9]
 outputs:
     - id: output_int
       type: int[]
@@ -20,5 +19,3 @@ steps:
       - input_int
 requirements:
   - class: ScatterFeatureRequirement
-  - class: StepInputExpressionRequirement
-  - class: InlineJavascriptRequirement
